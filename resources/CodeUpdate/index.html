@@ -105,16 +105,16 @@
             {{/if}}
             {{if item.stats}}
             <div class="stats">
-              <span class="file-count">{{item.stats.files}}</span> 个文件发生了变化 
-              {{if item.stats.additions || item.stats.deletions}}
-                ，影响行数：
-                <span class="additions">+{{item.stats.additions}}</span> 
-                <span class="deletions">-{{item.stats.deletions}}</span>
+              {{if item.stats.files != null}}<span class="file-count">{{item.stats.files}}</span> 个文件发生了变化{{/if}}
+              {{if item.stats.additions != null || item.stats.deletions != null}}
+                {{if item.stats.files != null}}，{{/if}}影响行数：
+                {{if item.stats.additions != null}}<span class="additions">+{{item.stats.additions}}</span>{{/if}}
+                {{if item.stats.deletions != null}}<span class="deletions">-{{item.stats.deletions}}</span>{{/if}}
               {{/if}}
             </div>
             {{/if}}
             {{if item.diff}}
-            {{@include((_res_path || pluResPath) ? (_res_path || pluResPath) + '/CodeUpdate/diff.html' : './diff.html', {diff: item.diff, kind: item.activity ? 'PR' : '提交'})}}
+            {{@include((_res_path || pluResPath) ? (_res_path || pluResPath) + '/CodeUpdate/diff.html' : './diff.html', {diff: item.diff})}}
             {{/if}}
             {{/if}}
           </div>

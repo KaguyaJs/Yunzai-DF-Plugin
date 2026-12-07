@@ -29,11 +29,9 @@
       <div class="commit-entry-extras">
         {{if commit.stats}}
         <div class="stats">
-          <span><span class="file-count">{{commit.stats.files}}</span> 个文件</span>
-          {{if commit.stats.additions || commit.stats.deletions}}
-          <span class="additions">+{{commit.stats.additions}}</span>
-          <span class="deletions">-{{commit.stats.deletions}}</span>
-          {{/if}}
+          {{if commit.stats.files != null}}<span><span class="file-count">{{commit.stats.files}}</span> 个文件</span>{{/if}}
+          {{if commit.stats.additions != null}}<span class="additions">+{{commit.stats.additions}}</span>{{/if}}
+          {{if commit.stats.deletions != null}}<span class="deletions">-{{commit.stats.deletions}}</span>{{/if}}
         </div>
         {{/if}}
         {{if commit.translate}}
@@ -42,7 +40,7 @@
       </div>
       {{/if}}
       {{if commit.diff}}
-      {{@include((_res_path || pluResPath) + '/CodeUpdate/diff.html', {diff: commit.diff, kind: '提交'})}}
+      {{@include((_res_path || pluResPath) + '/CodeUpdate/diff.html', {diff: commit.diff})}}
       {{/if}}
     </div>
   </div>

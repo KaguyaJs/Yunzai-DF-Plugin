@@ -517,7 +517,7 @@ body {
   background: var(--git-surface-raised);
 }
 
-.release-assets-heading, .diff-heading {
+.release-assets-heading {
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -557,10 +557,7 @@ body {
 .activity-body > :last-child { margin-bottom: 0; }
 .activity-image-alt { color: var(--git-accent); }
 
-.diff-state { padding: 2px 5px; border: 1px solid var(--git-border); border-radius: 4px; color: var(--git-accent); font-size: 9px; font-weight: 400; }
-.diff-collapsed .diff-state { color: var(--git-warning); background: var(--git-warning-soft); }
 .diff-summary, .diff-notice, .diff-previous-name { padding: 7px 11px; color: var(--git-muted); font-size: 10px; overflow-wrap: anywhere; }
-.diff-summary { border-top: 1px solid var(--git-border); }
 .diff-file { border-top: 1px solid var(--git-border); }
 .diff-file-heading { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; padding: 8px 11px; font-size: 10px; background: var(--git-surface-raised); }
 .diff-file-name { flex: 1; min-width: 0; color: var(--git-text); font-family: "DF Mono", "DF Sans", monospace; overflow-wrap: anywhere; }
@@ -574,7 +571,6 @@ body {
 .diff-delete code { color: var(--git-danger); }
 .diff-hunk { background: var(--git-accent-soft); }
 .diff-hunk code { color: var(--git-accent); }
-.diff-link { display: block; padding: 9px 11px; border-top: 1px solid var(--git-border); color: var(--git-accent); font-size: 10px; text-decoration: none; }
 
 .copyright {
   margin-top: 20px;
