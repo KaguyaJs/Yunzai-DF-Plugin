@@ -9,6 +9,7 @@ import { markdown } from './markdown'
 import { releaseAssets } from './release'
 import { safeActivityUrl } from './activity'
 import { commitDiffOptions, displayCodeDiff } from './diff'
+import { commitDiffStats } from './diffStats'
 import {
   GitCommitDataType,
   GitReleaseDataType,
@@ -63,6 +64,9 @@ export async function formatCommitInfo (
   const { author, committer, commit, stats, files, sha } = data
   const message = await formatMessageInfo(commit.message)
   const diffOptions = commitDiffOptions()
+  const commitStats = commitDiffStats(data)
+  const renderedDiff = diffOptions.showDiff && diff && !diff.unavailable ? displayCodeDiff(diff, diffOptions, commitStats.files) : undefined
+  const fileCount = renderedDiff ? renderedDiff.fileCount ?? undefined : commitStats.files ?? files?.length
 
   const authorName = (commit.author?.name && `<span>${commit.author.name}</span>`) ?? ''
   const committerName = (commit.committer?.name && `<span>${commit.committer.name}</span>`) ?? ''
@@ -76,7 +80,7 @@ export async function formatCommitInfo (
 
   return {
     url: safeActivityUrl(data.html_url),
-    diff: diffOptions.showDiff && diff && !diff.unavailable ? displayCodeDiff(diff, diffOptions) : undefined,
+    diff: renderedDiff,
     avatar: {
       is: author?.avatar_url !== committer?.avatar_url,
       author: author?.avatar_url,
@@ -94,8 +98,8 @@ export async function formatCommitInfo (
     icon: await getIcon(source),
     text: message.text,
     translate: getTranslateInfo(message.translated),
-    stats: stats && files
-      ? { files: files.length, additions: stats.additions ?? NaN, deletions: stats.deletions ?? NaN }
+    stats: commitStats.files !== undefined || (stats && (files || renderedDiff))
+      ? { ...commitStats, files: fileCount }
       : false
   }
 }

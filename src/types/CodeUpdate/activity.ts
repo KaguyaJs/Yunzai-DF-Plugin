@@ -29,7 +29,7 @@ export interface GitActivityItem {
   user?: ActivityUser
   author?: ActivityUser
   labels?: (ActivityLabel | string)[]
-  base?: { ref?: string }
+  base?: { ref?: string, sha?: string }
   head?: { ref?: string, sha?: string, label?: string }
   pull_request?: unknown
   comments?: number
@@ -73,11 +73,12 @@ export interface DiffStats {
 export type GitDiff = (
   | { kind: 'files', files: GitDiffFile[], hasMore: boolean }
   | { kind: 'unified', text: string, truncated: boolean }
-) & { stats?: DiffStats }
+) & { fileCount?: number | null, stats?: DiffStats }
 
 export interface CodeDiff {
   url: string
-  fileCount: number
+  fileCount: number | null
+  fileCountExact?: true
   hasMoreFiles: boolean
   collapsed: boolean
   unavailable?: string
@@ -114,6 +115,7 @@ export interface ActivityItem {
   bot: boolean
   labels: ActivityLabel[]
   baseBranch: string
+  baseSha?: string
   headBranch: string
   headSha: string
   createdAt: string
@@ -121,7 +123,7 @@ export interface ActivityItem {
   closedAt?: string
   mergedAt?: string
   comments?: number
-  stats?: { files: number, additions: number, deletions: number }
+  stats?: DiffStats
 }
 
 export interface ActivitySnapshot {

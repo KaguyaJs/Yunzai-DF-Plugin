@@ -7,6 +7,7 @@ import { getRepoBranch, getRepoType } from '../utils/repo'
 import { redisHeler } from '../utils/redis'
 import { activityDate, activityEvents, activityExcerpt, activityHash, activityOptions, activitySnapshot, activityTargets, activityUser, detectActivityActions, isActivityMethod, makeActivityEvent, matchesActivity, normalizeActivityItem, safeActivityUrl } from '../utils/activity'
 import { normalizePullRequestDiff, pullRequestDiffUrl } from '../utils/diff'
+import { diffCount } from '../utils/diffStats'
 
 export interface PendingActivity {
   event: ActivityEvent
@@ -34,19 +35,25 @@ async function hydrateItems<T, R> (items: T[], hydrate: (item: T, index: number)
 async function enrichPullRequestDiff (event: ActivityEvent) {
   const options = activityOptions()
   if (!options.showDiff || event.method !== 'pulls' || event.comment) return
+  const { item } = event
+  const fileCount = item.stats?.files
   try {
-    const data = await GitApi.getPullRequestDiff(event.provider, event.repo, event.item.number, options.diffMaxFiles)
+    const data = await GitApi.getPullRequestDiff(event.provider, event.repo, item.number, options.diffMaxFiles, fileCount)
     if (data === false) throw new Error('暂时无法获取diff')
     // File endpoints expose the current PR revision. Verify it still matches the observed event.
-    if (event.item.headSha) {
-      const current = await GitApi.getActivityItem(event.provider, event.repo, 'pulls', event.item.number)
-      if (current === false || current.head?.sha !== event.item.headSha) throw new Error('PR代码版本已变化或无法确认，请查看原文')
+    if (item.headSha) {
+      const current = await GitApi.getActivityItem(event.provider, event.repo, 'pulls', item.number)
+      if (current === false || current.head?.sha !== item.headSha || (item.baseSha && current.base?.sha && current.base.sha !== item.baseSha)) {
+        throw new Error('PR代码版本已变化或无法确认')
+      }
+      const currentFileCount = diffCount(current.changed_files)
+      if (fileCount !== undefined && currentFileCount !== undefined && fileCount !== currentFileCount) throw new Error('PR改动文件数已变化')
     }
     event.diff = normalizePullRequestDiff(data, event)
-    if (!event.diff.files.length && event.diff.fileCount > 0) throw new Error('接口未提供文件diff，请查看原文')
+    if (!event.diff.files.length && event.diff.fileCount !== 0) throw new Error('接口未提供文件diff')
   } catch (error) {
-    logger.warn(`获取 ${event.provider} ${event.repo} PR #${event.item.number} diff 失败: `, error)
-    event.diff = { url: pullRequestDiffUrl(event), fileCount: event.item.stats?.files ?? 0, hasMoreFiles: false, collapsed: true, files: [], unavailable: 'Diff暂不可用，请查看PR原文' }
+    logger.warn(`获取 ${event.provider} ${event.repo} PR #${item.number} diff 失败: `, error)
+    event.diff = { url: pullRequestDiffUrl(event), fileCount: fileCount ?? null, hasMoreFiles: false, collapsed: true, files: [], unavailable: 'Diff暂不可用' }
   }
 }
 

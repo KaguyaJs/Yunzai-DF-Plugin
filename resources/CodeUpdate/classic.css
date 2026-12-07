@@ -349,9 +349,6 @@ body {
 .activity-image-alt { color: #90d0e4; }
 
 .pr-diff { margin-top: 12px; border: 1px solid #45454f; border-radius: 8px; overflow: hidden; background: #10101790; }
-.diff-heading { display: flex; justify-content: space-between; align-items: center; padding: 8px 10px; color: #e2e8f0; font-size: 12px; background: #272732; }
-.diff-state { font-size: 10px; color: #90d0e4; border: 1px solid #596473; border-radius: 4px; padding: 2px 5px; }
-.diff-collapsed .diff-state { color: #f3cc8b; border-color: #79634b; }
 .diff-summary, .diff-notice, .diff-previous-name { padding: 6px 10px; color: #aaaab8; font-size: 11px; overflow-wrap: anywhere; }
 .diff-file { border-top: 1px solid #3d3d48; }
 .diff-file-heading { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; padding: 7px 10px; font-size: 11px; background: #20202a; }
@@ -366,4 +363,3 @@ body {
 .diff-delete code { color: #f3b1b5; }
 .diff-hunk { background: #1f6feb22; }
 .diff-hunk code { color: #9dc3fc; }
-.diff-link { display: block; padding: 8px 10px; border-top: 1px solid #3d3d48; color: #90d0e4; font-size: 11px; text-decoration: none; }

@@ -1,6 +1,7 @@
 import config from '@/config'
 import type { ActivityEvent, CodeDiff, DiffStats, GitDiff, GitDiffFile, GitPullRequestDiff, PullRequestDiff } from '@/types'
 import { activityOptions, integerOption, safeActivityUrl } from './activity'
+import { diffCount } from './diffStats'
 
 interface DiffLimits {
   diffMaxFiles: number
@@ -28,10 +29,6 @@ export function pullRequestDiffUrl (event: ActivityEvent) {
   else if (/\/merge_requests\/\d+\/?$/.test(url.pathname)) url.pathname = `${url.pathname.replace(/\/$/, '')}/diffs`
   url.hash = ''
   return url.href
-}
-
-function count (value: unknown) {
-  return typeof value === 'number' && Number.isFinite(value) && value >= 0 ? Math.floor(value) : 0
 }
 
 function gitPath (value: string) {
@@ -76,19 +73,24 @@ export function normalizePullRequestDiff (data: GitPullRequestDiff, event: Activ
 }
 
 export function normalizeCodeDiff (data: GitDiff, url: string, { diffMaxFiles, diffMaxLines }: DiffLimits, stats: DiffStats | undefined = data.stats): CodeDiff {
-  const raw = data.kind === 'files' ? data.files : parseUnifiedDiff(data.text, diffMaxFiles + 1)
+  const preview = data.kind === 'files' ? data.files.slice(0, diffMaxFiles) : parseUnifiedDiff(data.text, diffMaxFiles)
   const hasMore = data.kind === 'files' ? data.hasMore : data.truncated
-  const fileCount = Math.max(count(stats?.files), raw.length)
-  let collapsed = hasMore || fileCount > diffMaxFiles || count(stats?.additions) + count(stats?.deletions) > diffMaxLines
+  const observed = data.kind === 'files' ? data.files.length : data.text.match(/^diff --git /gm)?.length ?? 0
+  const reported = data.fileCount === undefined ? diffCount(stats?.files) : data.fileCount
+  const fileCount = reported != null && reported >= observed ? reported : hasMore ? null : observed
+  const hasMoreFiles = hasMore || (fileCount ?? observed) > preview.length
+  let collapsed = hasMoreFiles || (diffCount(stats?.additions) ?? 0) + (diffCount(stats?.deletions) ?? 0) > diffMaxLines
   let remaining = diffMaxLines
-  const files: CodeDiff['files'] = raw.slice(0, diffMaxFiles).map(file => {
+  const files: CodeDiff['files'] = preview.map(file => {
     const original = typeof file.patch === 'string' ? file.patch : typeof file.diff === 'string' ? file.diff : ''
     // Keep a single huge patch or code line from growing Redis payloads and screenshots indefinitely.
     const patch = original.slice(0, 200_000).replace(/\r\n?/g, '\n').replace(/\n$/, '')
     const rawLines = patch ? patch.split('\n') : []
     const actualAdditions = rawLines.filter(line => line.startsWith('+')).length
     const actualDeletions = rawLines.filter(line => line.startsWith('-')).length
-    if (patch && (count(file.additions) > actualAdditions || count(file.deletions) > actualDeletions)) collapsed = true
+    const additions = diffCount(file.additions) ?? 0
+    const deletions = diffCount(file.deletions) ?? 0
+    if (patch && (additions > actualAdditions || deletions > actualDeletions)) collapsed = true
     if (rawLines.length > remaining || original.length > 200_000) collapsed = true
     let oldNumber = 0
     let newNumber = 0
@@ -114,22 +116,27 @@ export function normalizeCodeDiff (data: GitDiff, url: string, { diffMaxFiles, d
       filename: filename.slice(0, 300),
       previousFilename: (file.previous_filename || (file.old_path !== filename ? file.old_path : undefined))?.slice(0, 300),
       status: STATUS[status] || '修改',
-      additions: count(file.additions) || actualAdditions,
-      deletions: count(file.deletions) || actualDeletions,
+      additions: additions || actualAdditions,
+      deletions: deletions || actualDeletions,
       missingPatch: !patch,
       lines
     }
   })
-  if (raw.length && !files.length) collapsed = true
-  return { url: safeActivityUrl(url), fileCount, hasMoreFiles: hasMore || fileCount > files.length, collapsed, files }
+  return { url: safeActivityUrl(url), fileCount, fileCountExact: fileCount === null ? undefined : true, hasMoreFiles, collapsed, files }
 }
 
 /** Apply current display limits to payloads queued under an earlier configuration. */
-export function displayPullRequestDiff (diff: PullRequestDiff): PullRequestDiff {
-  return displayCodeDiff(diff, activityOptions())
+export function displayPullRequestDiff (diff: PullRequestDiff, reportedCount?: number): PullRequestDiff {
+  return displayCodeDiff(diff, activityOptions(), reportedCount)
 }
 
-export function displayCodeDiff (diff: CodeDiff, { diffMaxFiles, diffMaxLines }: DiffLimits): CodeDiff {
-  const collapsed = diff.collapsed || diff.fileCount > diffMaxFiles || diff.files.reduce((total, file) => total + file.lines.length, 0) > diffMaxLines
-  return { ...diff, collapsed, files: diff.files.slice(0, diffMaxFiles).map(file => ({ ...file, lines: collapsed ? [] : file.lines })), hasMoreFiles: diff.hasMoreFiles || diff.files.length > diffMaxFiles }
+export function displayCodeDiff (diff: CodeDiff, { diffMaxFiles, diffMaxLines }: DiffLimits, reportedCount?: number): CodeDiff {
+  const storedCount = diffCount(diff.fileCount)
+  const trustedCount = diffCount(reportedCount)
+  const fileCount = diff.fileCountExact || !diff.hasMoreFiles
+    ? storedCount ?? null
+    : storedCount !== undefined && trustedCount !== undefined && trustedCount >= storedCount ? trustedCount : null
+  const collapsed = diff.collapsed || (fileCount ?? diff.files.length) > diffMaxFiles || diff.files.reduce((total, file) => total + file.lines.length, 0) > diffMaxLines
+  const files = diff.files.slice(0, diffMaxFiles).map(file => ({ ...file, lines: collapsed ? [] : file.lines }))
+  return { ...diff, fileCount, fileCountExact: fileCount === null ? undefined : true, collapsed, files, hasMoreFiles: diff.hasMoreFiles || diff.files.length > diffMaxFiles }
 }

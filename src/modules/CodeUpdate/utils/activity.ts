@@ -3,6 +3,7 @@ import config from '@/config'
 import type { ActivityEvent, ActivityItem, ActivitySnapshot, GitActivityAction, GitActivityItem, GitActivityMethod } from '@/types'
 import type { RepoConfig, SubscriptionTarget } from './repo'
 import { getRepoKey } from './repo'
+import { diffCount } from './diffStats'
 
 export const ACTIVITY_ACTIONS: Record<GitActivityAction | 'snapshot', string> = {
   opened: '新建',
@@ -104,10 +105,7 @@ export function normalizeActivityItem (data: GitActivityItem, method: GitActivit
     const color = typeof label === 'string' ? '' : label.color?.replace(/^#/, '') || ''
     labels.set(name.toLowerCase(), { name, color: /^[\da-f]{6}$/i.test(color) ? color : '64748b' })
   }
-  const stats = method === 'pulls' && [data.changed_files, data.additions, data.deletions]
-    .every(value => typeof value === 'number' && Number.isFinite(value) && value >= 0)
-    ? { files: data.changed_files!, additions: data.additions!, deletions: data.deletions! }
-    : undefined
+  const stats = { files: diffCount(data.changed_files), additions: diffCount(data.additions), deletions: diffCount(data.deletions) }
   return {
     number: String(data.number),
     title: data.title,
@@ -119,6 +117,7 @@ export function normalizeActivityItem (data: GitActivityItem, method: GitActivit
     ...activityUser(data.user ?? data.author),
     labels: Array.from(labels.values()).sort((a, b) => a.name.localeCompare(b.name)),
     baseBranch: method === 'pulls' ? data.base?.ref || '' : '',
+    baseSha: method === 'pulls' ? data.base?.sha || undefined : undefined,
     headBranch: method === 'pulls' ? data.head?.label || data.head?.ref || '' : '',
     headSha: method === 'pulls' ? data.head?.sha || '' : '',
     createdAt: activityDate(data.created_at),
@@ -126,7 +125,7 @@ export function normalizeActivityItem (data: GitActivityItem, method: GitActivit
     closedAt: data.closed_at ? activityDate(data.closed_at) : undefined,
     mergedAt: data.merged_at ? activityDate(data.merged_at) : undefined,
     comments: data.comments ?? data.comments_count,
-    stats
+    stats: method === 'pulls' && Object.values(stats).some(value => value !== undefined) ? stats : undefined
   }
 }
 

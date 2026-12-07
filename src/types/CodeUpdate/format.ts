@@ -1,4 +1,4 @@
-import type { ActivityLabel, ActivityItem, CodeDiff, PullRequestDiff } from './activity'
+import type { ActivityLabel, ActivityItem, CodeDiff, DiffStats, PullRequestDiff } from './activity'
 
 export interface CommitInfo {
   url?: string
@@ -23,11 +23,7 @@ export interface CommitInfo {
     label: string
     title: string
   }
-  stats: false | {
-    files: number
-    additions: number
-    deletions: number
-  }
+  stats: false | DiffStats
 }
 
 export interface ReleaseInfo {

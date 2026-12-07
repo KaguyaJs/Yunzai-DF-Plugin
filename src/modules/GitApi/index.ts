@@ -1,9 +1,18 @@
 import { request, logger } from '@/utils'
 import config from '@/config'
 import type { Response } from 'node-fetch'
-import type { Commit, DiffStats, GitDiff, GitDiffFile, GitApiMethod, GitCommitDataType, GitReleaseDataType, GitActivityMethod, GitActivityItem, GitActivityComment, GitPullRequestDiff, GitPullRequestFile } from '@/types'
+import type { Commit, DiffStats, GitDiff, GitDiffFile, GitApiMethod, GitCommitDataType, GitReleaseDataType, GitActivityMethod, GitActivityItem, GitActivityComment, GitPullRequestDiff } from '@/types'
+import { commitDiffStats, diffCount } from '../CodeUpdate/utils/diffStats'
 import { releaseIdentity } from '../CodeUpdate/utils/release'
 type Provider = 'GitHub' | 'Gitee' | 'Gitcode' | 'CNB' | string
+
+interface Pagination {
+  hasNext?: boolean
+  last?: { page: number, pageSize: number }
+}
+
+const DIFF_BYTES = 512 * 1024
+const DIFF_MAX_PAGES = 12
 
 const DEFAULT_API: Record<string, string> = {
   github: 'https://api.github.com/repos',
@@ -34,6 +43,25 @@ function safeUrl (input: string | URL) {
     if (url.searchParams.has(key)) url.searchParams.set(key, 'REDACTED')
   }
   return url.toString()
+}
+
+function updatePagination (pagination: Pagination, link: string, requestUrl: string | URL) {
+  pagination.hasNext = /rel="?next"?/i.test(link)
+  const last = link.match(/<([^>]+)>\s*;\s*rel="?last"?(?=\s*(?:,|;|$))/i)?.[1]
+  if (!last) return
+  try {
+    const params = new URL(last, requestUrl).searchParams
+    const page = params.get('page') ?? ''
+    const pageSize = params.get('per_page') ?? ''
+    if (/^\d+$/.test(page) && /^\d+$/.test(pageSize) && diffCount(Number(page)) && diffCount(Number(pageSize))) {
+      pagination.last = { page: Number(page), pageSize: Number(pageSize) }
+    }
+  } catch {}
+}
+
+function diffFilename (file: GitDiffFile) {
+  const filename = file?.filename || file?.new_path || file?.old_path
+  return typeof filename === 'string' && filename ? filename : ''
 }
 
 function validCommit (commit: Commit) {
@@ -443,7 +471,7 @@ export default new class RepoService {
   }
 
   /** Called only for outgoing commits; the immutable SHA keeps retries tied to the observed code. */
-  async getCommitDiff (source: Provider, repo: string, sha: string, maxFiles: number): Promise<GitDiff | false> {
+  async getCommitDiff (source: Provider, repo: string, sha: string, maxFiles: number, knownFileCount?: number): Promise<GitDiff | false> {
     const { apiUrl, token } = apiUrlFor(source)
     if (!apiUrl) return false
     const url = new URL(apiUrl)
@@ -453,37 +481,11 @@ export default new class RepoService {
     if (/gitcode/i.test(source)) url.searchParams.set('show_diff', 'true')
     const headers = this.getHeaders(source, token)
     if (/gitea/i.test(source)) return this.fetchUnifiedDiff(source, repo, url, headers, `commit ${sha}`)
-
-    const pageSize = Math.max(2, Math.min(21, maxFiles + 1))
-    url.searchParams.set('per_page', String(pageSize))
-    const files = new Map<string, GitDiffFile>()
-    let stats: DiffStats | undefined
-    for (let page = 1; page <= pageSize + 1; page++) {
-      url.searchParams.set('page', String(page))
-      const pagination: { hasNext?: boolean } = {}
-      const data = await this.fetchData<Commit>(url, headers, repo, source, pagination, 512 * 1024)
-      if (data === false || data?.sha !== sha || !Array.isArray(data.files)) return false
-      stats ??= {
-        files: typeof data.stats?.files === 'number' ? data.stats.files : typeof data.changed_files === 'number' ? data.changed_files : undefined,
-        additions: data.stats?.additions,
-        deletions: data.stats?.deletions
-      }
-      const size = files.size
-      for (const file of data.files) {
-        const filename = file?.filename || file?.new_path || file?.old_path
-        if (typeof filename !== 'string' || !filename) return false
-        files.set(filename, file as GitDiffFile)
-      }
-      if (files.size > maxFiles) return { kind: 'files', files: Array.from(files.values()).slice(0, pageSize), hasMore: true, stats }
-      // GitHub signals further file pages with Link; the other detail endpoints return a complete object.
-      if (!data.files.length || pagination.hasNext !== true) return { kind: 'files', files: Array.from(files.values()), hasMore: false, stats }
-      if (files.size === size) return false
-    }
-    return false
+    return this.fetchFileDiff(source, repo, url, headers, maxFiles, knownFileCount, sha)
   }
 
-  /** Optional enrichment: read only enough files to decide whether the image should collapse. */
-  async getPullRequestDiff (source: Provider, repo: string, number: string, maxFiles: number): Promise<GitPullRequestDiff | false> {
+  /** Optional enrichment: retain only preview files, even when the count needs more pages. */
+  async getPullRequestDiff (source: Provider, repo: string, number: string, maxFiles: number, knownFileCount?: number): Promise<GitPullRequestDiff | false> {
     const { url, headers } = this.activityUrl(source, repo, /gitea/i.test(source)
       ? `pulls/${encodeURIComponent(number)}.diff`
       : `pulls/${encodeURIComponent(number)}/files`)
@@ -491,32 +493,82 @@ export default new class RepoService {
       // Gitea's file-list API omits patches; its raw diff endpoint supplies the actual code.
       return this.fetchUnifiedDiff(source, repo, url, headers, `PR #${number}`)
     }
+    return this.fetchFileDiff(source, repo, url, headers, maxFiles, knownFileCount)
+  }
+
+  private async fetchFileDiff (source: Provider, repo: string, url: URL, headers: Record<string, string>, maxFiles: number, knownFileCount?: number, commitSha?: string): Promise<GitDiff | false> {
     const pageSize = Math.max(2, Math.min(21, maxFiles + 1))
     url.searchParams.set('per_page', String(pageSize))
-    const files = new Map<string, GitPullRequestFile>()
-    for (let page = 1; page <= pageSize + 1; page++) {
+    const github = /github/i.test(source)
+    const gitcode = /gitcode/i.test(source)
+    const giteePull = !commitSha && /gitee/i.test(source)
+    const listingLimit = github ? 3000 : giteePull ? 300 : Infinity
+    const seen = new Set<string>()
+    const files: GitDiffFile[] = []
+    let stats: DiffStats | undefined
+    let total = diffCount(knownFileCount)
+    let firstPageUnlinked = false
+    const result = (fileCount: number | undefined, incomplete = false): GitDiff => ({
+      kind: 'files', files, hasMore: incomplete || fileCount === undefined || fileCount > files.length, fileCount: fileCount ?? null, stats
+    })
+    const getPage = async (page: number, pagination: Pagination) => {
       url.searchParams.set('page', String(page))
-      const pagination: { hasNext?: boolean } = {}
-      const data = await this.fetchData<GitPullRequestFile[]>(url, headers, repo, source, pagination, 512 * 1024)
-      if (data === false || !Array.isArray(data)) return false
-      const size = files.size
-      for (const file of data) {
-        const filename = file?.filename || file?.new_path || file?.old_path
-        if (typeof filename !== 'string' || !filename) return false
-        files.set(filename, file)
+      const data = await this.fetchData<Commit | GitDiffFile[]>(url, headers, repo, source, pagination, DIFF_BYTES)
+      if (data === false) return
+      if (!commitSha) return Array.isArray(data) ? { files: data } : undefined
+      if (Array.isArray(data) || data?.sha !== commitSha || !Array.isArray(data.files)) return
+      return {
+        files: data.files,
+        stats: commitDiffStats(data),
+        capped: data.stats?.too_large === true || (gitcode && data.stats?.too_large !== false && data.files.length >= 100)
       }
-      if (files.size > maxFiles) return { kind: 'files', files: Array.from(files.values()).slice(0, pageSize), hasMore: true }
-      if (!data.length || pagination.hasNext === false) return { kind: 'files', files: Array.from(files.values()), hasMore: false }
-      if (files.size === size) return false
     }
-    return false
+    for (let page = 1; page <= DIFF_MAX_PAGES; page++) {
+      const pagination: Pagination = {}
+      const data = await getPage(page, pagination)
+      const filenames = data?.files.map(diffFilename)
+      if (!data || !filenames || filenames.some(filename => !filename)) break
+      if (page === 1) firstPageUnlinked = pagination.hasNext === undefined
+      stats ??= data.stats
+      total ??= data.stats?.files
+      const previousSize = seen.size
+      for (const [index, filename] of filenames.entries()) {
+        if (seen.has(filename)) continue
+        seen.add(filename)
+        if (files.length < maxFiles) files.push(data.files[index])
+      }
+      if (total !== undefined && (total < seen.size || (total === seen.size && pagination.hasNext === true))) total = undefined
+      if (data.capped || seen.size >= listingLimit) return result(total, true)
+      if (total !== undefined && (files.length === maxFiles || seen.size === total)) return result(total)
+      if (seen.size - previousSize !== filenames.length) {
+        if (giteePull && page === 2 && firstPageUnlinked && pagination.hasNext === undefined &&
+            new Set(filenames).size === previousSize && seen.size === previousSize) return result(total ?? seen.size)
+        break
+      }
+      if (pagination.hasNext === false || (pagination.hasNext === undefined && (!giteePull || !filenames.length))) return result(total ?? seen.size)
+      if (!filenames.length) break
+
+      const last = pagination.last
+      if (!github || page !== 1 || total !== undefined || files.length !== maxFiles || !last || last.page <= 2 || last.pageSize !== pageSize || filenames.length !== pageSize) continue
+      const precedingFiles = (last.page - 1) * pageSize
+      if (precedingFiles >= listingLimit) continue
+      const tailPagination: Pagination = {}
+      const tail = await getPage(last.page, tailPagination)
+      const tailNames = new Set(tail?.files.map(diffFilename))
+      if (tail && !tail.capped && tailPagination.hasNext !== true && tailNames.size === tail.files.length && tailNames.size > 0 && tailNames.size <= pageSize &&
+          Array.from(tailNames).every(filename => filename && !seen.has(filename))) {
+        const fileCount = precedingFiles + tailNames.size
+        return result(fileCount < listingLimit ? fileCount : undefined)
+      }
+    }
+    return files.length ? result(total) : false
   }
 
   private async fetchUnifiedDiff (source: Provider, repo: string, url: URL, headers: Record<string, string>, label: string): Promise<GitDiff | false> {
     try {
       const response = await request.get(url, 'raw', { headers: { ...headers, Accept: 'text/plain' }, log: false })
       if (!response || !response.ok) return false
-      const { text, truncated } = await this.readLimitedBody(response, 512 * 1024)
+      const { text, truncated } = await this.readLimitedBody(response, DIFF_BYTES)
       if (text.trim() && !/^diff --git /m.test(text)) return false
       return { kind: 'unified', text, truncated }
     } catch (error: any) {
@@ -617,7 +669,7 @@ export default new class RepoService {
    * @param source 仅用于日志
    * @returns 解析后的 JSON（泛型）或 false（失败）
    */
-  async fetchData<T = any> (url: string | URL, headers: Record<string, string> = {}, repo?: string, source?: Provider, pagination?: { hasNext?: boolean }, maxBytes?: number): Promise<T | false> {
+  async fetchData<T = any> (url: string | URL, headers: Record<string, string> = {}, repo?: string, source?: Provider, pagination?: Pagination, maxBytes?: number): Promise<T | false> {
     try {
       const response = await request.get(url, 'raw', {
         headers,
@@ -652,7 +704,7 @@ export default new class RepoService {
       }
 
       const link = response.headers?.get?.('link')
-      if (pagination && link) pagination.hasNext = /rel="?next"?/i.test(link)
+      if (pagination && link) updatePagination(pagination, link, url)
 
       const contentType = response.headers?.get?.('content-type') ?? ''
       if (!contentType.includes('application/json')) {

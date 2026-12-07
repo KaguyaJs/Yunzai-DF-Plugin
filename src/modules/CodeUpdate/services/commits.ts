@@ -7,6 +7,7 @@ import { getRepoKey, getRepoRedisKey } from '../utils/repo'
 import { resolveBranch } from '../utils/autoBranch'
 import { activityOptions, safeActivityUrl } from '../utils/activity'
 import { commitDiffOptions, normalizeCodeDiff } from '../utils/diff'
+import { commitDiffStats } from '../utils/diffStats'
 import { redisHeler } from '../utils/redis'
 
 export interface PendingCommit {
@@ -21,16 +22,21 @@ export type CommitDiffCache = Map<string, Promise<CodeDiff>>
 
 async function readCommitDiff (rule: RepoConfig, commit: Commit, options: ReturnType<typeof commitDiffOptions>): Promise<CodeDiff> {
   const url = safeActivityUrl(commit.html_url)
+  const known = commitDiffStats(commit)
   try {
-    const data = await GitApi.getCommitDiff(rule.provider, rule.repo, commit.sha, options.diffMaxFiles)
+    const data = await GitApi.getCommitDiff(rule.provider, rule.repo, commit.sha, options.diffMaxFiles, known.files)
     if (data === false) throw new Error('暂时无法获取diff')
-    const stats = data.stats ?? { ...commit.stats, files: commit.files?.length }
+    const stats = {
+      files: data.stats?.files ?? known.files,
+      additions: data.stats?.additions ?? known.additions,
+      deletions: data.stats?.deletions ?? known.deletions
+    }
     const diff = normalizeCodeDiff(data, url, options, stats)
-    if (!diff.files.length && (diff.fileCount > 0 || (stats.additions ?? 0) + (stats.deletions ?? 0) > 0)) throw new Error('接口未提供文件diff，请查看原文')
+    if (!diff.files.length && (diff.fileCount !== 0 || (stats.additions ?? 0) + (stats.deletions ?? 0) > 0)) throw new Error('接口未提供文件diff')
     return diff
   } catch (error) {
     logger.warn(`获取 ${rule.provider} ${rule.repo} commit ${commit.sha} diff 失败: `, error)
-    return { url, fileCount: commit.files?.length ?? 0, hasMoreFiles: false, collapsed: true, files: [], unavailable: 'Diff暂不可用，请查看提交原文' }
+    return { url, fileCount: known.files ?? null, hasMoreFiles: false, collapsed: true, files: [], unavailable: 'Diff暂不可用' }
   }
 }
 

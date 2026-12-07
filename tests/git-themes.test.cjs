@@ -224,7 +224,7 @@ test('全部主题将同分支四条提交显示为一张卡片，逐条详情�
   }
 })
 
-test('所有主题的合并和单条提交支持diff展开、折叠、不可用时回退旧样式和原文安全转义', async () => {
+test('所有主题的合并、单条提交和PR共用简洁diff，保留真实文件数与安全转义', async () => {
   const h = createHarness({ config: { multiPage: -1 } })
   const { CODE_UPDATE_THEMES } = h.load('@CodeUpdate/utils/theme')
   const { generateScreenshot } = h.load('@CodeUpdate/services/screenshot')
@@ -241,14 +241,64 @@ test('所有主题的合并和单条提交支持diff展开、折叠、不可用�
     for (const useString of [false, true]) {
       const values = { ...data, _res_path: resources, pluResPath: useString ? pathToFileURL(resources).href : resources, sys: { scale: '', copyright: 'fixture' } }
       const html = useString ? template.render(source, values) : template(path.join(resources, `${name}.html`), values)
-      assert.equal((html.match(/class="pr-diff /g) || []).length, 5, preset.name)
-      for (const text of ['已展开', '已收起', 'resources/logo.png', '未提供文本diff', '提交原文', 'PR原文']) assert.ok(html.includes(text), `${preset.name}: ${text}`)
+      assert.equal((html.match(/class="pr-diff"/g) || []).length, 5, preset.name)
+      for (const text of ['8 个文件 · 仅列出 1 个', '1 个文件', 'resources/logo.png', '未提供文本diff']) assert.ok(html.includes(text), `${preset.name}: ${text}`)
+      assert.doesNotMatch(html, /代码 Diff|已展开|已收起|至少|查看完整 Diff|提交原文|PR原文|diff-heading|diff-state|diff-link/)
       assert.doesNotMatch(html, /Diff暂不可用|<script>|<img src=x>/)
       assert.deepEqual(data.lifeData[2].stats, { files: 3, additions: 48, deletions: 16 })
       assert.match(html, /(?:&lt;|&#60;)script(?:&gt;|&#62;)/)
       assert.match(html, /(?:&lt;|&#60;)img src=x(?:&gt;|&#62;)\.ts/)
       assert.equal((html.match(/class="commit-entry"/g) || []).length, 4)
     }
+  }
+})
+
+test('共享diff模板区分真实零文件、未知总数和不可用，不将显示上限当作总数', () => {
+  const template = require('art-template')
+  const filename = path.join(project, 'resources/CodeUpdate/diff.html')
+  const sample = commitDiffDisplayFixtures()[1].diff
+  const exact = template(filename, { diff: sample })
+  assert.match(exact, /8 个文件 · 仅列出 1 个/)
+  const unknown = template(filename, { diff: { ...sample, fileCount: null } })
+  assert.match(unknown, /文件总数未知 · 已列出 1 个/)
+  const empty = template(filename, { diff: { ...sample, fileCount: 0, hasMoreFiles: false, files: [] } })
+  assert.match(empty, />0 个文件</)
+  assert.doesNotMatch(empty, /文件总数未知|已列出|仅列出/)
+  const unavailable = template(filename, { diff: { ...sample, unavailable: 'Diff暂不可用，请查看PR原文' } })
+  assert.match(unavailable, />Diff暂不可用</)
+  for (const html of [exact, unknown, empty, unavailable]) {
+    assert.doesNotMatch(html, /代码 Diff|已展开|已收起|至少|查看完整 Diff|提交原文|PR原文|<a\b/)
+  }
+})
+
+test('所有主题的提交、合并及PR在统计不完整时只显示已知值', async () => {
+  const h = createHarness({ config: { multiPage: -1 } })
+  const { CODE_UPDATE_THEMES } = h.load('@CodeUpdate/utils/theme')
+  const { generateScreenshot } = h.load('@CodeUpdate/services/screenshot')
+  const template = require('art-template')
+  const resources = path.join(project, 'resources')
+  const [first, second, , , development] = commitDisplayFixtures()
+  const pull = displayFixtures()[2]
+  first.stats = { additions: 2 }
+  second.stats = { files: 5 }
+  development.stats = { deletions: 3 }
+  pull.stats = { files: 9 }
+  delete pull.diff
+  for (const preset of CODE_UPDATE_THEMES) {
+    h.config.CodeUpdate.Theme = { Name: preset.name }
+    await generateScreenshot([first, second, development, pull], preset.name)
+    const { data, template: name } = h.screenshots.at(-1)
+    const html = template(path.join(resources, `${name}.html`), { ...data, _res_path: resources, pluResPath: resources, sys: { scale: '', copyright: 'fixture' } })
+    const stats = [...html.matchAll(/<div class="stats">([\s\S]*?)<\/div>/g)].map(match => match[1].replace(/\s+/g, ' ').trim())
+    assert.equal(stats.length, 4, preset.name)
+    assert.match(stats[0], /class="additions">\+2</)
+    assert.doesNotMatch(stats[0], /个文件|deletions/)
+    assert.match(stats[1], /class="file-count">5<\/span> 个文件/)
+    assert.doesNotMatch(stats[1], /additions|deletions/)
+    assert.match(stats[2], /class="deletions">-3</)
+    assert.doesNotMatch(stats[2], /个文件|additions/)
+    assert.match(stats[3], /class="file-count">9<\/span> 个文件发生了变化/)
+    assert.doesNotMatch(stats[3], /影响行数|additions|deletions/)
   }
 })
 

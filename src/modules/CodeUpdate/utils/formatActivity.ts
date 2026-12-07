@@ -32,6 +32,7 @@ export async function formatActivityInfo (event: ActivityEvent): Promise<Activit
   const renderedBody = body.text ? activityMarkdown.parse(body.text, { async: false }) : ''
   const authorText = `<span>${escapeHtml(author)}</span>`
   const timeText = `<span>${escapeHtml(timeAgo(event.occurredAt))}</span>`
+  const diff = activityOptions().showDiff && event.method === 'pulls' && !comment && event.diff ? displayPullRequestDiff(event.diff, item.stats?.files) : undefined
   return {
     activity: true,
     url: comment?.url || item.url,
@@ -41,8 +42,8 @@ export async function formatActivityInfo (event: ActivityEvent): Promise<Activit
     time_info: comment ? `${authorText} 评论于 ${timeText}` : `作者 ${authorText} · 活动于 ${timeText}`,
     text: `<span class="head">${escapeHtml(title.text)}</span>${renderedBody ? `<div class="activity-body">${renderedBody}</div>` : ''}`,
     translate: translated ? { label: getCodeUpdateTranslateName(), title: '已在渲染前自动翻译' } : false,
-    stats: comment ? undefined : item.stats,
-    diff: activityOptions().showDiff && event.method === 'pulls' && !comment && event.diff ? displayPullRequestDiff(event.diff) : undefined,
+    stats: comment || !item.stats ? undefined : { ...item.stats, files: diff && !diff.unavailable ? diff.fileCount ?? undefined : item.stats.files },
+    diff,
     detail: {
       kind: event.method === 'pulls' ? 'PR' : 'Issue',
       number: item.number,

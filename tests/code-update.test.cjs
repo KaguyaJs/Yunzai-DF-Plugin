@@ -1039,7 +1039,17 @@ test('手动检查全部分支在发现分支前给出提示，失败后回复�
 
 function diffRouter (h, data) {
   h.router = url => {
-    if (url.pathname.endsWith('/files')) return { data: Number(url.searchParams.get('page')) === 1 ? data.files : [], link: '<https://example.com/last>; rel="last"' }
+    if (url.pathname.endsWith('/files')) {
+      const page = Number(url.searchParams.get('page'))
+      const size = Number(url.searchParams.get('per_page'))
+      const last = Math.ceil(data.files.length / size)
+      const link = (number, rel) => `<${url.origin}${url.pathname}?per_page=${size}&page=${number}>; rel="${rel}"`
+      if (data.failAfterFirstPage && page > 1) return { status: 500 }
+      return {
+        data: data.files.slice((page - 1) * size, page * size),
+        link: page < last ? `${link(page + 1, 'next')}, ${link(last, 'last')}` : link(1, 'first')
+      }
+    }
     if (url.pathname.endsWith('.diff')) return { text: data.raw || '' }
     if (url.pathname.endsWith('/comments')) return { data: data.comments || [] }
     const number = url.pathname.match(/\/pulls\/(\d+)$/)?.[1]
@@ -1071,45 +1081,70 @@ test('PR diff默认关闭，开启后展示增删代码和行号，多群共享�
   }
 })
 
-test('diff超过文件或行数上限时收起代码，文件摘要和完整链接仍显示', async () => {
+test('PR超过文件或行数上限时保留准确摘要，完整diff链接只随消息发送', async () => {
   for (const byFiles of [true, false]) {
     const h = createHarness({ config: { FirstAdd: true, Activity: { ShowDiff: true, DiffMaxFiles: 2, DiffMaxLines: byFiles ? 40 : 2 } } })
     subscribe(h, 'pulls')
     const data = {
-      pulls: [item(1, { changed_files: byFiles ? 8 : 1, additions: 1, deletions: 1 })],
-      files: Array.from({ length: byFiles ? 3 : 1 }, (_, index) => ({ filename: `src/file${index}.ts`, additions: 1, deletions: 1, patch: SMALL_PATCH }))
+      pulls: [item(1, { html_url: 'https://github.com/owner/repo/pull/1', changed_files: byFiles ? 8 : 1 })],
+      files: Array.from({ length: byFiles ? 8 : 1 }, (_, index) => ({ filename: `src/file${index}.ts`, additions: 1, deletions: 1, patch: SMALL_PATCH }))
     }
     diffRouter(h, data)
     await h.load('@CodeUpdate').CodeUpdate(true)
     const info = h.screenshots[0].data.lifeData[0]
     assert.equal(info.diff.collapsed, true)
+    assert.equal(info.diff.fileCount, byFiles ? 8 : 1)
     assert.equal(info.diff.files.length, byFiles ? 2 : 1)
     assert.ok(info.diff.files.every(file => file.lines.length === 0))
+    assert.equal(h.requests.filter(({ url }) => url.pathname.endsWith('/files')).length, 1)
+    assert.ok(h.deliveries[0].message.some(value => typeof value === 'string' && value.includes(info.diff.url)))
     const template = require('art-template')
     const html = template(path.join(project, 'resources/CodeUpdate/index.html'), { pluResPath: '', sys: { scale: '', copyright: '' }, lifeData: [info] })
-    assert.match(html, /已收起/)
+    assert.match(html, byFiles ? /8 个文件/ : /1 个文件/)
     assert.match(html, /src\/file0.ts/)
-    assert.doesNotMatch(html, /oldValue|newValue/)
+    assert.doesNotMatch(html, /至少|代码\s*Diff|已收起|已展开|查看完整\s*Diff|PR原文|\/pull\/1\/files|oldValue|newValue/i)
   }
 })
 
-test('diff获取失败仍推送PR并建立进度，代码版本变化时不会展示其他版本的diff', async () => {
-  for (const changed of [false, true]) {
+test('PR缺少文件统计时分页确认总数，无法读到最后一页时只展示已取得的文件', async () => {
+  for (const failAfterFirstPage of [false, true]) {
     const h = createHarness({ config: { FirstAdd: true, Activity: { ShowDiff: true } } })
     subscribe(h, 'pulls')
-    let version = 'aaaaa'
+    const files = Array.from({ length: 11 }, (_, index) => ({ filename: `src/file${index}.ts`, patch: SMALL_PATCH }))
+    diffRouter(h, { pulls: [item(1)], files, failAfterFirstPage })
+    await h.load('@CodeUpdate').CodeUpdate(true)
+    const info = h.screenshots[0].data.lifeData[0]
+    assert.equal(info.diff.fileCount, failAfterFirstPage ? null : 11)
+    assert.equal(info.diff.files.length, 3)
+    assert.equal(info.diff.collapsed, true)
+    const template = require('art-template')
+    const html = template(path.join(project, 'resources/CodeUpdate/index.html'), { pluResPath: '', sys: { scale: '', copyright: '' }, lifeData: [info] })
+    assert.match(html, failAfterFirstPage ? /文件总数未知 · 已列出 3 个/ : /11 个文件 · 仅列出 3 个/)
+    assert.doesNotMatch(html, /至少|4 个文件/)
+  }
+})
+
+test('diff获取失败或PR的源、目标和文件总数变化时仍推送，但不展示其他版本的diff', async () => {
+  for (const changed of ['request', 'head', 'base', 'count']) {
+    const h = createHarness({ config: { FirstAdd: true, Activity: { ShowDiff: true } } })
+    subscribe(h, 'pulls')
+    let filesFetched = false
     h.router = url => {
       if (url.pathname.endsWith('/files')) {
-        version = 'new-version'
-        return changed ? { data: [{ filename: 'main.ts', patch: SMALL_PATCH }], link: '<https://example.com/last>; rel="last"' } : { status: 500 }
+        filesFetched = true
+        return changed === 'request' ? { status: 500 } : { data: [{ filename: 'main.ts', patch: SMALL_PATCH }] }
       }
-      const current = item(1, { head: { sha: version } })
+      const current = item(1, {
+        head: { sha: filesFetched && changed === 'head' ? 'new-head' : 'old-head' },
+        base: { ref: 'main', sha: changed === 'count' ? undefined : filesFetched && changed === 'base' ? 'new-base' : 'old-base' },
+        changed_files: filesFetched && changed === 'count' ? 1 : 8
+      })
       return { data: /\/pulls\/1$/.test(url.pathname) ? current : [current] }
     }
     await h.load('@CodeUpdate').CodeUpdate(true)
     assert.equal(h.deliveries.length, 1)
-    assert.match(h.screenshots[0].data.lifeData[0].diff.unavailable, /暂不可用/)
-    assert.equal(h.screenshots[0].data.lifeData[0].diff.files.length, 0)
+    assert.match(h.screenshots[0].data.lifeData[0].diff.unavailable, /暂不可用/, changed)
+    assert.equal(h.screenshots[0].data.lifeData[0].diff.files.length, 0, changed)
     assert.ok(Object.keys(JSON.parse([...h.store.values()][0]).items).includes('1'))
   }
 })

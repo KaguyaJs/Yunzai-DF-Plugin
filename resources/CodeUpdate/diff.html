@@ -1,12 +1,8 @@
-<div class="pr-diff {{if diff.collapsed}}diff-collapsed{{/if}}">
-  <div class="diff-heading">
-    <span>代码 Diff</span>
-    <span class="diff-state">{{if diff.unavailable}}暂不可用{{else if diff.collapsed}}已收起{{else}}已展开{{/if}}</span>
-  </div>
+<div class="pr-diff">
   {{if diff.unavailable}}
-  <div class="diff-notice">{{diff.unavailable}}</div>
+  <div class="diff-notice">Diff暂不可用</div>
   {{else}}
-  <div class="diff-summary">{{if diff.hasMoreFiles}}至少 {{/if}}{{diff.fileCount}} 个文件{{if diff.collapsed}} · 改动较多，代码已收起{{/if}}</div>
+  <div class="diff-summary">{{if diff.fileCount != null}}{{diff.fileCount}} 个文件{{if diff.fileCount > diff.files.length}} · 仅列出 {{diff.files.length}} 个{{/if}}{{else}}文件总数未知{{if diff.files.length}} · 已列出 {{diff.files.length}} 个{{/if}}{{/if}}</div>
   {{each diff.files file}}
   <div class="diff-file">
     <div class="diff-file-heading"><span class="diff-file-name">{{file.filename}}</span><span class="diff-file-status">{{file.status}}</span><span class="additions">+{{file.additions}}</span><span class="deletions">-{{file.deletions}}</span></div>
@@ -19,8 +15,5 @@
     {{/if}}
   </div>
   {{/each}}
-  {{if diff.hasMoreFiles}}<div class="diff-notice">其余文件已收起</div>{{/if}}
-  {{if !diff.fileCount}}<div class="diff-notice">没有文件改动</div>{{/if}}
   {{/if}}
-  {{if diff.url}}<a class="diff-link" href="{{diff.url}}">查看完整 Diff · {{kind}}原文</a>{{/if}}
 </div>

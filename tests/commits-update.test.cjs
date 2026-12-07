@@ -119,6 +119,7 @@ test('提交diff按独立文件与总行数上限折叠，边界值可以展开'
   for (const { files, lines, collapsed } of [
     { files: 2, lines: 8, collapsed: false },
     { files: 3, lines: 40, collapsed: true },
+    { files: 9, lines: 40, collapsed: true },
     { files: 1, lines: 4, collapsed: false },
     { files: 1, lines: 3, collapsed: true }
   ]) {
@@ -129,6 +130,7 @@ test('提交diff按独立文件与总行数上限折叠，边界值可以展开'
     await h.load('@CodeUpdate').CodeUpdate(true)
     const diff = h.screenshots[0].data.lifeData[0].diff
     assert.equal(diff.collapsed, collapsed)
+    assert.equal(diff.fileCount, files)
     assert.equal(diff.files.length, Math.min(2, files))
     assert.equal(diff.hasMoreFiles, files > 2)
     assert.ok(diff.files.every(file => collapsed ? file.lines.length === 0 : file.lines.length === 4))
@@ -136,11 +138,51 @@ test('提交diff按独立文件与总行数上限折叠，边界值可以展开'
   }
 })
 
+test('GitHub提交没有总数字段时从分页得到真实文件数，卡片与diff摘要不使用首屏数量', async () => {
+  const h = createHarness({ config: { FirstAdd: true, Commit: { ShowDiff: true } } })
+  const files = diffFiles(19)
+  subscribe(h, 'commits', { branch: 'main' })
+  fixture(h, { values: [commit('aaaaaa', [], { stats: { additions: 19, deletions: 19 }, files: files.slice(0, 4) })] })
+  installDiffRouter(h, (sha, url) => {
+    const size = Number(url.searchParams.get('per_page'))
+    const page = Number(url.searchParams.get('page'))
+    const offset = (page - 1) * size
+    const pageLink = (number, rel) => `<${url.origin}${url.pathname}?per_page=${size}&page=${number}>; ${rel === 'next' ? 'type="application/json"; ' : ''}rel="${rel}"`
+    const link = offset + size < files.length ? `${pageLink(page + 1, 'next')}, ${pageLink(Math.ceil(files.length / size), 'last')}` : pageLink(1, 'first')
+    return { data: { sha, files: files.slice(offset, offset + size) }, link }
+  })
+  await h.load('@CodeUpdate').CodeUpdate(true)
+  const { diff, stats } = h.screenshots[0].data.lifeData[0]
+  assert.equal(diff.fileCount, 19)
+  assert.equal(stats.files, 19)
+  assert.equal(diff.files.length, 3)
+  assert.equal(diff.collapsed, true)
+  assert.ok(diff.files.every(file => !file.lines.length))
+  assert.deepEqual(diffRequests(h).map(({ url }) => Number(url.searchParams.get('page'))), [1, 5])
+})
+
+test('提交详情已提供文件总数时不必翻页，超出平台上限则不把列表长度当成总数', async () => {
+  for (const { provider, changes, redirect, expected } of [
+    { provider: 'GitHub', changes: { changed_files: 26, files: diffFiles(4) }, redirect: nextPage, expected: 26 },
+    { provider: 'Gitcode', changes: { stats: { too_large: true }, files: diffFiles(4) }, expected: null }
+  ]) {
+    const h = createHarness({ config: { Commit: { ShowDiff: true } } })
+    h.router = () => ({ data: { sha: 'aaaaaa', ...changes }, link: redirect })
+    const data = await h.load('@/modules/GitApi').default.getCommitDiff(provider, 'owner/repo', 'aaaaaa', 3)
+    const { normalizeCodeDiff, commitDiffOptions } = h.load('@CodeUpdate/utils/diff')
+    const diff = normalizeCodeDiff(data, '', commitDiffOptions())
+    assert.equal(diff.fileCount, expected, provider)
+    assert.equal(diff.collapsed, true, provider)
+    assert.equal(diff.files.length, 3, provider)
+    assert.equal(h.requests.length, 1, provider)
+  }
+})
+
 test('diff接口失败、SHA不匹配或缺少文件时回退关闭diff的样式，保留commit统计且重试不再请求', async () => {
   for (const response of [false, { status: 500 }, { data: { sha: 'different-sha', files: diffFiles() } }, { data: { sha: 'aaaaaa' } }]) {
     const h = createHarness({ config: { FirstAdd: true, Commit: { ShowDiff: true } } })
     subscribe(h, 'commits', { branch: 'main' })
-    fixture(h, { values: [commit('aaaaaa', [], { stats: { additions: 7, deletions: 2 }, files: diffFiles(2) })] })
+    fixture(h, { values: [commit('aaaaaa', [], { changed_files: 5, stats: { additions: 7, deletions: 2 }, files: diffFiles(2) })] })
     installDiffRouter(h, () => response)
     h.failures.add('Group:10001')
     const { CodeUpdate } = h.load('@CodeUpdate')
@@ -148,7 +190,7 @@ test('diff接口失败、SHA不匹配或缺少文件时回退关闭diff的样式
     assert.equal(h.deliveries.length, 1)
     const info = h.screenshots[0].data.lifeData[0]
     assert.equal(info.diff, undefined)
-    assert.deepEqual(info.stats, { files: 2, additions: 7, deletions: 2 })
+    assert.deepEqual(info.stats, { files: 5, additions: 7, deletions: 2 })
     const pending = journal(h).pending.aaaaaa
     assert.match(pending.diff.unavailable, /Diff暂不可用/)
     h.config.CodeUpdate.Commit.ShowDiff = false
@@ -301,10 +343,22 @@ test('Gitea提交diff使用固定SHA原始接口，二进制文件保留提示�
   const big = await api.getCommitDiff('MyGitea', 'owner/repo', 'aaaaaa', 3)
   assert.equal(reads, 1)
   assert.equal(big.truncated, true)
-  assert.equal(utils.normalizeCodeDiff(big, '', utils.commitDiffOptions()).collapsed, true)
+  const limited = utils.normalizeCodeDiff(big, '', utils.commitDiffOptions())
+  assert.equal(limited.collapsed, true)
+  assert.equal(limited.fileCount, null)
   h.router = () => ({ chunks: [JSON.stringify({ sha: 'aaaaaa', files: [{ filename: 'big.ts', patch: 'x'.repeat(600000) }] }), 'must-not-be-read'], onChunk: () => reads++ })
   assert.equal(await api.getCommitDiff('GitHub', 'owner/repo', 'aaaaaa', 3), false)
   assert.equal(reads, 2)
+})
+
+test('旧待发diff的部分计数不会作为真实总数重新展示', () => {
+  const h = createHarness({ config: { Commit: { ShowDiff: true } } })
+  const { normalizeCodeDiff, displayCodeDiff, commitDiffOptions } = h.load('@CodeUpdate/utils/diff')
+  const options = commitDiffOptions()
+  const exact = normalizeCodeDiff({ kind: 'files', files: diffFiles(8), hasMore: false }, '', options)
+  const { fileCountExact, ...oldDiff } = exact
+  assert.equal(displayCodeDiff(exact, options).fileCount, 8)
+  assert.equal(displayCodeDiff({ ...oldDiff, fileCount: 4 }, options).fileCount, null)
 })
 
 test('连续同秒提交逐条推送，首次静默且成功后不重复', async () => {
