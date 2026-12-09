@@ -1,5 +1,17 @@
 # Changelog
 
+## [2.14.1](https://github.com/KaguyaJs/Yunzai-DF-Plugin/compare/yunzai-df-plugin-v2.14.0...yunzai-df-plugin-v2.14.1) (2026-12-09)
+
+
+### 🐛 Bug 修复
+
+* **CodeUpdate:** 修正 Diff 文件计数并精简推送卡片 ([0b0fbe4](https://github.com/KaguyaJs/Yunzai-DF-Plugin/commit/0b0fbe4b7cf9a2305de40b72619f9e1dc6622f2e))
+
+
+### 🔐 安全修复
+
+* 关于 Guoba-Plugin 鉴权漏洞及 XingYue-plugin 恶意插件的紧急安全公告 ([8202d27](https://github.com/KaguyaJs/Yunzai-DF-Plugin/commit/8202d2781a574349f69a997f848d37ff4aba5536))
+
 ## [2.14.0](https://github.com/KaguyaJs/Yunzai-DF-Plugin/compare/yunzai-df-plugin-v2.13.0...yunzai-df-plugin-v2.14.0) (2026-11-28)
 
 
