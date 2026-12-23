@@ -15,6 +15,8 @@ interface OptionsType extends RequestInit {
    * @default true
    */
   log?: boolean | 'trace' | 'debug' | 'info' | 'mark' | 'warn' | 'error'
+  /** 由调用方处理请求异常，保留原始错误类型和堆栈。 */
+  throwOnError?: boolean
 }
 
 export class Request {
@@ -99,7 +101,7 @@ export class Request {
     options: OptionsType,
     body?: unknown
   ): Promise<T | string | Response | false> {
-    const { log = true, ...fetchOptions } = options
+    const { log = true, throwOnError, ...fetchOptions } = options
     try {
       if (fetchOptions.signal === undefined) fetchOptions.signal = AbortSignal.timeout(30_000)
       if (config.proxy.open && config.proxy.url) fetchOptions.agent = new HttpsProxyAgent(config.proxy.url)
@@ -123,7 +125,8 @@ export class Request {
           return await response.json() as T
       }
     } catch (error) {
-      logger[typeof log === 'boolean' ? 'error' : log](`${method}请求失败:`, error)
+      if (throwOnError) throw error
+      if (log) logger[typeof log === 'boolean' ? 'error' : log](`${method}请求失败:`, error)
       return false
     }
   }

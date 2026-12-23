@@ -4,6 +4,7 @@ import type { Response } from 'node-fetch'
 import type { Commit, DiffStats, GitDiff, GitDiffFile, GitApiMethod, GitCommitDataType, GitReleaseDataType, GitActivityMethod, GitActivityItem, GitActivityComment, GitPullRequestDiff } from '@/types'
 import { commitDiffStats, diffCount } from '../CodeUpdate/utils/diffStats'
 import { releaseIdentity } from '../CodeUpdate/utils/release'
+import { logUpdateDebug, redactGitLog } from '../CodeUpdate/utils/log'
 type Provider = 'GitHub' | 'Gitee' | 'Gitcode' | 'CNB' | string
 
 interface Pagination {
@@ -35,14 +36,21 @@ function basePath (pathname: string) {
   return pathname.replace(/\/+$/, '')
 }
 
-function safeUrl (input: string | URL) {
-  const url = new URL(input)
-  url.username = ''
-  url.password = ''
-  for (const key of ['access_token', 'token']) {
-    if (url.searchParams.has(key)) url.searchParams.set(key, 'REDACTED')
+const httpHints: Record<number, string> = {
+  400: '请检查请求参数',
+  401: '请检查访问令牌是否有效',
+  403: '请检查令牌权限或降低请求频率',
+  404: '请检查仓库、分支或访问权限',
+  429: '请求过于频繁，请降低检查频率'
+}
+
+function requestHint (error: unknown) {
+  const failure = error as { name?: string, code?: string } | null
+  if (failure?.name === 'AbortError' || failure?.name === 'TimeoutError' || failure?.code === 'ETIMEDOUT') {
+    return '请求超时或已中止，请检查网络或代理后重试'
   }
-  return url.toString()
+  if (failure?.name === 'SyntaxError') return '响应解析失败，请检查 API 地址或代理'
+  return '网络请求失败，请检查网络或代理后重试'
 }
 
 function updatePagination (pagination: Pagination, link: string, requestUrl: string | URL) {
@@ -234,7 +242,7 @@ export default new class RepoService {
       for (let page = 1; page <= 100; page++) {
         url.searchParams.set('page', String(page))
         const pagination: { hasNext?: boolean } = {}
-        const data = await this.fetchData<GitReleaseDataType>(url, headers, repo, source, pagination)
+        const data = await this.fetchData<GitReleaseDataType>(url, headers, `${repo} releases`, source, pagination)
         if (data === false) return false as any
         if (!Array.isArray(data) || data.some(release => !release || !releaseIdentity(release))) {
           logger.error(`${source} ${repo} 的 Release 接口未返回有效列表`)
@@ -255,8 +263,9 @@ export default new class RepoService {
       logger.error(`${source} ${repo} 的 Release 草稿超过分页上限，跳过本次检查`)
       return false as any
     }
-    logger.trace('请求 URL:', safeUrl(url))
-    return await this.fetchData<GitCommitDataType | GitReleaseDataType>(url, headers, repo, source) as any
+    logger.trace('请求 URL:', redactGitLog(url.href))
+    const target = sha ? `${repo} commits (${sha})` : `${repo} commits`
+    return await this.fetchData<GitCommitDataType | GitReleaseDataType>(url, headers, target, source) as any
   }
 
   /** Freeze the tip for every page and return only a completely observed commit range. */
@@ -272,7 +281,10 @@ export default new class RepoService {
     const maxPages = Math.max(1, Math.min(1000, Math.floor(options.maxPages || 20)))
     if (/cnb/i.test(source)) return this.getCNBCommitUpdates(source, repo, baseSha, headSha, pageSize * maxPages)
     const { apiUrl, token } = apiUrlFor(source)
-    if (!apiUrl) return false
+    if (!apiUrl) {
+      logger.error(`${source} ${repo} commits 数据源未知，请检查 API 地址`)
+      return false
+    }
     const url = new URL(apiUrl)
     url.pathname = `${basePath(url.pathname)}/${repo.split('/').map(encodeURIComponent).join('/')}/commits`
     url.searchParams.set('sha', headSha)
@@ -283,7 +295,7 @@ export default new class RepoService {
     for (let page = 1; page <= maxPages; page++) {
       url.searchParams.set('page', String(page))
       const pagination: { hasNext?: boolean } = {}
-      const data = await this.fetchData<Commit[]>(url, this.getHeaders(source, token), repo, source, pagination)
+      const data = await this.fetchData<Commit[]>(url, this.getHeaders(source, token), `${repo} commits`, source, pagination)
       if (data === false) return false
       if (!Array.isArray(data) || data.some(commit => !validCommit(commit))) {
         logger.error(`${source} ${repo} 的 Commit 接口未返回有效列表，保留检查进度`)
@@ -331,6 +343,10 @@ export default new class RepoService {
   /** CNB's existing SHA-detail endpoint avoids assuming an undocumented list-ref parameter. */
   private async getCNBCommitUpdates (source: Provider, repo: string, base: string, head: string, budget: number): Promise<{ commits: Commit[], reset: boolean } | false> {
     const commits = new Map<string, Commit>()
+    const invalidHistory = (): false => {
+      logger.error(`${source} ${repo} 的 Commit 父链异常，保留检查进度`)
+      return false
+    }
     while (commits.size < budget) {
       const range = commitRange(commits, base, head)
       if (range.metadataMissing) {
@@ -339,19 +355,21 @@ export default new class RepoService {
       }
       if (range.complete) {
         const ordered = orderCommits(commits, range.added)
-        return ordered === false || orderCommits(commits, new Set(commits.keys())) === false ? false : { commits: ordered, reset: false }
+        if (ordered === false || orderCommits(commits, new Set(commits.keys())) === false) return invalidHistory()
+        return { commits: ordered, reset: false }
       }
       if (!range.newFrontier.size && !range.reachedBase && commits.has(head)) {
-        if (orderCommits(commits, new Set(commits.keys())) === false) return false
+        if (orderCommits(commits, new Set(commits.keys())) === false) return invalidHistory()
         return { commits: [commits.get(head)!], reset: true }
       }
       const next = Array.from(range.newFrontier.size ? range.newFrontier : range.oldFrontier)
         .filter(sha => !commits.has(sha)).slice(0, Math.min(4, budget - commits.size))
-      if (!next.length) return false
+      if (!next.length) return invalidHistory()
       const results = await Promise.all(next.map(sha => this.getRepositoryData(source, repo, 'commits', sha)))
       for (let index = 0; index < results.length; index++) {
         const commit = results[index]
-        if (commit === false || Array.isArray(commit) || !validCommit(commit) || commit.sha !== next[index]) {
+        if (commit === false) return false
+        if (Array.isArray(commit) || !validCommit(commit) || commit.sha !== next[index]) {
           logger.error(`${source} ${repo} 的 Commit 详情与固定 SHA 不一致或获取失败，保留检查进度`)
           return false
         }
@@ -388,7 +406,7 @@ export default new class RepoService {
     for (let page = 1; page <= 1000; page++) {
       url.searchParams.set('page', String(page))
       const pagination: { hasNext?: boolean } = {}
-      const data = await this.fetchData<{ name: string }[]>(url, this.getHeaders(source, token), repo, source, pagination)
+      const data = await this.fetchData<{ name: string }[]>(url, this.getHeaders(source, token), `${repo} 分支列表`, source, pagination)
       if (data === false) return false
       if (!Array.isArray(data) || data.some(branch => typeof branch?.name !== 'string' || !branch.name)) {
         logger.error(`${source} ${repo} 的分支接口未返回有效列表`)
@@ -423,7 +441,7 @@ export default new class RepoService {
     repo: string,
     url: URL,
     headers: Record<string, string>,
-    options: { pageSize: number, maxPages: number, stopBefore?: number }
+    options: { operation: string, pageSize: number, maxPages: number, stopBefore?: number }
   ): Promise<T[] | false> {
     const result: T[] = []
     const pageSize = Math.max(1, Math.min(100, options.pageSize))
@@ -431,7 +449,7 @@ export default new class RepoService {
     for (let page = 1; page <= options.maxPages; page++) {
       url.searchParams.set('page', String(page))
       const pagination: { hasNext?: boolean } = {}
-      const data = await this.fetchData<T[]>(url, headers, repo, source, pagination)
+      const data = await this.fetchData<T[]>(url, headers, `${repo} ${options.operation}`, source, pagination)
       if (data === false) return false
       if (!Array.isArray(data)) {
         logger.error(`${source} ${repo} 的 PR/Issue 接口未返回列表`)
@@ -458,6 +476,7 @@ export default new class RepoService {
     if (options.since && method === 'issues' && /github/i.test(source)) url.searchParams.set('since', options.since)
     const data = await this.activityCollection<GitActivityItem>(source, repo, url, headers, {
       ...options,
+      operation: method,
       stopBefore: options.since ? Date.parse(options.since) : undefined
     })
     if (data === false) return false
@@ -467,7 +486,7 @@ export default new class RepoService {
 
   async getActivityItem (source: Provider, repo: string, method: GitActivityMethod, number: string): Promise<GitActivityItem | false> {
     const { url, headers } = this.activityUrl(source, repo, `${method}/${encodeURIComponent(number)}`)
-    return this.fetchData<GitActivityItem>(url, headers, repo, source)
+    return this.fetchData<GitActivityItem>(url, headers, `${repo} ${method} #${number}`, source)
   }
 
   /** Called only for outgoing commits; the immutable SHA keeps retries tied to the observed code. */
@@ -513,7 +532,8 @@ export default new class RepoService {
     })
     const getPage = async (page: number, pagination: Pagination) => {
       url.searchParams.set('page', String(page))
-      const data = await this.fetchData<Commit | GitDiffFile[]>(url, headers, repo, source, pagination, DIFF_BYTES)
+      const target = `${repo} ${commitSha ? '提交' : 'PR'} diff`
+      const data = await this.fetchData<Commit | GitDiffFile[]>(url, headers, target, source, pagination, DIFF_BYTES)
       if (data === false) return
       if (!commitSha) return Array.isArray(data) ? { files: data } : undefined
       if (Array.isArray(data) || data?.sha !== commitSha || !Array.isArray(data.files)) return
@@ -566,13 +586,16 @@ export default new class RepoService {
 
   private async fetchUnifiedDiff (source: Provider, repo: string, url: URL, headers: Record<string, string>, label: string): Promise<GitDiff | false> {
     try {
-      const response = await request.get(url, 'raw', { headers: { ...headers, Accept: 'text/plain' }, log: false })
-      if (!response || !response.ok) return false
+      const response = await request.get(url, 'raw', { headers: { ...headers, Accept: 'text/plain' }, log: false, throwOnError: true })
+      if (!response || !response.ok) {
+        logUpdateDebug(`${source} ${repo} ${label} diff 请求失败：${url}`, response && `HTTP ${response.status} ${response.statusText}`)
+        return false
+      }
       const { text, truncated } = await this.readLimitedBody(response, DIFF_BYTES)
       if (text.trim() && !/^diff --git /m.test(text)) return false
       return { kind: 'unified', text, truncated }
-    } catch (error: any) {
-      logger.warn(`获取 ${source} ${repo} ${label} diff 失败: ${error?.name ?? 'Error'}`)
+    } catch (error) {
+      logUpdateDebug(`${source} ${repo} ${label} diff 请求失败：${url}`, error)
       return false
     }
   }
@@ -603,7 +626,7 @@ export default new class RepoService {
     const path = method === 'pulls' && /gitee|gitcode/i.test(source) ? 'pulls' : 'issues'
     const { url, headers } = this.activityUrl(source, repo, `${path}/${encodeURIComponent(number)}/comments`)
     if (/github|gitea/i.test(source)) url.searchParams.set('since', options.since)
-    const data = await this.activityCollection<GitActivityComment>(source, repo, url, headers, options)
+    const data = await this.activityCollection<GitActivityComment>(source, repo, url, headers, { ...options, operation: `${method} #${number} 评论` })
     if (data === false) return false
     if (data.some(item => !Number.isFinite(Date.parse(item.created_at)))) throw new Error('评论列表包含无效创建时间')
     return data.filter(item => Date.parse(item.created_at) >= Date.parse(options.since))
@@ -629,7 +652,7 @@ export default new class RepoService {
     if (/gitee/i.test(String(source || '')) && token) url.searchParams.set('access_token', token)
 
     const headers = this.getHeaders(source, token)
-    const data = await this.fetchData<{ default_branch?: string, name?: string }>(url, headers, repo, source)
+    const data = await this.fetchData<{ default_branch?: string, name?: string }>(url, headers, `${repo} 默认分支`, source)
     if (!data) return false
     return isCNB ? (data.name ?? '') : (data.default_branch ?? '')
   }
@@ -665,42 +688,28 @@ export default new class RepoService {
    * 通用 JSON 请求：包装底层 request 并做常见错误处理
    * @param url 请求地址
    * @param headers 可选请求头
-   * @param repo 仅用于日志
+   * @param target 仓库名称和请求类型，仅用于日志
    * @param source 仅用于日志
    * @returns 解析后的 JSON（泛型）或 false（失败）
    */
-  async fetchData<T = any> (url: string | URL, headers: Record<string, string> = {}, repo?: string, source?: Provider, pagination?: Pagination, maxBytes?: number): Promise<T | false> {
+  async fetchData<T = any> (url: string | URL, headers: Record<string, string> = {}, target?: string, source?: Provider, pagination?: Pagination, maxBytes?: number): Promise<T | false> {
+    const fail = (reason: string, detail?: unknown): false => {
+      const context = `${source ?? 'Git'} ${target ?? '仓库'}`
+      logger.error(`${context} ${reason}`)
+      logUpdateDebug(`${context} 请求失败：${url}`, detail)
+      return false
+    }
     try {
       const response = await request.get(url, 'raw', {
         headers,
-        log: false
+        log: false,
+        throwOnError: true
       })
-      if (!response) {
-        logger.error(`请求 ${String(source)} 失败: ${String(repo)}，网络请求未成功或已超时`)
-        return false
-      }
+      if (!response) return fail(requestHint(null))
 
       if (!response.ok) {
-        let msg = `状态码：${response.status} ${response?.statusText || ''}`
-        switch (response.status) {
-          case 400:
-            msg = '参数错误 (code: 400)'
-            break
-          case 401:
-            msg = '访问令牌无效或已过期 (code: 401)'
-            break
-          case 403:
-            msg = '请求达到Api速率限制或无权限，请尝试填写token或降低请求频率后重试 (code: 403)'
-            break
-          case 404:
-            msg = '未找到仓库 (code: 404)'
-            break
-          case 500:
-            msg = '服务器错误 (code: 500)'
-            break
-        }
-        logger.error(`请求 ${logger.magenta(String(source))} 失败: ${logger.cyan(String(repo))}, ${msg}`)
-        return false
+        const status = `HTTP ${response.status}`
+        return fail(`请求失败（${status}），${httpHints[response.status] ?? '请稍后重试'}`, `${status} ${response.statusText}`)
       }
 
       const link = response.headers?.get?.('link')
@@ -708,22 +717,22 @@ export default new class RepoService {
 
       const contentType = response.headers?.get?.('content-type') ?? ''
       if (!contentType.includes('application/json')) {
-        logger.error(`响应非 JSON 格式: ${safeUrl(url)}`)
-        return false
+        return fail('响应不是 JSON，请检查 API 地址或代理', `Content-Type: ${contentType}`)
       }
 
       if (maxBytes && response.body) {
         const { text, truncated } = await this.readLimitedBody(response, maxBytes)
         if (truncated) {
-          logger.warn(`${source} ${repo} diff响应过大，改用原文查看`)
+          logger.warn(`${source} ${target} 响应过大，改用原文查看`)
           return false
         }
         return JSON.parse(text) as T
       }
-      return await response.json() as T
-    } catch (error: any) {
-      logger.error(`请求失败: ${safeUrl(url)}，错误类型: ${error?.name ?? 'Error'}`)
-      return false
+      const data = await response.json() as T
+      if (data === false || data == null) return fail('接口未返回有效数据，请检查 API 地址或代理')
+      return data
+    } catch (error) {
+      return fail(requestHint(error), error)
     }
   }
 }()

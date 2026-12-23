@@ -47,6 +47,17 @@ test('下载器返回原始二进制和规范化媒体类型，保留调用方�
   assert.deepEqual(h.logs, [])
 })
 
+test('关闭请求日志时网络异常保持静默，调用方可选择接收原始异常', async () => {
+  const h = createHarness()
+  const aborted = Object.assign(new Error('request aborted'), { name: 'AbortError' })
+  h.fetch = async () => { throw aborted }
+  const url = 'https://example.invalid/repo'
+  assert.equal(await h.request.get(url, 'raw', { log: false }), false)
+  await assert.rejects(h.request.get(url, 'raw', { log: false, throwOnError: true }), error => error === aborted)
+  assert.equal(h.calls.at(-1).options.throwOnError, undefined)
+  assert.deepEqual(h.logs, [])
+})
+
 test('未开启代理或代理地址为空时直接请求，未指定超时时使用默认信号', async () => {
   const h = createHarness()
   for (const proxy of [{ open: false, url: 'http://127.0.0.1:7890' }, { open: true, url: '' }]) {

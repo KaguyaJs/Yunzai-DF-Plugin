@@ -1,6 +1,6 @@
 import config from '@/config'
 import GitApi from '@/modules/GitApi'
-import { logger } from '@/utils'
+import { logUpdateError, ReportedGitError } from '../utils/log'
 import type { ActivityEvent, ActivityJournal, ActivitySnapshot, GitActivityItem } from '@/types'
 import type { RepoConfig, SubscriptionTarget } from '../utils/repo'
 import { getRepoBranch, getRepoType } from '../utils/repo'
@@ -52,7 +52,7 @@ async function enrichPullRequestDiff (event: ActivityEvent) {
     event.diff = normalizePullRequestDiff(data, event)
     if (!event.diff.files.length && event.diff.fileCount !== 0) throw new Error('接口未提供文件diff')
   } catch (error) {
-    logger.warn(`获取 ${event.provider} ${event.repo} PR #${item.number} diff 失败: `, error)
+    logUpdateError(`获取 ${event.provider} ${event.repo} PR #${item.number} diff 失败`, error, '请查看原文', 'warn')
     event.diff = { url: pullRequestDiffUrl(event), fileCount: fileCount ?? null, hasMoreFiles: false, collapsed: true, files: [], unavailable: 'Diff暂不可用' }
   }
 }
@@ -83,7 +83,7 @@ export async function fetchActivity (
   try {
     const since = existing ? new Date(Date.parse(existing.checkedAt) - options.overlapSeconds * 1000).toISOString() : undefined
     const data = await GitApi.getActivityItems(rule.provider, rule.repo, method, { ...options, since })
-    if (data === false) throw new Error('列表获取未完成，保留上次检查进度')
+    if (data === false) throw new ReportedGitError('列表获取未完成，保留上次检查进度')
     const unique = new Map<string, GitActivityItem>()
     for (const raw of data) {
       normalizeActivityItem(raw, method)
@@ -101,7 +101,7 @@ export async function fetchActivity (
       if (method === 'pulls' && (ambiguousMerge || (visible && (existing ? actions.length > 0 : (!isAuto || config.CodeUpdate.FirstAdd) && previewIndex < options.initialLimit)))) {
         const detail = await GitApi.getActivityItem(rule.provider, rule.repo, method, item.number)
         if (detail === false) {
-          if (ambiguousMerge) throw new Error(`无法确定 PR #${item.number} 是否合并，保留检查进度`)
+          if (ambiguousMerge) throw new ReportedGitError(`无法确定 PR #${item.number} 是否合并，保留检查进度`)
         } else {
           if (String(detail.number) !== item.number) throw new Error('PR 详情与请求编号不一致')
           item = normalizeActivityItem(detail, method)
@@ -141,7 +141,7 @@ export async function fetchActivity (
       }
       if (isAuto && existing && item.comments !== 0 && rules.some(candidate => activityEvents(candidate).includes('commented'))) {
         const comments = await GitApi.getActivityComments(rule.provider, rule.repo, method, item.number, { ...options, since: since! })
-        if (comments === false) throw new Error(`获取 #${item.number} 评论失败，保留检查进度`)
+        if (comments === false) throw new ReportedGitError(`获取 #${item.number} 评论失败，保留检查进度`)
         for (const comment of comments) {
           if (!/^[\w-]+$/.test(String(comment.id ?? ''))) throw new Error('评论数据缺少有效编号')
           const createdAt = activityDate(comment.created_at)
@@ -162,7 +162,7 @@ export async function fetchActivity (
     journal.checkedAt = checkedAt
     scanned = true
   } catch (error) {
-    logger.error(`获取 ${rule.provider} ${method} ${rule.repo} 活动失败: `, error)
+    logUpdateError(`获取 ${rule.provider} ${rule.repo} ${method} 活动失败`, error, '请检查接口返回的数据')
     journal = rollback
   }
   if (!isAuto) return previews

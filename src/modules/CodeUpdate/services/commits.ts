@@ -9,6 +9,7 @@ import { activityOptions, safeActivityUrl } from '../utils/activity'
 import { commitDiffOptions, normalizeCodeDiff } from '../utils/diff'
 import { commitDiffStats } from '../utils/diffStats'
 import { redisHeler } from '../utils/redis'
+import { logUpdateError, ReportedGitError } from '../utils/log'
 
 export interface PendingCommit {
   commit: Commit
@@ -35,7 +36,7 @@ async function readCommitDiff (rule: RepoConfig, commit: Commit, options: Return
     if (!diff.files.length && (diff.fileCount !== 0 || (stats.additions ?? 0) + (stats.deletions ?? 0) > 0)) throw new Error('接口未提供文件diff')
     return diff
   } catch (error) {
-    logger.warn(`获取 ${rule.provider} ${rule.repo} commit ${commit.sha} diff 失败: `, error)
+    logUpdateError(`获取 ${rule.provider} ${rule.repo} commit ${commit.sha} diff 失败`, error, '请查看原文', 'warn')
     return { url, fileCount: known.files ?? null, hasMoreFiles: false, collapsed: true, files: [], unavailable: 'Diff暂不可用' }
   }
 }
@@ -84,7 +85,7 @@ export async function fetchCommits (
   try {
     const branch = await resolveBranch(rule)
     const result = await GitApi.getRepositoryData(rule.provider, rule.repo, 'commits', branch)
-    if (result === false) throw new Error('无法获取分支最新提交，保留检查进度')
+    if (result === false) throw new ReportedGitError('无法获取分支最新提交，保留检查进度')
     const head = Array.isArray(result) ? result[0] : result
     if (!head || typeof head.sha !== 'string' || !head.sha) throw new Error('分支未返回有效提交标识，保留检查进度')
     if (!isAuto) return [{ commit: commitPayload(head), branch, journalKey, targets: recipients, diff: await enrichCommitDiff(rule, head, diffCache) }]
@@ -113,7 +114,7 @@ export async function fetchCommits (
     } else if (journal.cursor !== head.sha) {
       const options = activityOptions()
       const updates = await GitApi.getCommitUpdates(rule.provider, rule.repo, journal.cursor, head.sha, options)
-      if (updates === false) throw new Error('新增提交获取未完成，保留上次检查进度')
+      if (updates === false) throw new ReportedGitError('新增提交获取未完成，保留上次检查进度')
       if (updates.reset) logger.warn(`${rule.provider} ${rule.repo}:${branch} 的旧提交已不在当前历史中，从最新提交建立新基线，保留未完成投递`)
       commits = updates.commits.map(commit => commitPayload(commit.sha === head.sha ? head : commit))
       if (!commits.some(commit => commit.sha === head.sha)) throw new Error('新增提交列表缺少本轮 HEAD，保留检查进度')
@@ -140,7 +141,7 @@ export async function fetchCommits (
     journal.cursor = head.sha
     journal.branch = branch
   } catch (error) {
-    logger.error(`获取 ${rule.provider} commits ${rule.repo} 数据失败: `, error)
+    logUpdateError(`获取 ${rule.provider} ${rule.repo} commits 数据失败`, error, '请检查分支和接口数据')
     journal = rollback
   }
   if (!isAuto || !journal) return []

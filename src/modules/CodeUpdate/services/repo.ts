@@ -8,6 +8,7 @@ import { fetchActivity } from './activity'
 import { fetchCommits, type CommitDiffCache } from './commits'
 import { formatActivityInfo } from '../utils/formatActivity'
 import { isActivityMethod } from '../utils/activity'
+import { logUpdateError } from '../utils/log'
 import type { RepoConfig, SubscriptionTarget } from '../utils/repo'
 
 export type ReposListType = RepoConfig[]
@@ -36,6 +37,7 @@ export async function fetchUpdate (repoList: ReposListType, isAuto: boolean, tar
     const logRepo = repoPath(repo, item.branch)
     const redisKey = getRepoRedisKey(item)
     try {
+      logger.debug(`请求 ${logger.magenta(provider)} ${type}: ${logger.cyan(logRepo)}`)
       if (isActivityMethod(type)) {
         const activities = await fetchActivity(item, isAuto, targets, subscriptions.filter(candidate => getRepoKey(candidate) === key))
         for (const { event, journalKey, targets } of activities) {
@@ -43,7 +45,7 @@ export async function fetchUpdate (repoList: ReposListType, isAuto: boolean, tar
             const info = await formatActivityInfo(event)
             content.set(event.id, { info, sha: event.id, redisKey, repoKey: key, activity: { journalKey, eventId: event.id, targets } })
           } catch (error) {
-            logger.error(`渲染 ${provider} ${repo} #${event.item.number} 数据失败: `, error)
+            logUpdateError(`渲染 ${provider} ${repo} #${event.item.number} 数据失败`, error, '请查看 debug 日志')
           }
         }
         return
@@ -62,14 +64,13 @@ export async function fetchUpdate (repoList: ReposListType, isAuto: boolean, tar
               commit: { journalKey, sha: commit.sha, targets }
             })
           } catch (error) {
-            logger.error(`渲染 ${provider} ${repo} commit ${pending.commit.sha} 数据失败: `, error)
+            logUpdateError(`渲染 ${provider} ${repo} commit ${pending.commit.sha} 数据失败`, error, '请查看 debug 日志')
             // Preserve ordering for this repository: later commits wait for this payload to render.
             break
           }
         }
         return
       }
-      logger.debug(`请求 ${logger.magenta(provider)} ${type}: ${logger.cyan(logRepo)}`)
       const requestKey = JSON.stringify([provider.toLowerCase(), repo])
       let pending = releases.get(requestKey)
       if (!pending) {
@@ -121,7 +122,7 @@ export async function fetchUpdate (repoList: ReposListType, isAuto: boolean, tar
       const info = await formatReleaseInfo(data, provider, repo)
       content.set(key, { info, sha, redisKey, repoKey: key })
     } catch (error) {
-      logger.error(`获取 ${logger.magenta(provider)} ${type} ${logger.cyan(logRepo)} 数据出错: `, error)
+      logUpdateError(`获取 ${provider} ${logRepo} ${type} 数据失败`, error, '请查看 debug 日志')
     }
   }))
   return content

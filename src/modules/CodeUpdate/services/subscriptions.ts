@@ -4,6 +4,7 @@ import GitRepo from '@/utils/GitRepo'
 import { logger } from '@/utils'
 import { normalizeRepository } from '../../../config/codeUpdateRepository'
 import { getRepoKey, repoPath } from '../utils/repo'
+import { logUpdateError } from '../utils/log'
 import type { RepoConfig, SubscriptionTarget } from '../utils/repo'
 
 /** One expansion shared by fetching, recipient routing and key cleanup. */
@@ -45,7 +46,7 @@ export async function subscriptionSnapshot () {
         return result
       } catch (error) {
         complete = false
-        logger.error('展开仓库监听配置失败: ', error)
+        logUpdateError('展开仓库监听配置失败', error, '请检查监听类型和分支配置')
         return []
       }
     }))

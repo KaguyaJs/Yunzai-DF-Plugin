@@ -8,6 +8,7 @@ import { redisHeler, getRepoKey, getRepoType, getRepoRedisKey } from './utils'
 import type { RepoConfig } from './utils/repo'
 import { subscriptionSnapshot } from './services/subscriptions'
 import { activityOptions, isActivityMethod } from './utils/activity'
+import { logUpdateError } from './utils/log'
 import type { RepositoryUpdate } from './services/repo'
 import { PluginPath } from '@/utils/GitRepo'
 import { logGitRequestEstimate } from '@/utils/gitRequestEstimate'
@@ -60,7 +61,7 @@ async function checkUpdates (isAuto: boolean, e?: MessageEvent) {
   if (!isAuto && e) {
     const visible = groupUpdates(Array.from(updates.values())).map(group => group[0])
     const image = await generateScreenshot(visible.map(update => update.info), String(e.user_id)).catch(error => {
-      logger.error('汇总仓库更新截图失败：', error)
+      logUpdateError('汇总仓库更新截图失败', error, '请检查截图服务')
       return false as const
     })
     if (!image || (Array.isArray(image) && !image.length)) {
@@ -124,7 +125,7 @@ async function checkUpdates (isAuto: boolean, e?: MessageEvent) {
       }
     } catch (error) {
       assigned.forEach(key => failed.add(key))
-      logger.error(`推送仓库更新至 ${type} ${id} 失败: `, error)
+      logUpdateError(`推送仓库更新至 ${type} ${id} 失败`, error, '请稍后重试')
     }
   }
   if (isAuto) {

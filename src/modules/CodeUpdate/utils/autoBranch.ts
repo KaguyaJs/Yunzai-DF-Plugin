@@ -1,6 +1,7 @@
 import type { RepoConfig } from './repo'
 import GitApi from '@/modules/GitApi'
 import { defaultBranchMap } from '@CodeUpdate/data'
+import { ReportedGitError } from './log'
 
 /** 解析请求分支，保留用户配置及其缓存标识。 */
 export async function resolveBranch (cfg: RepoConfig): Promise<string> {
@@ -13,6 +14,7 @@ export async function resolveBranch (cfg: RepoConfig): Promise<string> {
   if (!cached || cached.expires <= Date.now()) {
     const pending = GitApi.getDefaultBranch(provider, repo)
       .then(defaultBranch => {
+        if (defaultBranch === false) throw new ReportedGitError('默认分支获取失败，跳过本次提交检查')
         if (!defaultBranch) throw new Error(`获取 ${provider} ${repo} 的默认分支失败，跳过本次提交检查`)
         return defaultBranch
       })

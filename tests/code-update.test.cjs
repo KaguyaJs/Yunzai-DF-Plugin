@@ -90,6 +90,89 @@ test('积压活动分批发送，成功的批次独立确认', async () => {
   assert.deepEqual(JSON.parse([...h.store.values()][0]).pending, {})
 })
 
+test('PR 请求中止只输出一行错误，脱敏后的请求和原始堆栈留在 debug，检查进度不变', async () => {
+  const h = createHarness()
+  subscribe(h, 'pulls')
+  const { CodeUpdate } = h.load('@CodeUpdate')
+  await CodeUpdate(true)
+  const before = [...h.store]
+  h.setNow('2026-11-10T08:02:00Z')
+  h.logs.length = 0
+  h.config.CodeUpdate.repos[0].ApiUrl = 'https://user:secret@example.invalid/repos?token=private-token'
+  h.router = url => {
+    const error = new Error(`request to ${url} aborted\nAuthorization: Bearer fixture-token`)
+    error.name = 'AbortError'
+    throw error
+  }
+  await CodeUpdate(true)
+  assert.deepEqual([...h.store], before)
+  const errors = h.logs.filter(log => log.name === 'error')
+  assert.equal(errors.length, 1)
+  assert.equal(errors[0].args.length, 1)
+  assert.match(errors[0].args[0], /GitHub.*owner\/repo.*pulls.*超时.*网络.*代理/)
+  assert.doesNotMatch(errors[0].args[0], /https?:|[\r\n]|AbortError|\[stack\]/)
+  const debug = h.logs.filter(log => log.name === 'debug').flatMap(log => log.args).join('\n')
+  assert.match(debug, /https:\/\/example\.invalid\/repos\/owner\/repo\/pulls\?.*page=1/)
+  assert.match(debug, /AbortError:.*\n[\s\S]*at h\.router/)
+  assert.match(debug, /保留上次检查进度/)
+  assert.doesNotMatch(h.logs.flatMap(log => log.args).join('\n'), /private-token|fixture-token|user:secret/)
+})
+
+test('读取 Git 接口响应时中止也只报告一次，异常中的 Gitee 令牌不会写入日志', async () => {
+  const h = createHarness()
+  h.config.CodeUpdate.repos = [{ provider: 'Gitee', token: 'private-token' }]
+  subscribe(h, 'issues', { provider: 'Gitee' })
+  h.router = url => ({
+    get data () {
+      throw Object.assign(new Error(`body aborted at ${url}`), { name: 'AbortError' })
+    }
+  })
+  await h.load('@CodeUpdate').CodeUpdate(true)
+  const errors = h.logs.filter(log => log.name === 'error')
+  assert.equal(errors.length, 1)
+  assert.match(errors[0].args[0], /Gitee owner\/repo issues.*超时/)
+  const debug = h.logs.filter(log => log.name === 'debug').map(log => log.args[0]).join('\n')
+  assert.match(debug, /AbortError: body aborted.*access_token=REDACTED/)
+  assert.doesNotMatch(debug, /private-token/)
+  assert.equal(h.store.size, 0)
+})
+
+test('并发检查失败按仓库类型分别给出 HTTP 状态和处理建议，URL 仅在 debug 展示', async () => {
+  const h = createHarness()
+  subscribe(h, ['commits', 'releases', 'issues'], { branch: ['main'] })
+  h.router = url => {
+    if (url.pathname.includes('/commits/')) return { status: 401 }
+    if (url.pathname.endsWith('/releases')) return { status: 429 }
+    return false
+  }
+  await h.load('@CodeUpdate').CodeUpdate(true)
+  const errors = h.logs.filter(log => log.name === 'error')
+  assert.equal(errors.length, 3)
+  for (const { args } of errors) {
+    assert.equal(args.length, 1)
+    assert.doesNotMatch(args[0], /https?:|[\r\n]/)
+  }
+  const messages = errors.map(log => log.args[0]).join('\n')
+  assert.match(messages, /commits.*401.*令牌/)
+  assert.match(messages, /releases.*429.*频率/)
+  assert.match(messages, /issues.*网络/)
+  assert.equal(h.store.size, 0)
+})
+
+test('仓库更新截图异常只在 debug 打印多行详情和堆栈', async () => {
+  const h = createHarness()
+  subscribe(h, 'issues')
+  installRouter(h, { issues: [item(1)] })
+  h.renderError = new Error('模板加载失败\n渲染器内部详情')
+  await h.load('@CodeUpdate').CodeUpdate(false, { user_id: 999, reply: async () => true })
+  const errors = h.logs.filter(log => log.name === 'error')
+  assert.equal(errors.length, 1)
+  assert.equal(errors[0].args.length, 1)
+  assert.match(errors[0].args[0], /截图失败.*模板加载失败/)
+  assert.doesNotMatch(errors[0].args[0], /[\r\n]|渲染器内部详情/)
+  assert.ok(h.logs.some(log => log.name === 'debug' && /渲染器内部详情\n\s+at /.test(log.args[0])))
+})
+
 test('网络失败时仍发送已有待投递事件，并保留原检查时间', async () => {
   const h = createHarness()
   subscribe(h)
@@ -619,6 +702,32 @@ test('无效时间或损坏记录不会静默推进游标或覆盖数据', async
 function commit (sha, parents = []) {
   return { sha, commit: { message: `fix: ${sha}`, author: { name: 'alice', date: '2026-11-10T08:00:00Z' }, committer: { name: 'alice' } }, parents: parents.map(sha => ({ sha })) }
 }
+
+test('手动检查仓库更新时，即使没有新动态也记录各类型和分支的请求', async () => {
+  const h = createHarness({ config: { Auto: false } })
+  subscribe(h, ['commits', 'releases', 'pulls', 'issues'], { branch: ['main', 'dev'] }, 1)
+  subscribe(h, ['commits', 'pulls'], { branch: ['main'] }, 2)
+  h.router = url => {
+    if (url.pathname.includes('/commits/')) return { data: commit('abcdef') }
+    if (url.pathname.endsWith('/releases')) return { data: [releaseItem()] }
+    return { data: [] }
+  }
+  const { GitRepoUpdate } = h.load('@/apps/CodeUpdate')
+  const replies = []
+  await new GitRepoUpdate().check({ msg: '#检查仓库更新', user_id: 999, reply: async message => replies.push(message) })
+  assert.equal(replies.at(-1), '检查完成，没有发现仓库有更新')
+  assert.deepEqual(h.requests.map(({ url }) => url.pathname.split('/owner/repo/')[1]).sort(), [
+    'commits/dev', 'commits/main', 'issues', 'pulls', 'releases'
+  ])
+  const requests = h.logs.filter(log => log.name === 'debug' && log.args[0].startsWith('请求 '))
+  assert.deepEqual(requests.map(log => log.args[0]).sort(), [
+    '请求 GitHub commits: owner/repo:dev',
+    '请求 GitHub commits: owner/repo:main',
+    '请求 GitHub issues: owner/repo',
+    '请求 GitHub pulls: owner/repo',
+    '请求 GitHub releases: owner/repo'
+  ])
+})
 
 test('一个仓库同时监听四种类型，多分支独立去重且每种活动只查询一次', async () => {
   const h = createHarness({ config: { FirstAdd: true } })
