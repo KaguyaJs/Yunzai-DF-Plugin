@@ -224,11 +224,6 @@ export const CodeUpdate: GuobaSchemas = [
             ]
           }
         },
-        {
-          field: 'note',
-          label: '备注',
-          component: 'Input'
-        }
       ]
     }
   },
