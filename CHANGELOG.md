@@ -1,5 +1,25 @@
 # Changelog
 
+## [2.15.0](https://github.com/KaguyaJs/Yunzai-DF-Plugin/compare/yunzai-df-plugin-v2.14.0...yunzai-df-plugin-v2.15.0) (2026-12-28)
+
+
+### ✨ 新功能
+
+* **CodeUpdate:** 优化经典原版并重写七套推送图片主题 ([74ba2ad](https://github.com/KaguyaJs/Yunzai-DF-Plugin/commit/74ba2ad50d9aafc7ceb223d4fc863932d1e45d05))
+
+
+### 🐛 Bug 修复
+
+* **CodeUpdate:** 修正 Diff 文件计数并精简推送卡片 ([0b0fbe4](https://github.com/KaguyaJs/Yunzai-DF-Plugin/commit/0b0fbe4b7cf9a2305de40b72619f9e1dc6622f2e))
+* **CodeUpdate:** 补全仓库检查日志并精简错误提示 ([2acc0f4](https://github.com/KaguyaJs/Yunzai-DF-Plugin/commit/2acc0f428e639c51a43b2e8b90e30965112b8e68))
+* 修复 Guoba 配置 schema 类型 ([30c0076](https://github.com/KaguyaJs/Yunzai-DF-Plugin/commit/30c00764ad437e8756a31eb77801acf916227567))
+* 移除未声明的仓库备注 schema ([5d41bc9](https://github.com/KaguyaJs/Yunzai-DF-Plugin/commit/5d41bc91def750040a8c95e3a552b3be42b32b8a))
+
+
+### 🔐 安全修复
+
+* 关于 Guoba-Plugin 鉴权漏洞及 XingYue-plugin 恶意插件的紧急安全公告 ([8202d27](https://github.com/KaguyaJs/Yunzai-DF-Plugin/commit/8202d2781a574349f69a997f848d37ff4aba5536))
+
 ## [2.14.0](https://github.com/KaguyaJs/Yunzai-DF-Plugin/compare/yunzai-df-plugin-v2.13.0...yunzai-df-plugin-v2.14.0) (2026-11-28)
 
 
