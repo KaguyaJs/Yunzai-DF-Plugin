@@ -50,24 +50,24 @@ async function main () {
     const cases = [
       ...CODE_UPDATE_THEMES.map(preset => ({ ...preset, themeName: preset.name, scale: 1, overview: true })),
       { ...CODE_UPDATE_THEMES.find(preset => preset.name === 'classic'), name: 'classic-2x', themeName: 'classic', scale: 2 },
-      { ...CODE_UPDATE_THEMES.find(preset => preset.name === 'light'), name: 'light-2x', themeName: 'light', scale: 2 },
-      { name: 'light-compact', label: '晨光 · 紧凑', themeName: 'light', scale: 1, settings: { Width: 520, Radius: 0 }, longContent: true },
+      { ...CODE_UPDATE_THEMES.find(preset => preset.name === 'blueprint'), name: 'blueprint-2x', themeName: 'blueprint', scale: 2 },
+      { name: 'blueprint-compact', label: '晴空蓝图 · 紧凑', themeName: 'blueprint', scale: 1, settings: { Width: 520, Radius: 0 }, longContent: true },
       {
-        name: 'dark-wide', label: '深空 · 自定义', themeName: 'dark', scale: 1,
+        name: 'midnight-wide', label: '曜石深空 · 自定义', themeName: 'midnight', scale: 1,
         settings: { Width: 1000, Radius: 28, Background: '#10232f', Surface: '#172f3e', Text: '#e7f3fa', Muted: '#a5c1d1', Accent: '#7ce0ca', Border: '#365563' }
       },
       ...CODE_UPDATE_THEMES.map(preset => ({ ...preset, name: `${preset.name}-commits`, themeName: preset.name, scale: 1, grouped: true })),
-      { name: 'ocean-commits-focus', label: '海盐蓝 · 连续提交', themeName: 'ocean', scale: 1, grouped: true, focused: true },
+      { name: 'porcelain-commits-focus', label: '青瓷笺 · 连续提交', themeName: 'porcelain', scale: 1, grouped: true, focused: true },
       { name: 'classic-commits-2x', label: '经典原版 · 连续提交', themeName: 'classic', scale: 2, grouped: true },
-      { name: 'pink-commits-compact', label: '樱花粉 · 紧凑', themeName: 'pink', scale: 1, settings: { Width: 520, Radius: 0 }, grouped: true, longCommits: true },
-      { name: 'dark-commits-wide', label: '深空 · 宽版', themeName: 'dark', scale: 2, settings: { Width: 1000, Radius: 28 }, grouped: true },
-      { name: 'light-commits-backlog', label: '晨光 · 提交积压', themeName: 'light', scale: 1, grouped: true, backlog: true },
+      { name: 'sakura-commits-compact', label: '绯樱晴雪 · 紧凑', themeName: 'sakura', scale: 1, settings: { Width: 520, Radius: 0 }, grouped: true, longCommits: true },
+      { name: 'midnight-commits-wide', label: '曜石深空 · 宽版', themeName: 'midnight', scale: 2, settings: { Width: 1000, Radius: 28 }, grouped: true },
+      { name: 'warmpaper-commits-backlog', label: '暖笺手札 · 提交积压', themeName: 'warmpaper', scale: 1, grouped: true, backlog: true },
       { name: 'classic-commits-diff', label: '经典原版 · 提交diff', themeName: 'classic', scale: 1, grouped: true, commitDiff: true },
-      { name: 'ocean-commits-diff', label: '海盐蓝 · 提交diff', themeName: 'ocean', scale: 1, grouped: true, commitDiff: true, focused: true },
-      { name: 'light-commits-diff-compact', label: '晨光 · 紧凑提交diff', themeName: 'light', scale: 1, settings: { Width: 520, Radius: 0 }, grouped: true, commitDiff: true },
-      { name: 'ocean-commit-diff', label: '海盐蓝 · 单条提交diff', themeName: 'ocean', scale: 1, commitDiff: true, single: true },
+      { name: 'porcelain-commits-diff', label: '青瓷笺 · 提交diff', themeName: 'porcelain', scale: 1, grouped: true, commitDiff: true, focused: true },
+      { name: 'blueprint-commits-diff-compact', label: '晴空蓝图 · 紧凑提交diff', themeName: 'blueprint', scale: 1, settings: { Width: 520, Radius: 0 }, grouped: true, commitDiff: true },
+      { name: 'porcelain-commit-diff', label: '青瓷笺 · 单条提交diff', themeName: 'porcelain', scale: 1, commitDiff: true, single: true },
       { name: 'classic-commit-fallback', label: '经典原版 · diff回退', themeName: 'classic', scale: 1, commitDiff: true, single: true, fallback: true },
-      { name: 'ocean-commit-fallback', label: '海盐蓝 · diff回退', themeName: 'ocean', scale: 1, commitDiff: true, single: true, fallback: true }
+      { name: 'porcelain-commit-fallback', label: '青瓷笺 · diff回退', themeName: 'porcelain', scale: 1, commitDiff: true, single: true, fallback: true }
     ]
     for (const preset of cases) {
       const classic = preset.themeName === 'classic'
@@ -158,11 +158,11 @@ async function main () {
     assert.deepEqual(errors, [], 'templates must not cause browser exceptions')
     assert.deepEqual(blockedRequests, [], 'the fixture must render entirely from local resources')
     const overviewHtml = `<!doctype html><html lang="zh-CN"><meta charset="utf-8"><title>仓库推送主题</title><style>
-*{box-sizing:border-box}body{margin:0;background:#eef2f8;color:#203047;font-family:"Microsoft YaHei",system-ui,sans-serif}.overview{width:1160px;padding:38px 38px 34px}.eyebrow{font-size:12px;letter-spacing:3px;color:#64748b;font-weight:700}h1{margin:12px 0;font-size:34px;letter-spacing:1px}header p{margin:0;color:#64748b;font-size:15px}.themes{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:30px}.theme{background:#fff;border:1px solid #dce3ec;border-radius:18px;overflow:hidden;box-shadow:0 8px 24px #2030470b}.theme h2{font-size:18px;margin:0 0 6px}.theme p{font-size:12px;color:#718096;margin:0}.theme-title{padding:18px 18px 16px}.preview{height:680px;overflow:hidden;background:#e2e8f0}.preview img{width:100%;display:block}footer{margin-top:26px;color:#718096;font-size:13px}
-</style><div class="overview"><header><div class="eyebrow">GIT UPDATE · CLASSIC + ${newThemeCount} THEMES</div><h1>熟悉的经典，更多的选择</h1><p>默认海盐蓝，经典原版与 ${newThemeCount} 套新主题自由选择；新主题支持自定义配色、宽度与圆角</p></header><div class="themes">${reports.filter(report => report.overview).map(report => `<section class="theme"><div class="theme-title"><h2>${escapeHtml(report.label)}</h2><p>${escapeHtml(report.description)}</p></div><div class="preview"><img src="${escapeHtml(pathToFileURL(report.image).href)}" alt="${escapeHtml(report.label)}"></div></section>`).join('')}</div><footer>主题预览 · 完整长图分别保存在各主题 PNG 中</footer></div></html>`
+*{box-sizing:border-box}body{margin:0;background:#eef1f4;color:#1b2826;font-family:"Microsoft YaHei",system-ui,sans-serif}.overview{width:1480px;padding:38px 38px 34px}.eyebrow{font-size:12px;letter-spacing:3px;color:#5a6f6b;font-weight:700}h1{margin:10px 0 8px;font-size:34px;letter-spacing:1px}header p{margin:0;color:#5a6f6b;font-size:15px}.themes{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;margin-top:28px}.theme{background:#fff;border:1px solid #d7e0dc;border-radius:18px;overflow:hidden;box-shadow:0 8px 24px #1836300d}.theme h2{font-size:18px;margin:0 0 6px}.theme p{font-size:12px;color:#5a6f6b;margin:0;line-height:1.5}.theme-title{padding:16px 18px 14px}.preview{height:640px;overflow:hidden;background:#dce4e1}.preview img{width:100%;display:block}footer{margin-top:24px;color:#5a6f6b;font-size:13px}
+</style><div class="overview"><header><div class="eyebrow">GIT UPDATE · CLASSIC + ${newThemeCount} THEMES</div><h1>八款主题，各有风骨</h1><p>默认青瓷笺，精修经典原版与 ${newThemeCount} 套重写主题自由选择；新主题支持自定义配色、宽度与圆角</p></header><div class="themes">${reports.filter(report => report.overview).map(report => `<section class="theme"><div class="theme-title"><h2>${escapeHtml(report.label)}</h2><p>${escapeHtml(report.description)}</p></div><div class="preview"><img src="${escapeHtml(pathToFileURL(report.image).href)}" alt="${escapeHtml(report.label)}"></div></section>`).join('')}</div><footer>主题预览 · 完整长图分别保存在各主题 PNG 中</footer></div></html>`
     const overviewPath = path.join(output, 'overview.html')
     await fs.writeFile(overviewPath, overviewHtml)
-    await page.setViewport({ width: 1200, height: 900, deviceScaleFactor: 1 })
+    await page.setViewport({ width: 1520, height: 960, deviceScaleFactor: 1 })
     await page.goto(pathToFileURL(overviewPath).href, { waitUntil: 'networkidle0' })
     const overview = await page.$('.overview')
     await overview.screenshot({ path: path.join(output, 'overview.png') })

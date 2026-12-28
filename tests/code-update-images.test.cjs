@@ -13,7 +13,7 @@ function enableProxy (h) {
 }
 
 test('提交和Release的Markdown图片在经典及新主题截图前下载，分组后的提交也使用已下载图片', async () => {
-  for (const theme of ['classic', 'ocean']) {
+  for (const theme of ['classic', 'porcelain']) {
     const h = enableProxy(createHarness({ config: { Theme: { Name: theme } } }))
     const { formatMessage, formatReleaseInfo } = h.load('@CodeUpdate/utils/format')
     const [commit] = displayFixtures()

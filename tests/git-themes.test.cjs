@@ -36,10 +36,10 @@ function installPreviewRouter (h) {
   }
 }
 
-test('经典原版与七套新主题均可选择，未配置或非法配置默认海盐蓝', () => {
+test('经典原版与七套新主题均可选择，旧版主题名自动过渡，未配置或非法配置默认青瓷笺', () => {
   const h = createHarness()
   const { CODE_UPDATE_THEMES, resolveCodeUpdateTheme } = h.load('@CodeUpdate/utils/theme')
-  assert.deepEqual(plain(CODE_UPDATE_THEMES.map(value => value.name)), ['classic', 'dark', 'light', 'ocean', 'forest', 'sunset', 'lavender', 'pink'])
+  assert.deepEqual(plain(CODE_UPDATE_THEMES.map(value => value.name)), ['classic', 'porcelain', 'midnight', 'warmpaper', 'aurora', 'sakura', 'twilight', 'blueprint'])
   for (const preset of CODE_UPDATE_THEMES) {
     assert.ok(preset.label && preset.description)
     const theme = resolveCodeUpdateTheme({ Name: preset.name })
@@ -51,9 +51,12 @@ test('经典原版与七套新主题均可选择，未配置或非法配置默�
       assert.equal(declarations(theme.style)['--git-radius'], '16px')
     }
   }
-  const defaultTheme = resolveCodeUpdateTheme({ Name: 'ocean' })
+  for (const [legacy, expected] of [['ocean', 'porcelain'], ['dark', 'midnight'], ['sunset', 'warmpaper'], ['forest', 'aurora'], ['pink', 'sakura'], ['lavender', 'twilight'], ['light', 'blueprint']]) {
+    assert.equal(resolveCodeUpdateTheme({ Name: legacy }).name, expected)
+  }
+  const defaultTheme = resolveCodeUpdateTheme({ Name: 'porcelain' })
   for (const value of [undefined, null, '', 0, [], {}, { Name: '' }, { Name: null }, { Name: 'missing-theme' }, { Name: '__proto__' }, { Name: '" onclick="x' }]) {
-    assert.equal(resolveCodeUpdateTheme(value).name, 'ocean')
+    assert.equal(resolveCodeUpdateTheme(value).name, 'porcelain')
     assert.equal(resolveCodeUpdateTheme(value).style, defaultTheme.style)
   }
 })
@@ -62,11 +65,11 @@ test('主题覆盖仅接受十六进制颜色，拒绝CSS注入与外部资源�
   const h = createHarness()
   const { resolveCodeUpdateTheme } = h.load('@CodeUpdate/utils/theme')
   const valid = declarations(resolveCodeUpdateTheme({
-    Name: 'light', Accent: '#aBc', Background: '#fffef8', Surface: '#fff', Text: '#15233b', Muted: '#526078', Border: '#dde4ef'
+    Name: 'blueprint', Accent: '#aBc', Background: '#fffef8', Surface: '#fff', Text: '#15233b', Muted: '#526078', Border: '#dde4ef'
   }).style)
   for (const key of ['accent', 'bg', 'surface', 'text', 'muted', 'border']) assert.match(valid[`--git-${key}`], /^#[0-9a-f]{3}(?:[0-9a-f]{3})?$/i, key)
   const untrusted = resolveCodeUpdateTheme({
-    Name: 'light',
+    Name: 'blueprint',
     Accent: '#fff; background-image: url(https://example.invalid/leak)',
     Background: 'url(file:///private.txt)',
     Surface: 'var(--unsafe)',
@@ -83,17 +86,17 @@ test('主题宽度圆角支持边界与数字文本，空值和非有限值回�
   const h = createHarness()
   const { resolveCodeUpdateTheme } = h.load('@CodeUpdate/utils/theme')
   for (const [width, radius] of [[520, 0], [1000, 28], ['760', '20']]) {
-    const style = declarations(resolveCodeUpdateTheme({ Name: 'light', Width: width, Radius: radius }).style)
+    const style = declarations(resolveCodeUpdateTheme({ Name: 'blueprint', Width: width, Radius: radius }).style)
     assert.equal(style['--git-width'], `${width}px`)
     assert.equal(style['--git-radius'], `${radius}px`)
   }
   for (const value of [undefined, null, '', '   ', NaN, Infinity, -Infinity, 'invalid', '900px']) {
-    const style = declarations(resolveCodeUpdateTheme({ Name: 'light', Width: value, Radius: value }).style)
+    const style = declarations(resolveCodeUpdateTheme({ Name: 'blueprint', Width: value, Radius: value }).style)
     assert.equal(style['--git-width'], '640px')
     assert.equal(style['--git-radius'], '16px')
   }
   for (const [width, radius] of [[-1, -1], [100000, 100000], [601.75, 16.9]]) {
-    const style = declarations(resolveCodeUpdateTheme({ Name: 'light', Width: width, Radius: radius }).style)
+    const style = declarations(resolveCodeUpdateTheme({ Name: 'blueprint', Width: width, Radius: radius }).style)
     const actualWidth = Number.parseFloat(style['--git-width'])
     const actualRadius = Number.parseFloat(style['--git-radius'])
     assert.ok(Number.isInteger(actualWidth) && actualWidth >= 520 && actualWidth <= 1000)
@@ -101,14 +104,14 @@ test('主题宽度圆角支持边界与数字文本，空值和非有限值回�
   }
 })
 
-test('未配置主题使用海盐蓝，显式经典原版保留独立原模板，两者均遵循分片配置', async () => {
+test('未配置主题使用青瓷笺，显式经典原版保留独立原模板，两者均遵循分片配置', async () => {
   const h = createHarness({ config: { multiPage: 1 } })
   const { generateScreenshot } = h.load('@CodeUpdate/services/screenshot')
   const content = displayFixtures()
   const result = await generateScreenshot(content, 'default-preview')
   assert.equal(imageCount(result), 2)
   assert.equal(h.screenshots[0].template, 'CodeUpdate/index')
-  assert.equal(h.screenshots[0].data.theme.name, 'ocean')
+  assert.equal(h.screenshots[0].data.theme.name, 'porcelain')
   assert.equal(declarations(h.screenshots[0].data.theme.style)['--git-width'], '640px')
   assert.equal(h.screenshots[0].options.multiPage, true)
   h.config.CodeUpdate.Theme = { Name: 'classic', Width: 1000, Radius: 0, Accent: '#f00', Background: '#fff', Surface: '#eee', Text: '#111', Muted: '#333', Border: '#999' }
@@ -123,7 +126,7 @@ test('未配置主题使用海盐蓝，显式经典原版保留独立原模板�
 })
 
 test('新主题切回经典时不套用新配色与布局，再次选择新主题可恢复已存设置', async () => {
-  const h = createHarness({ config: { multiPage: -1, Theme: { Name: 'forest', Width: 720, Radius: 8, Accent: '#217754', Background: '#eff7f0' } } })
+  const h = createHarness({ config: { multiPage: -1, Theme: { Name: 'aurora', Width: 720, Radius: 8, Accent: '#217754', Background: '#eff7f0' } } })
   const { generateScreenshot } = h.load('@CodeUpdate/services/screenshot')
   const configured = h.config.CodeUpdate.Theme
   const content = displayFixtures()
@@ -138,42 +141,42 @@ test('新主题切回经典时不套用新配色与布局，再次选择新主�
   assert.equal(h.screenshots[1].data.theme.style, '')
   assert.equal(configured.Width, 720)
   assert.equal(configured.Accent, '#217754')
-  configured.Name = 'forest'
+  configured.Name = 'aurora'
   await generateScreenshot(content, 'switch')
   assert.equal(h.screenshots[2].template, 'CodeUpdate/index')
   assert.equal(h.screenshots[2].data.theme.style, originalStyle)
   assert.ok(h.screenshots.every(screenshot => screenshot.options.multiPage === false))
 })
 
-test('默认YAML、锅巴和渲染器均使用海盐蓝，并保留经典原版及全部新主题入口', () => {
+test('默认YAML、锅巴和渲染器均使用青瓷笺，并保留经典原版及全部新主题入口', () => {
   const h = createHarness()
   const { resolveCodeUpdateTheme } = h.load('@CodeUpdate/utils/theme')
   const defaults = require('yaml').parse(fs.readFileSync(path.join(project, 'resources/config/default_config.yaml'), 'utf8'))
   const schemas = h.load('@/modules/guoba/schemas/CodeUpdate').CodeUpdate
   const selection = schemas.find(schema => schema.field === 'CodeUpdate.Theme.Name')
-  assert.equal(defaults.CodeUpdate.Theme.Name, 'ocean')
+  assert.equal(defaults.CodeUpdate.Theme.Name, 'porcelain')
   assert.equal(selection.defaultValue, defaults.CodeUpdate.Theme.Name)
   assert.equal(resolveCodeUpdateTheme().name, defaults.CodeUpdate.Theme.Name)
   assert.equal(resolveCodeUpdateTheme({ Name: 'invalid' }).name, defaults.CodeUpdate.Theme.Name)
-  assert.deepEqual(plain(selection.componentProps.options.map(option => option.value)), ['classic', 'dark', 'light', 'ocean', 'forest', 'sunset', 'lavender', 'pink'])
+  assert.deepEqual(plain(selection.componentProps.options.map(option => option.value)), ['classic', 'porcelain', 'midnight', 'warmpaper', 'aurora', 'sakura', 'twilight', 'blueprint'])
 })
 
 test('截图每次读取主题和分片配置，达到阈值时返回全部分片', async () => {
-  const h = createHarness({ config: { multiPage: 4, Theme: { Name: 'ocean', Accent: '#135ace', Width: 720, Radius: 12 } } })
+  const h = createHarness({ config: { multiPage: 4, Theme: { Name: 'porcelain', Accent: '#135ace', Width: 720, Radius: 12 } } })
   const { generateScreenshot } = h.load('@CodeUpdate/services/screenshot')
   const content = displayFixtures()
   const result = await generateScreenshot(content, 'preview')
   assert.equal(imageCount(result), 2)
   assert.equal(h.screenshots[0].options.multiPage, true)
-  assert.equal(h.screenshots[0].data.theme.name, 'ocean')
+  assert.equal(h.screenshots[0].data.theme.name, 'porcelain')
   assert.equal(h.screenshots[0].data.renderInfo.repositories, 2)
   assert.equal(h.screenshots[0].data.renderInfo.updates, 4)
   assert.equal(declarations(h.screenshots[0].data.theme.style)['--git-width'], '720px')
-  h.config.CodeUpdate.Theme = { Name: 'sunset' }
+  h.config.CodeUpdate.Theme = { Name: 'warmpaper' }
   h.config.CodeUpdate.multiPage = 5
   assert.equal(imageCount(await generateScreenshot(content, 'preview')), 1)
   assert.equal(h.screenshots[1].options.multiPage, false)
-  assert.equal(h.screenshots[1].data.theme.name, 'sunset')
+  assert.equal(h.screenshots[1].data.theme.name, 'warmpaper')
 })
 
 test('公共提交卡片按平台、仓库和分支区分，保留原顺序、其他动态与原始分片计数', async () => {
@@ -340,7 +343,7 @@ test('多个推送组主动推送只汇总一次，去重后全部分片与活�
   assert.equal(result, 1)
   assert.equal(h.screenshots.length, 1)
   assert.equal(h.screenshots[0].template, 'CodeUpdate/index')
-  assert.equal(h.screenshots[0].data.theme.name, 'ocean')
+  assert.equal(h.screenshots[0].data.theme.name, 'porcelain')
   assert.equal(h.screenshots[0].options.multiPage, true)
   const visible = h.screenshots[0].data.lifeData
   assert.equal(visible.length, 6)
@@ -357,7 +360,7 @@ test('多个推送组主动推送只汇总一次，去重后全部分片与活�
   assert.equal(h.redisWrites.length, 0)
 })
 
-for (const theme of ['classic', 'light']) {
+for (const theme of ['classic', 'blueprint']) {
   for (const [threshold, pages, label] of [[4, 1, '低于阈值'], [3, 2, '等于阈值'], [-1, 1, '关闭分片']]) {
     test(`${theme}主动汇总在${label}时按配置渲染，所有图片一次回复`, async () => {
       const h = createHarness({ config: { multiPage: threshold, Theme: { Name: theme } } })
@@ -429,15 +432,15 @@ test('所有主题兼容四类卡片与代码差异，缺少主题数据的旧�
     if (preset.name === 'classic') {
       assert.match(html, /CodeUpdate\/classic\.css/)
       assert.match(html, /Git仓库更新推送/)
-      assert.doesNotMatch(html, /header-topline|--git-width|--git-accent/)
+      assert.doesNotMatch(html, /header-kicker|--git-width|--git-accent/)
     } else assert.match(html, new RegExp(`data-theme="${preset.name}"`))
     for (const text of ['PR #128', 'Issue #64', 'release-card', '已折叠 2 个文件', 'diff-add', 'diff-delete', '中文翻译']) assert.ok(html.includes(text), `${preset.name}: ${text}`)
   }
   for (const filename of ['classic.html', 'index.html']) {
     const html = template(path.join(project, 'resources/CodeUpdate', filename), data)
     if (filename === 'index.html') {
-      assert.match(html, /data-theme="ocean"/)
-      assert.match(html, /海盐蓝/)
+      assert.match(html, /data-theme="porcelain"/)
+      assert.match(html, /青瓷笺/)
     } else assert.match(html, /CodeUpdate\/classic\.css/)
   }
 })

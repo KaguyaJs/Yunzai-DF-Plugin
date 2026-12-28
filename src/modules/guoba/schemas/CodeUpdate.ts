@@ -4,7 +4,7 @@ import { repoPath, ACTIVITY_ACTIONS } from '@CodeUpdate/utils'
 import config from '@/config'
 import type { Schemas } from 'trss-yunzai/guoba'
 import type { RepositoryConfig } from '@CodeUpdate/utils/repo'
-import { CODE_UPDATE_THEMES } from '@CodeUpdate/utils/theme'
+import { CODE_UPDATE_THEMES, DEFAULT_CODE_UPDATE_THEME } from '@CodeUpdate/utils/theme'
 
 const activityFilters: Schemas<RepositoryConfig> = [
   {
@@ -271,11 +271,11 @@ export const CodeUpdate: GuobaSchemas = [
     field: 'CodeUpdate.Theme.Name',
     label: '推送图片主题',
     component: 'Select',
-    defaultValue: 'ocean',
+    defaultValue: DEFAULT_CODE_UPDATE_THEME,
     componentProps: {
       options: CODE_UPDATE_THEMES.map(theme => ({ value: theme.name, label: `${theme.label} · ${theme.description}` }))
     },
-    bottomHelpMessage: '默认海盐蓝，可自行选择经典原版或其他主题。经典原版保留原始深色布局；保存后下次截图生效，下方自定义项仅对新主题生效。'
+    bottomHelpMessage: '默认青瓷笺，可自行选择经典原版或其他主题。经典原版使用精修暗黑磨砂布局；保存后下次截图生效，下方自定义项仅对新主题生效。'
   },
   ...([
     ['Accent', '主题强调色', '标题点缀、链接等的颜色'],

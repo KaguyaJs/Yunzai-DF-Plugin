@@ -32,24 +32,24 @@ export interface Config {
     badgeStyle: boolean
     /**
      * 仓库更新图片主题
-     * 自动推送与手动汇总共用，默认使用海盐蓝，经典原版可自行选择
+     * 自动推送与手动汇总共用，默认使用青瓷笺，经典原版可自行选择
      * 新主题颜色留空时使用所选主题的默认配色
      */
     Theme: {
       /**
        * 内置主题名称
-       * classic: 经典原版（主题改造前的原始深色布局）
-       * dark: 深空（深色）
-       * light: 晨光（浅色）
-       * ocean: 海盐蓝
-       * forest: 松石绿
-       * sunset: 暖砂橙
-       * lavender: 薰衣草
-       * pink: 樱花粉
+       * classic: 经典原版（精修暗黑磨砂玻璃布局）
+       * porcelain: 青瓷笺（素雅青瓷浅色，默认）
+       * midnight: 曜石深空（工作室暗黑）
+       * warmpaper: 暖笺手札（暖调棉纸）
+       * aurora: 极光暮夜（深海极光）
+       * sakura: 绯樱晴雪（晴雪樱粉）
+       * twilight: 暮紫星夜（深靛暮紫）
+       * blueprint: 晴空蓝图（工程蓝图）
        *
-       * @default "ocean"
+       * @default "porcelain"
        */
-      Name: 'classic' | 'dark' | 'light' | 'ocean' | 'forest' | 'sunset' | 'lavender' | 'pink'
+      Name: 'classic' | 'porcelain' | 'midnight' | 'warmpaper' | 'aurora' | 'sakura' | 'twilight' | 'blueprint'
       /**
        * 自定义强调色，用于标题点缀、链接等，留空跟随主题
        * 仅对新主题生效，经典原版保持原始配色
