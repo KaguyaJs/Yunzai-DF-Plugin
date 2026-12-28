@@ -11,25 +11,30 @@
 </head>
 
 <body {{@sys.scale}}>
-  <div class="container" id="container" data-theme="{{theme ? theme.name : 'ocean'}}" style="{{theme ? theme.style : ''}}">
-    <div class="head_box">
-      <div class="header-topline">
-        <span class="eyebrow">REPOSITORY UPDATES</span>
-        <span class="theme-label" title="{{theme ? theme.description : '清透蓝色与海洋气息'}}"><i></i>{{theme ? theme.label : '海盐蓝'}}</span>
-      </div>
-      <div class="header-title-row">
-        <div>
-          <div class="id_text">仓库更新</div>
-          <div class="header-summary">
-            {{if renderInfo}}<span><strong>{{renderInfo.repositories}}</strong> 个仓库</span><i></i>{{/if}}
-            <span><strong>{{renderInfo ? renderInfo.updates : lifeData.length}}</strong> 条更新动态</span>
-          </div>
+  <div class="container" id="container" data-theme="{{theme ? theme.name : 'porcelain'}}" style="{{theme ? theme.style : ''}}">
+    <header class="head_box">
+      <div class="header-main">
+        <div class="header-kicker">
+          <span class="kicker-bar" aria-hidden="true"></span>
+          <span class="eyebrow">GIT DISPATCH</span>
+          <span class="kicker-sep" aria-hidden="true">/</span>
+          <span class="theme-label" title="{{theme ? theme.description : '温润青瓷绿与暖金点缀的素雅浅色'}}">{{theme ? theme.label : '青瓷笺'}}</span>
         </div>
-        <div class="header-symbol" aria-hidden="true">
-          <svg viewBox="0 0 48 48" fill="none"><path d="M15 12v24M15 27c0-10 18-2 18-14" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/><circle cx="15" cy="10" r="4"/><circle cx="15" cy="38" r="4"/><circle cx="33" cy="10" r="4"/></svg>
+        <div class="id_text">仓库更新</div>
+      </div>
+      <div class="header-metrics">
+        {{if renderInfo}}
+        <div class="metric-chip">
+          <span class="metric-value">{{renderInfo.repositories}}</span>
+          <span class="metric-label">个仓库</span>
+        </div>
+        {{/if}}
+        <div class="metric-chip metric-chip-accent">
+          <span class="metric-value">{{renderInfo ? renderInfo.updates : lifeData.length}}</span>
+          <span class="metric-label">条动态</span>
         </div>
       </div>
-    </div>
+    </header>
 
     <div class="data_box">
       <div class="list">

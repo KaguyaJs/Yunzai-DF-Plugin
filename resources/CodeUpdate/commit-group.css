@@ -1,10 +1,13 @@
-/* 共用提交列表；主题变量缺省时使用经典模板的配色。 */
+/* 共用提交列表；主题变量缺省时使用经典原版模板的暗黑磨砂配色。 */
 .commit-group {
-  --commit-text: var(--git-text, #faf8fc);
-  --commit-muted: var(--git-muted, #c4c3c8);
-  --commit-accent: var(--git-accent, #90d0e4);
-  --commit-border: var(--git-border, #ffffff26);
-  --commit-soft: var(--git-accent-soft, #90d0e414);
+  --commit-text: var(--git-text, #f6f8fc);
+  --commit-body: var(--git-body, #c8d0de);
+  --commit-muted: var(--git-muted, #9ea8ba);
+  --commit-accent: var(--git-accent, #84d5eb);
+  --commit-border: var(--git-border, rgba(255, 255, 255, 0.11));
+  --commit-accent-border: var(--git-accent-border, rgba(132, 213, 235, 0.32));
+  --commit-soft: var(--git-accent-soft, rgba(132, 213, 235, 0.12));
+  --commit-surface-raised: var(--git-surface-raised, rgba(255, 255, 255, 0.05));
 }
 
 .list .item.commit-group .title {
@@ -14,37 +17,43 @@
 
 .list .item.commit-group .title .text {
   flex-wrap: wrap;
-  gap: 7px;
+  gap: 8px;
 }
 
 .commit-group .repo-name {
   flex: 1;
-  min-width: 150px;
+  min-width: 140px;
   overflow-wrap: anywhere;
 }
 
 .commit-group .commit-kind {
   flex-shrink: 0;
-  padding: 4px 7px;
-  border: 1px solid var(--commit-border);
-  border-radius: 5px;
+  margin-left: auto;
+  padding: 3px 9px;
+  border: 1px solid var(--commit-accent-border);
+  border-radius: 999px;
   color: var(--commit-accent);
   background: var(--commit-soft);
   font-family: "DF Mono", "font", monospace;
-  font-size: 10px;
+  font-size: 10.5px;
   font-weight: 700;
-  line-height: 1.5;
-  letter-spacing: .4px;
+  line-height: 1.45;
+  letter-spacing: 0.45px;
   white-space: nowrap;
+}
+
+.container[data-theme="blueprint"] .commit-group .commit-kind,
+.container[data-theme="warmpaper"] .commit-group .commit-kind {
+  border-radius: 5px;
 }
 
 .list .item.commit-group .title .commit-group-meta {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 6px 14px;
-  margin-top: 9px;
-  padding-bottom: 14px;
+  gap: 6px 12px;
+  margin-top: 10px;
+  padding-bottom: 13px;
   border-bottom: 1px solid var(--commit-border);
   color: var(--commit-muted);
   font-size: 11px;
@@ -55,24 +64,34 @@
   align-items: center;
   gap: 5px;
   min-width: 0;
+  padding: 2px 8px;
+  border: 1px solid var(--commit-border);
+  border-radius: 6px;
+  background: var(--commit-surface-raised);
+  color: var(--commit-body);
   overflow-wrap: anywhere;
 }
 
 .commit-group-meta .branch-ref img {
   flex: 0 0 12px;
+  width: 12px;
+  height: 12px;
+  opacity: 0.78;
+  filter: var(--git-icon-filter, none);
 }
 
 .commit-order {
   margin-left: auto;
-  font-size: 10px;
+  font-size: 10.5px;
+  color: var(--commit-muted);
   white-space: nowrap;
 }
 
 .commit-list {
   display: flex;
   flex-direction: column;
-  gap: 16px;
-  margin-top: 17px;
+  gap: 15px;
+  margin-top: 16px;
 }
 
 .commit-entry {
@@ -83,10 +102,10 @@
 
 .commit-entry:not(:last-child)::before {
   position: absolute;
-  top: 29px;
-  bottom: -14px;
-  left: 10px;
-  width: 1px;
+  top: 28px;
+  bottom: -13px;
+  left: 11px;
+  width: 1.5px;
   background: var(--commit-border);
   content: "";
 }
@@ -97,15 +116,22 @@
   left: 0;
   display: grid;
   place-items: center;
-  width: 22px;
-  height: 22px;
+  width: 23px;
+  height: 23px;
   border: 1px solid var(--commit-border);
   border-radius: 50%;
-  color: var(--commit-accent);
-  background: var(--commit-soft);
+  color: var(--commit-muted);
+  background: var(--commit-surface-raised);
   font-family: "DF Mono", "font", monospace;
   font-size: 11px;
+  font-weight: 700;
   line-height: 1;
+}
+
+.commit-entry:last-child .commit-marker {
+  border-color: var(--commit-accent-border);
+  color: var(--commit-accent);
+  background: var(--commit-soft);
 }
 
 .commit-entry-body {
@@ -113,21 +139,21 @@
 }
 
 .commit-entry:not(:last-child) .commit-entry-body {
-  padding-bottom: 15px;
+  padding-bottom: 14px;
   border-bottom: 1px solid var(--commit-border);
 }
 
 .list .item.commit-group .title .commit-entry .desc {
   margin-top: 0;
-  color: var(--commit-muted);
-  font-size: 12px;
-  line-height: 1.8;
+  color: var(--commit-body);
+  font-size: 13px;
+  line-height: 1.75;
   overflow-wrap: anywhere;
 }
 
 .list .item.commit-group .title .commit-entry .desc .head {
   color: var(--commit-text);
-  font-size: 14px;
+  font-size: 14.5px;
   font-weight: 700;
 }
 
@@ -146,18 +172,18 @@
   flex-wrap: wrap;
   align-items: flex-start;
   gap: 7px 12px;
-  margin-top: 10px;
+  margin-top: 9px;
 }
 
 .list .item.commit-group .title .commit-entry-footer .dec {
   flex: 1;
   align-items: flex-start;
-  gap: 6px;
+  gap: 7px;
   min-width: 180px;
   margin: 0;
   color: var(--commit-muted);
-  font-size: 11px;
-  line-height: 1.8;
+  font-size: 11.5px;
+  line-height: 1.75;
   white-space: normal;
 }
 
@@ -168,6 +194,7 @@
 
 .commit-entry .time-info span {
   color: var(--commit-text);
+  font-weight: 600;
 }
 
 .list .item.commit-group .title .dec .avatar {
@@ -180,20 +207,21 @@
   position: relative;
   display: grid;
   place-items: center;
-  width: 19px;
-  height: 19px;
+  width: 20px;
+  height: 20px;
   overflow: hidden;
-  border: 2px solid var(--git-surface, #363636);
+  border: 2px solid var(--git-surface, #1d212b);
   border-radius: 50%;
   color: var(--commit-accent);
   background: var(--commit-soft);
   font-family: "DF Mono", "font", monospace;
-  font-size: 11px;
+  font-size: 10.5px;
+  font-weight: 700;
   line-height: 1;
 }
 
 .commit-group .avatar-circle:first-child { z-index: 1; }
-.commit-group .committer-avatar { margin-left: -5px; }
+.commit-group .committer-avatar { margin-left: -6px; }
 
 .list .item.commit-group .title .avatar-circle img {
   position: absolute;
@@ -209,14 +237,21 @@
   align-items: center;
   gap: 5px;
   margin-left: auto;
-  padding: 2px 6px;
+  padding: 2px 7px;
   border: 1px solid var(--commit-border);
-  border-radius: 4px;
+  border-radius: 6px;
+  background: var(--commit-surface-raised);
   color: var(--commit-muted);
   font-family: "DF Mono", "font", monospace;
-  font-size: 10px;
-  line-height: 1.5;
+  font-size: 10.5px;
+  line-height: 1.45;
   white-space: nowrap;
+}
+
+.commit-entry:last-child .commit-sha {
+  border-color: var(--commit-accent-border);
+  background: var(--commit-soft);
+  color: var(--commit-accent);
 }
 
 .commit-latest {
@@ -225,7 +260,7 @@
   gap: 4px;
   margin-right: 1px;
   padding-right: 6px;
-  border-right: 1px solid var(--commit-border);
+  border-right: 1px solid var(--commit-accent-border);
   color: var(--commit-accent);
   font-weight: 700;
 }
@@ -242,7 +277,7 @@
 .commit-sha img {
   width: 11px;
   height: 11px;
-  opacity: .7;
+  opacity: 0.78;
   filter: var(--git-icon-filter, brightness(0) invert(1));
 }
 
@@ -251,7 +286,7 @@
   flex-wrap: wrap;
   align-items: center;
   gap: 7px 12px;
-  margin-top: 7px;
+  margin-top: 8px;
 }
 
 .list .item.commit-group .title .commit-entry .stats {
@@ -264,20 +299,21 @@
   padding: 0;
   border: 0;
   color: var(--commit-muted);
-  font-size: 10px;
-  line-height: 1.7;
+  font-size: 11px;
+  line-height: 1.65;
 }
 
 .list .item.commit-group .title .commit-entry .translate-tip {
   width: auto;
   max-width: 100%;
   margin: 0;
-  padding: 2px 5px;
-  border: 1px solid var(--commit-border);
-  border-radius: 4px;
+  padding: 2px 6px;
+  border: 1px solid var(--commit-accent-border);
+  border-radius: 5px;
   color: var(--commit-accent);
   background: var(--commit-soft);
-  font-size: 9px;
-  line-height: 1.5;
+  font-size: 10px;
+  font-weight: 600;
+  line-height: 1.45;
   overflow-wrap: anywhere;
 }
