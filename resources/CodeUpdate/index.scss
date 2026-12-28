@@ -537,133 +537,346 @@ body {
 
 /* ==========================================================================
    主题 7：晴空蓝图 (blueprint)
-   瑞士工程晒图风：克莱因蓝网格刊头横幅 + 卡片标题顶栏 + 锐利直角线条
+   晴朗天光云白：清透朝霞晴空刊头 + 纯白云纸卡片 + 澄蓝晴青双色点睛
    ========================================================================== */
 .container[data-theme="blueprint"] {
-  --git-bg: #ecf2f9;
+  --git-bg: #eef6fd;
   --git-surface: #ffffff;
-  --git-surface-raised: #f2f6fc;
-  --git-code-bg: #f4f7fc;
-  --git-text: #101e36;
-  --git-body: #2b3d5c;
-  --git-muted: #526787;
-  --git-accent: #1a54d6;
-  --git-accent-2: #0284c7;
-  --git-border: #ccdbee;
-  --git-accent-soft: #e5effe;
-  --git-accent-border: #a6c3f8;
-  --git-success: #157a4f;
-  --git-success-soft: #e3f5ec;
-  --git-success-border: #a2dbc0;
-  --git-danger: #c43046;
+  --git-surface-raised: #f4f9ff;
+  --git-code-bg: #f5f9fd;
+  --git-text: #142846;
+  --git-body: #30496b;
+  --git-muted: #5a7496;
+  --git-accent: #1d6ee0;
+  --git-accent-2: #0d9488;
+  --git-border: #d0e3f6;
+  --git-accent-soft: #e6f2ff;
+  --git-accent-border: #a5cbf7;
+  --git-success: #168259;
+  --git-success-soft: #e3f6ee;
+  --git-success-border: #a2ddc4;
+  --git-danger: #c93652;
   --git-danger-soft: #fce8ec;
-  --git-danger-border: #f0b0bc;
-  --git-warning: #ad5d0e;
-  --git-warning-soft: #fcf0de;
-  --git-warning-border: #ecc590;
-  --git-info: #0369a1;
-  --git-info-soft: #e4f2fb;
-  --git-info-border: #a4d2f0;
-  --git-purple: #6640b8;
-  --git-purple-soft: #efeafd;
-  --git-purple-border: #c8b2f5;
-  --git-teal: #0e7490;
-  --git-teal-soft: #e4f4f8;
-  --git-teal-border: #a2d5e4;
-  --git-shadow: 0 1px 2px rgba(17, 38, 76, 0.05), 0 8px 22px rgba(24, 58, 120, 0.065);
-  --git-card-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.95);
-  --git-icon-filter: brightness(0) opacity(0.82);
-  background-image: none;
-}
-
-/* 使用淡出遮罩让工程网格平滑过渡到纯色底面，避免任何横线断层 */
-.container[data-theme="blueprint"]::after {
-  content: "";
-  position: absolute;
-  inset: 0 0 auto 0;
-  height: 260px;
+  --git-danger-border: #f0b2be;
+  --git-warning: #b05e12;
+  --git-warning-soft: #fcf1e1;
+  --git-warning-border: #ecc896;
+  --git-info: #0277bd;
+  --git-info-soft: #e3f4fd;
+  --git-info-border: #9fd4f5;
+  --git-purple: #7048b8;
+  --git-purple-soft: #f1ebfc;
+  --git-purple-border: #cdbaf2;
+  --git-teal: #0e7d8a;
+  --git-teal-soft: #e3f5f7;
+  --git-teal-border: #a2d8df;
+  --git-shadow: 0 1px 2px rgba(24, 82, 168, 0.045), 0 10px 26px rgba(32, 112, 220, 0.075);
+  --git-card-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.96);
+  --git-icon-filter: brightness(0) opacity(0.8);
   background-image:
-    linear-gradient(90deg, rgba(26, 84, 214, 0.065) 1px, transparent 1px),
-    linear-gradient(rgba(26, 84, 214, 0.065) 1px, transparent 1px);
-  background-size: 20px 20px;
-  -webkit-mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.95) 0%, transparent 100%);
-  mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.95) 0%, transparent 100%);
-  pointer-events: none;
-  z-index: -1;
+    radial-gradient(ellipse 400px 235px at 94% 0%, rgba(56, 156, 248, 0.14), transparent 72%),
+    radial-gradient(ellipse 320px 220px at 4% 96%, rgba(13, 148, 136, 0.085), transparent 74%);
 }
 
 .container[data-theme="blueprint"] .head_box {
   padding: 20px 22px 19px;
   margin-bottom: 18px;
-  border: 1px solid rgba(255, 255, 255, 0.22);
-  border-radius: calc(var(--git-radius, 16px) * 0.7);
-  background-color: #184fc9;
-  background-image:
-    linear-gradient(90deg, rgba(255, 255, 255, 0.09) 1px, transparent 1px),
-    linear-gradient(rgba(255, 255, 255, 0.09) 1px, transparent 1px),
-    linear-gradient(135deg, #103ea3 0%, #1a54d6 55%, #1d70e3 100%);
-  background-size: 18px 18px, 18px 18px, 100% 100%;
-  box-shadow: 0 10px 26px rgba(24, 79, 201, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+  border: 1px solid #c2dcf8;
+  border-radius: calc(var(--git-radius, 16px) * 0.95);
+  background:
+    radial-gradient(circle 160px at 89% 14%, rgba(255, 255, 255, 0.86), transparent 70%),
+    linear-gradient(135deg, #f5faff 0%, #e1f0ff 56%, #cfe7ff 100%);
+  box-shadow: 0 8px 24px rgba(29, 110, 224, 0.095), inset 0 1px 0 rgba(255, 255, 255, 0.94);
 }
 
 .container[data-theme="blueprint"] .kicker-bar {
-  width: 8px;
-  height: 8px;
-  border-radius: 1px;
-  background: #7dd3fc;
-}
-
-.container[data-theme="blueprint"] .eyebrow {
-  color: #bae6fd;
-}
-
-.container[data-theme="blueprint"] .kicker-sep {
-  color: rgba(255, 255, 255, 0.45);
+  width: 16px;
+  height: 4px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--git-accent), #62baff);
 }
 
 .container[data-theme="blueprint"] .theme-label {
-  color: rgba(240, 247, 255, 0.92);
-}
-
-.container[data-theme="blueprint"] .id_text {
+  padding: 2px 9px;
+  border-radius: 999px;
   color: #ffffff;
+  background: var(--git-accent);
+  font-weight: 700;
 }
 
 .container[data-theme="blueprint"] .metric-chip {
-  border-radius: 6px;
-  border-color: rgba(255, 255, 255, 0.24);
-  background: rgba(255, 255, 255, 0.12);
-  box-shadow: none;
+  border-radius: 999px;
+  padding: 6px 13px;
+  background: rgba(255, 255, 255, 0.86);
 }
 
 .container[data-theme="blueprint"] .metric-chip-accent {
-  border-color: rgba(186, 230, 253, 0.52);
-  background: rgba(255, 255, 255, 0.2);
-}
-
-.container[data-theme="blueprint"] .metric-value {
-  color: #ffffff;
-}
-
-.container[data-theme="blueprint"] .metric-label {
-  color: rgba(232, 243, 255, 0.85);
+  background: #ffffff;
+  border-color: var(--git-accent-border);
 }
 
 .container[data-theme="blueprint"] .item {
-  overflow: hidden;
+  background: linear-gradient(180deg, var(--git-surface-raised) 0%, var(--git-surface) 64px);
 }
 
-.container[data-theme="blueprint"] .item .text {
-  margin: -19px -21px 13px;
-  padding: 13px 21px;
-  border-bottom: 1px solid var(--git-border);
-  background: var(--git-surface-raised);
+/* ==========================================================================
+   保留的原版七套柔和主题：深空 / 晨光 / 海盐蓝 / 松石绿 / 暖砂橙 / 薰衣草 / 樱花粉
+   保留原始配色基调与柔和淡彩徽章，并享有统一的刊头与高对比正文层次
+   ========================================================================== */
+.container[data-theme="dark"],
+.container[data-theme="light"],
+.container[data-theme="ocean"],
+.container[data-theme="forest"],
+.container[data-theme="sunset"],
+.container[data-theme="lavender"],
+.container[data-theme="pink"] {
+  border-top: 4px solid var(--git-accent);
+  background-image: radial-gradient(ellipse 440px 380px at 100% 0%, var(--git-accent-soft), transparent 80%);
 }
 
-.container[data-theme="blueprint"] .release,
-.container[data-theme="blueprint"] .commit-kind,
-.container[data-theme="blueprint"] .activity-kind {
-  border-radius: 4px;
+.container[data-theme="dark"] {
+  --git-bg: #101720;
+  --git-surface: #1a2431;
+  --git-surface-raised: #202d3c;
+  --git-code-bg: #141d28;
+  --git-text: #e8f1fb;
+  --git-body: #c9d8ea;
+  --git-muted: #a0b2c8;
+  --git-accent: #8fbeef;
+  --git-border: #334254;
+  --git-accent-soft: #26394e;
+  --git-accent-border: #436285;
+  --git-success: #83d6b1;
+  --git-success-soft: #233d36;
+  --git-success-border: #38695b;
+  --git-danger: #ff9da4;
+  --git-danger-soft: #432d39;
+  --git-danger-border: #78485b;
+  --git-warning: #e5bb78;
+  --git-warning-soft: #3b362f;
+  --git-warning-border: #6e5f46;
+  --git-info: #8fbeef;
+  --git-info-soft: #26394e;
+  --git-info-border: #436285;
+  --git-purple: #c8b5f0;
+  --git-purple-soft: #353249;
+  --git-purple-border: #5c5482;
+  --git-teal: #83d6b1;
+  --git-teal-soft: #233d36;
+  --git-teal-border: #38695b;
+  --git-shadow: 0 8px 26px rgba(2, 6, 13, 0.2);
+  --git-card-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  --git-icon-filter: brightness(0) invert(1);
+}
+
+.container[data-theme="light"] {
+  --git-bg: #eff3f8;
+  --git-surface: #ffffff;
+  --git-surface-raised: #f3f6fb;
+  --git-code-bg: #f6f8fc;
+  --git-text: #26354a;
+  --git-body: #3e4f66;
+  --git-muted: #65758b;
+  --git-accent: #335dad;
+  --git-border: #dce5f0;
+  --git-accent-soft: #eaf0fb;
+  --git-accent-border: #c1d2ee;
+  --git-success: #20744e;
+  --git-success-soft: #e7f2ec;
+  --git-success-border: #b8dac7;
+  --git-danger: #b7424f;
+  --git-danger-soft: #faebee;
+  --git-danger-border: #eabec5;
+  --git-warning: #8b5b1d;
+  --git-warning-soft: #f8f0e3;
+  --git-warning-border: #e4cfa8;
+  --git-info: #335dad;
+  --git-info-soft: #eaf0fb;
+  --git-info-border: #c1d2ee;
+  --git-purple: #7652b1;
+  --git-purple-soft: #f0eafa;
+  --git-purple-border: #d3c2ee;
+  --git-teal: #20744e;
+  --git-teal-soft: #e7f2ec;
+  --git-teal-border: #b8dac7;
+  --git-shadow: 0 8px 26px rgba(28, 53, 90, 0.04);
+  --git-card-highlight: none;
+  --git-icon-filter: brightness(0) opacity(0.68);
+}
+
+.container[data-theme="ocean"] {
+  --git-bg: #e9f3f7;
+  --git-surface: #f9fdff;
+  --git-surface-raised: #edf6fa;
+  --git-code-bg: #f1f8fb;
+  --git-text: #24475a;
+  --git-body: #3a5d70;
+  --git-muted: #587987;
+  --git-accent: #106e89;
+  --git-border: #cde3eb;
+  --git-accent-soft: #e0f0f6;
+  --git-accent-border: #a7d1df;
+  --git-success: #21795d;
+  --git-success-soft: #e5f1ed;
+  --git-success-border: #b1d8ca;
+  --git-danger: #af4654;
+  --git-danger-soft: #f8ebef;
+  --git-danger-border: #e5bcc5;
+  --git-warning: #89631f;
+  --git-warning-soft: #f5f0e5;
+  --git-warning-border: #dfd0ae;
+  --git-info: #106e89;
+  --git-info-soft: #e0f0f6;
+  --git-info-border: #a7d1df;
+  --git-purple: #6a5aa7;
+  --git-purple-soft: #edeaf7;
+  --git-purple-border: #c9c0e6;
+  --git-teal: #21795d;
+  --git-teal-soft: #e5f1ed;
+  --git-teal-border: #b1d8ca;
+  --git-shadow: 0 8px 26px rgba(23, 76, 105, 0.04);
+  --git-card-highlight: none;
+  --git-icon-filter: brightness(0) opacity(0.68);
+}
+
+.container[data-theme="forest"] {
+  --git-bg: #eaf1ec;
+  --git-surface: #fafdf9;
+  --git-surface-raised: #eff6ee;
+  --git-code-bg: #f2f7f1;
+  --git-text: #2c483e;
+  --git-body: #425e52;
+  --git-muted: #60796c;
+  --git-accent: #34705a;
+  --git-border: #d4e2d6;
+  --git-accent-soft: #e6f0e8;
+  --git-accent-border: #b3d2be;
+  --git-success: #2f7351;
+  --git-success-soft: #e6f0e6;
+  --git-success-border: #b4d4be;
+  --git-danger: #a9504c;
+  --git-danger-soft: #f5eae6;
+  --git-danger-border: #e0bdb9;
+  --git-warning: #826022;
+  --git-warning-soft: #f3efdf;
+  --git-warning-border: #dcd0a9;
+  --git-info: #34705a;
+  --git-info-soft: #e6f0e8;
+  --git-info-border: #b3d2be;
+  --git-purple: #74618b;
+  --git-purple-soft: #efebf3;
+  --git-purple-border: #cfc4dc;
+  --git-teal: #2f7351;
+  --git-teal-soft: #e6f0e6;
+  --git-teal-border: #b4d4be;
+  --git-shadow: 0 8px 26px rgba(37, 67, 51, 0.04);
+  --git-card-highlight: none;
+  --git-icon-filter: brightness(0) opacity(0.68);
+}
+
+.container[data-theme="sunset"] {
+  --git-bg: #f8efe6;
+  --git-surface: #fffaf4;
+  --git-surface-raised: #fbf1e6;
+  --git-code-bg: #faf2e9;
+  --git-text: #583f35;
+  --git-body: #6d5246;
+  --git-muted: #856a5c;
+  --git-accent: #985337;
+  --git-border: #ecdacc;
+  --git-accent-soft: #f7e7d9;
+  --git-accent-border: #dfbcaa;
+  --git-success: #386f48;
+  --git-success-soft: #edf1e3;
+  --git-success-border: #c2d4b9;
+  --git-danger: #ae454a;
+  --git-danger-soft: #f9e6e3;
+  --git-danger-border: #e6b8b6;
+  --git-warning: #885a16;
+  --git-warning-soft: #f8edda;
+  --git-warning-border: #e2caa2;
+  --git-info: #985337;
+  --git-info-soft: #f7e7d9;
+  --git-info-border: #dfbcaa;
+  --git-purple: #795488;
+  --git-purple-soft: #f3e9f3;
+  --git-purple-border: #d6c0dd;
+  --git-teal: #386f48;
+  --git-teal-soft: #edf1e3;
+  --git-teal-border: #c2d4b9;
+  --git-shadow: 0 8px 26px rgba(118, 66, 38, 0.04);
+  --git-card-highlight: none;
+  --git-icon-filter: brightness(0) opacity(0.68);
+}
+
+.container[data-theme="lavender"] {
+  --git-bg: #f0edf8;
+  --git-surface: #fcfaff;
+  --git-surface-raised: #f4f0fc;
+  --git-code-bg: #f6f2fd;
+  --git-text: #43385d;
+  --git-body: #594c76;
+  --git-muted: #786b91;
+  --git-accent: #70569e;
+  --git-border: #e1d8ef;
+  --git-accent-soft: #ece6f7;
+  --git-accent-border: #cabbe4;
+  --git-success: #336e54;
+  --git-success-soft: #e8f1ed;
+  --git-success-border: #b9d7c8;
+  --git-danger: #a5425d;
+  --git-danger-soft: #f8e8ee;
+  --git-danger-border: #e3b8c6;
+  --git-warning: #805d27;
+  --git-warning-soft: #f5f0e4;
+  --git-warning-border: #dcccb0;
+  --git-info: #70569e;
+  --git-info-soft: #ece6f7;
+  --git-info-border: #cabbe4;
+  --git-purple: #7e57ad;
+  --git-purple-soft: #eee5f8;
+  --git-purple-border: #d0bce8;
+  --git-teal: #336e54;
+  --git-teal-soft: #e8f1ed;
+  --git-teal-border: #b9d7c8;
+  --git-shadow: 0 8px 26px rgba(72, 54, 101, 0.04);
+  --git-card-highlight: none;
+  --git-icon-filter: brightness(0) opacity(0.68);
+}
+
+.container[data-theme="pink"] {
+  --git-bg: #f9edf2;
+  --git-surface: #fffafd;
+  --git-surface-raised: #fcf1f6;
+  --git-code-bg: #fcf2f7;
+  --git-text: #583747;
+  --git-body: #6d4a5c;
+  --git-muted: #815d6f;
+  --git-accent: #a34370;
+  --git-border: #eed5e1;
+  --git-accent-soft: #f7e4ed;
+  --git-accent-border: #e4b6cc;
+  --git-success: #2f7357;
+  --git-success-soft: #e7f2ec;
+  --git-success-border: #b7d9c9;
+  --git-danger: #ac4059;
+  --git-danger-soft: #fbe7ed;
+  --git-danger-border: #e9b7c4;
+  --git-warning: #865e25;
+  --git-warning-soft: #f8efdf;
+  --git-warning-border: #e0ccab;
+  --git-info: #a34370;
+  --git-info-soft: #f7e4ed;
+  --git-info-border: #e4b6cc;
+  --git-purple: #8052a1;
+  --git-purple-soft: #f1e7f8;
+  --git-purple-border: #d5bee8;
+  --git-teal: #2f7357;
+  --git-teal-soft: #e7f2ec;
+  --git-teal-border: #b7d9c9;
+  --git-shadow: 0 8px 26px rgba(115, 51, 79, 0.04);
+  --git-card-highlight: none;
+  --git-icon-filter: brightness(0) opacity(0.68);
 }
 
 /* 自定义基色覆盖时自动推导柔和色与正文层次，浅色/深色主题分别校准对比度。 */
@@ -712,16 +925,16 @@ body {
   }
 
   .container[data-theme="blueprint"] .head_box {
-    background-color: var(--git-accent);
-    background-image:
-      linear-gradient(90deg, rgba(255, 255, 255, 0.09) 1px, transparent 1px),
-      linear-gradient(rgba(255, 255, 255, 0.09) 1px, transparent 1px),
-      linear-gradient(135deg, color-mix(in srgb, var(--git-accent) 76%, #091b4d) 0%, var(--git-accent) 55%, color-mix(in srgb, var(--git-accent) 82%, #38bdf8) 100%);
+    border-color: var(--git-accent-border);
+    background:
+      radial-gradient(circle 160px at 89% 14%, rgba(255, 255, 255, 0.86), transparent 70%),
+      linear-gradient(135deg, color-mix(in srgb, var(--git-surface) 95%, var(--git-accent)) 0%, color-mix(in srgb, var(--git-surface) 87%, var(--git-accent)) 56%, color-mix(in srgb, var(--git-surface) 80%, var(--git-accent)) 100%);
   }
 
   .container[data-theme="midnight"],
   .container[data-theme="aurora"],
-  .container[data-theme="twilight"] {
+  .container[data-theme="twilight"],
+  .container[data-theme="dark"] {
     --git-body: color-mix(in srgb, var(--git-text) 82%, var(--git-muted));
     --git-surface-raised: color-mix(in srgb, var(--git-surface) 90%, var(--git-text));
     --git-code-bg: color-mix(in srgb, var(--git-bg) 74%, var(--git-surface));
@@ -1250,10 +1463,17 @@ body {
 .prefix-perf, .prefix-revert { background: var(--git-danger); border-color: var(--git-danger); }
 .prefix-test { background: var(--git-teal); border-color: var(--git-teal); }
 
-/* 深色主题中采用高对比度透亮宝石标签，避免高饱和纯色块刺眼 */
+/* 深色主题与保留的原版柔和主题采用透亮淡彩标签，保持各自风格一致性 */
 .container[data-theme="midnight"] .commit-prefix,
 .container[data-theme="aurora"] .commit-prefix,
-.container[data-theme="twilight"] .commit-prefix {
+.container[data-theme="twilight"] .commit-prefix,
+.container[data-theme="dark"] .commit-prefix,
+.container[data-theme="light"] .commit-prefix,
+.container[data-theme="ocean"] .commit-prefix,
+.container[data-theme="forest"] .commit-prefix,
+.container[data-theme="sunset"] .commit-prefix,
+.container[data-theme="lavender"] .commit-prefix,
+.container[data-theme="pink"] .commit-prefix {
   color: var(--git-body);
   background: var(--git-surface-raised);
   border-color: var(--git-border);
@@ -1261,7 +1481,14 @@ body {
 
 .container[data-theme="midnight"] .prefix-feat,
 .container[data-theme="aurora"] .prefix-feat,
-.container[data-theme="twilight"] .prefix-feat {
+.container[data-theme="twilight"] .prefix-feat,
+.container[data-theme="dark"] .prefix-feat,
+.container[data-theme="light"] .prefix-feat,
+.container[data-theme="ocean"] .prefix-feat,
+.container[data-theme="forest"] .prefix-feat,
+.container[data-theme="sunset"] .prefix-feat,
+.container[data-theme="lavender"] .prefix-feat,
+.container[data-theme="pink"] .prefix-feat {
   color: var(--git-success);
   border-color: var(--git-success-border);
   background: var(--git-success-soft);
@@ -1272,7 +1499,21 @@ body {
 .container[data-theme="aurora"] .prefix-fix,
 .container[data-theme="aurora"] .prefix-refactor,
 .container[data-theme="twilight"] .prefix-fix,
-.container[data-theme="twilight"] .prefix-refactor {
+.container[data-theme="twilight"] .prefix-refactor,
+.container[data-theme="dark"] .prefix-fix,
+.container[data-theme="dark"] .prefix-refactor,
+.container[data-theme="light"] .prefix-fix,
+.container[data-theme="light"] .prefix-refactor,
+.container[data-theme="ocean"] .prefix-fix,
+.container[data-theme="ocean"] .prefix-refactor,
+.container[data-theme="forest"] .prefix-fix,
+.container[data-theme="forest"] .prefix-refactor,
+.container[data-theme="sunset"] .prefix-fix,
+.container[data-theme="sunset"] .prefix-refactor,
+.container[data-theme="lavender"] .prefix-fix,
+.container[data-theme="lavender"] .prefix-refactor,
+.container[data-theme="pink"] .prefix-fix,
+.container[data-theme="pink"] .prefix-refactor {
   color: var(--git-warning);
   border-color: var(--git-warning-border);
   background: var(--git-warning-soft);
@@ -1286,7 +1527,28 @@ body {
 .container[data-theme="aurora"] .prefix-ci,
 .container[data-theme="twilight"] .prefix-docs,
 .container[data-theme="twilight"] .prefix-build,
-.container[data-theme="twilight"] .prefix-ci {
+.container[data-theme="twilight"] .prefix-ci,
+.container[data-theme="dark"] .prefix-docs,
+.container[data-theme="dark"] .prefix-build,
+.container[data-theme="dark"] .prefix-ci,
+.container[data-theme="light"] .prefix-docs,
+.container[data-theme="light"] .prefix-build,
+.container[data-theme="light"] .prefix-ci,
+.container[data-theme="ocean"] .prefix-docs,
+.container[data-theme="ocean"] .prefix-build,
+.container[data-theme="ocean"] .prefix-ci,
+.container[data-theme="forest"] .prefix-docs,
+.container[data-theme="forest"] .prefix-build,
+.container[data-theme="forest"] .prefix-ci,
+.container[data-theme="sunset"] .prefix-docs,
+.container[data-theme="sunset"] .prefix-build,
+.container[data-theme="sunset"] .prefix-ci,
+.container[data-theme="lavender"] .prefix-docs,
+.container[data-theme="lavender"] .prefix-build,
+.container[data-theme="lavender"] .prefix-ci,
+.container[data-theme="pink"] .prefix-docs,
+.container[data-theme="pink"] .prefix-build,
+.container[data-theme="pink"] .prefix-ci {
   color: var(--git-info);
   border-color: var(--git-info-border);
   background: var(--git-info-soft);
@@ -1297,7 +1559,21 @@ body {
 .container[data-theme="aurora"] .prefix-style,
 .container[data-theme="aurora"] .prefix-pr,
 .container[data-theme="twilight"] .prefix-style,
-.container[data-theme="twilight"] .prefix-pr {
+.container[data-theme="twilight"] .prefix-pr,
+.container[data-theme="dark"] .prefix-style,
+.container[data-theme="dark"] .prefix-pr,
+.container[data-theme="light"] .prefix-style,
+.container[data-theme="light"] .prefix-pr,
+.container[data-theme="ocean"] .prefix-style,
+.container[data-theme="ocean"] .prefix-pr,
+.container[data-theme="forest"] .prefix-style,
+.container[data-theme="forest"] .prefix-pr,
+.container[data-theme="sunset"] .prefix-style,
+.container[data-theme="sunset"] .prefix-pr,
+.container[data-theme="lavender"] .prefix-style,
+.container[data-theme="lavender"] .prefix-pr,
+.container[data-theme="pink"] .prefix-style,
+.container[data-theme="pink"] .prefix-pr {
   color: var(--git-purple);
   border-color: var(--git-purple-border);
   background: var(--git-purple-soft);
@@ -1308,7 +1584,21 @@ body {
 .container[data-theme="aurora"] .prefix-perf,
 .container[data-theme="aurora"] .prefix-revert,
 .container[data-theme="twilight"] .prefix-perf,
-.container[data-theme="twilight"] .prefix-revert {
+.container[data-theme="twilight"] .prefix-revert,
+.container[data-theme="dark"] .prefix-perf,
+.container[data-theme="dark"] .prefix-revert,
+.container[data-theme="light"] .prefix-perf,
+.container[data-theme="light"] .prefix-revert,
+.container[data-theme="ocean"] .prefix-perf,
+.container[data-theme="ocean"] .prefix-revert,
+.container[data-theme="forest"] .prefix-perf,
+.container[data-theme="forest"] .prefix-revert,
+.container[data-theme="sunset"] .prefix-perf,
+.container[data-theme="sunset"] .prefix-revert,
+.container[data-theme="lavender"] .prefix-perf,
+.container[data-theme="lavender"] .prefix-revert,
+.container[data-theme="pink"] .prefix-perf,
+.container[data-theme="pink"] .prefix-revert {
   color: var(--git-danger);
   border-color: var(--git-danger-border);
   background: var(--git-danger-soft);
@@ -1316,7 +1606,14 @@ body {
 
 .container[data-theme="midnight"] .prefix-test,
 .container[data-theme="aurora"] .prefix-test,
-.container[data-theme="twilight"] .prefix-test {
+.container[data-theme="twilight"] .prefix-test,
+.container[data-theme="dark"] .prefix-test,
+.container[data-theme="light"] .prefix-test,
+.container[data-theme="ocean"] .prefix-test,
+.container[data-theme="forest"] .prefix-test,
+.container[data-theme="sunset"] .prefix-test,
+.container[data-theme="lavender"] .prefix-test,
+.container[data-theme="pink"] .prefix-test {
   color: var(--git-teal);
   border-color: var(--git-teal-border);
   background: var(--git-teal-soft);

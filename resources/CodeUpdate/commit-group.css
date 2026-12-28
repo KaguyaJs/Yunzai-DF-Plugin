@@ -42,7 +42,6 @@
   white-space: nowrap;
 }
 
-.container[data-theme="blueprint"] .commit-group .commit-kind,
 .container[data-theme="warmpaper"] .commit-group .commit-kind {
   border-radius: 5px;
 }
