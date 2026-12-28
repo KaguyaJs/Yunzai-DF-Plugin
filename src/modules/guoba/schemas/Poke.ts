@@ -17,7 +17,6 @@ export const Poke: GuobaSchemas = [
     component: 'Select',
     componentProps: {
       placeholder: '请选择戳一戳的触发模式',
-      mode: 'combobox',
       options: [
         { label: '图片', value: 'image' },
         { label: '文本', value: 'text' },

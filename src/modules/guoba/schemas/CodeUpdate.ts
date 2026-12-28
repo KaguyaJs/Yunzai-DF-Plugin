@@ -155,10 +155,9 @@ export const CodeUpdate: GuobaSchemas = [
               {
                 field: 'provider',
                 label: '仓库提供商',
-                component: 'Select',
+                component: 'AutoComplete',
                 componentProps: {
                   placeholder: '请选择仓库提供商',
-                  mode: 'combobox',
                   get options () {
                     return config.CodeUpdate?.repos?.map?.(i => ({ value: i?.provider }))
                   }
@@ -178,10 +177,10 @@ export const CodeUpdate: GuobaSchemas = [
                 },
                 rules: [
                   {
-                    pattern: '^[^\\s]*$', message: '请勿输入空格'
+                    pattern: /^[^\s]*$/, message: '请勿输入空格'
                   },
                   {
-                    pattern: '^([\\w-]+)\\/([\\w.-]+)$',
+                    pattern: /^([\w-]+)\/([\w.-]+)$/,
                     message: '格式不正确，请使用 所有者/存储库 的格式'
                   },
                   {
@@ -291,7 +290,7 @@ export const CodeUpdate: GuobaSchemas = [
     defaultValue: '',
     componentProps: { placeholder: '留空跟随主题，例如 #58a6ff' },
     bottomHelpMessage: `${description}。仅对新主题生效；支持#RGB或#RRGGBB，清空恢复预设。切回经典原版时保留设置，原版外观不受影响。`,
-    rules: [{ pattern: '^\\s*(?:#(?:[0-9a-fA-F]{3}|[0-9a-fA-F]{6}))?\\s*$', message: '请填写#RGB或#RRGGBB格式的颜色，或留空使用主题预设' }]
+    rules: [{ pattern: /^\s*(?:#(?:[0-9a-fA-F]{3}|[0-9a-fA-F]{6}))?\s*$/, message: '请填写#RGB或#RRGGBB格式的颜色，或留空使用主题预设' }]
   })),
   {
     field: 'CodeUpdate.Theme.Width',
