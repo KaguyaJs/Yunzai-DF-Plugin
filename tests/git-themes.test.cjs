@@ -36,10 +36,10 @@ function installPreviewRouter (h) {
   }
 }
 
-test('经典原版与七套新主题均可选择，旧版主题名自动过渡，未配置或非法配置默认青瓷笺', () => {
+test('经典原版、七套重制主题与七套原有主题均可选择，未配置或非法配置默认青瓷笺', () => {
   const h = createHarness()
   const { CODE_UPDATE_THEMES, resolveCodeUpdateTheme } = h.load('@CodeUpdate/utils/theme')
-  assert.deepEqual(plain(CODE_UPDATE_THEMES.map(value => value.name)), ['classic', 'porcelain', 'midnight', 'warmpaper', 'aurora', 'sakura', 'twilight', 'blueprint'])
+  assert.deepEqual(plain(CODE_UPDATE_THEMES.map(value => value.name)), ['classic', 'porcelain', 'midnight', 'warmpaper', 'aurora', 'sakura', 'twilight', 'blueprint', 'dark', 'light', 'ocean', 'forest', 'sunset', 'lavender', 'pink'])
   for (const preset of CODE_UPDATE_THEMES) {
     assert.ok(preset.label && preset.description)
     const theme = resolveCodeUpdateTheme({ Name: preset.name })
@@ -50,9 +50,6 @@ test('经典原版与七套新主题均可选择，旧版主题名自动过渡�
       assert.equal(declarations(theme.style)['--git-width'], '640px')
       assert.equal(declarations(theme.style)['--git-radius'], '16px')
     }
-  }
-  for (const [legacy, expected] of [['ocean', 'porcelain'], ['dark', 'midnight'], ['sunset', 'warmpaper'], ['forest', 'aurora'], ['pink', 'sakura'], ['lavender', 'twilight'], ['light', 'blueprint']]) {
-    assert.equal(resolveCodeUpdateTheme({ Name: legacy }).name, expected)
   }
   const defaultTheme = resolveCodeUpdateTheme({ Name: 'porcelain' })
   for (const value of [undefined, null, '', 0, [], {}, { Name: '' }, { Name: null }, { Name: 'missing-theme' }, { Name: '__proto__' }, { Name: '" onclick="x' }]) {
@@ -158,7 +155,7 @@ test('默认YAML、锅巴和渲染器均使用青瓷笺，并保留经典原版�
   assert.equal(selection.defaultValue, defaults.CodeUpdate.Theme.Name)
   assert.equal(resolveCodeUpdateTheme().name, defaults.CodeUpdate.Theme.Name)
   assert.equal(resolveCodeUpdateTheme({ Name: 'invalid' }).name, defaults.CodeUpdate.Theme.Name)
-  assert.deepEqual(plain(selection.componentProps.options.map(option => option.value)), ['classic', 'porcelain', 'midnight', 'warmpaper', 'aurora', 'sakura', 'twilight', 'blueprint'])
+  assert.deepEqual(plain(selection.componentProps.options.map(option => option.value)), ['classic', 'porcelain', 'midnight', 'warmpaper', 'aurora', 'sakura', 'twilight', 'blueprint', 'dark', 'light', 'ocean', 'forest', 'sunset', 'lavender', 'pink'])
 })
 
 test('截图每次读取主题和分片配置，达到阈值时返回全部分片', async () => {

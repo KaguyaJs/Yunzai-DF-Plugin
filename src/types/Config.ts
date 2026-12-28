@@ -45,11 +45,18 @@ export interface Config {
        * aurora: 极光暮夜（深海极光）
        * sakura: 绯樱晴雪（晴雪樱粉）
        * twilight: 暮紫星夜（深靛暮紫）
-       * blueprint: 晴空蓝图（工程蓝图）
+       * blueprint: 晴空蓝图（晴朗天光云白）
+       * dark: 深空（原有深色）
+       * light: 晨光（原有浅色）
+       * ocean: 海盐蓝（原有清透蓝）
+       * forest: 松石绿（原有柔和绿）
+       * sunset: 暖砂橙（原有暖砂色）
+       * lavender: 薰衣草（原有柔和紫）
+       * pink: 樱花粉（原有柔和粉）
        *
        * @default "porcelain"
        */
-      Name: 'classic' | 'porcelain' | 'midnight' | 'warmpaper' | 'aurora' | 'sakura' | 'twilight' | 'blueprint'
+      Name: 'classic' | 'porcelain' | 'midnight' | 'warmpaper' | 'aurora' | 'sakura' | 'twilight' | 'blueprint' | 'dark' | 'light' | 'ocean' | 'forest' | 'sunset' | 'lavender' | 'pink'
       /**
        * 自定义强调色，用于标题点缀、链接等，留空跟随主题
        * 仅对新主题生效，经典原版保持原始配色

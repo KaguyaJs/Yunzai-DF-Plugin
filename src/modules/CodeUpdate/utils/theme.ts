@@ -9,21 +9,17 @@ export const CODE_UPDATE_THEMES = [
   { name: 'aurora', label: '极光暮夜', description: '深海墨蓝映衬青紫极光的静谧夜色' },
   { name: 'sakura', label: '绯樱晴雪', description: '晴雪纯白底色与绯樱晴叶的清透春意' },
   { name: 'twilight', label: '暮紫星夜', description: '绒感深靛夜空配柔紫与暖珊的点睛层次' },
-  { name: 'blueprint', label: '晴空蓝图', description: '微细工程网格与克莱因蓝的利落明朗' }
+  { name: 'blueprint', label: '晴空蓝图', description: '晴朗天光云白与澄蓝点缀的清透浅色' },
+  { name: 'dark', label: '深空', description: '深色背景与冰蓝点缀' },
+  { name: 'light', label: '晨光', description: '干净明亮的浅色卡片' },
+  { name: 'ocean', label: '海盐蓝', description: '清透蓝色与海洋气息' },
+  { name: 'forest', label: '松石绿', description: '柔和自然的绿色层次' },
+  { name: 'sunset', label: '暖砂橙', description: '温暖的砂色与橙色点缀' },
+  { name: 'lavender', label: '薰衣草', description: '轻盈柔和的紫色卡片' },
+  { name: 'pink', label: '樱花粉', description: '柔和粉色与玫瑰色点缀' }
 ] as const satisfies readonly { name: Config['CodeUpdate']['Theme']['Name'], label: string, description: string }[]
 
 export const DEFAULT_CODE_UPDATE_THEME: Config['CodeUpdate']['Theme']['Name'] = 'porcelain'
-
-/** 兼容旧版内置主题名，升级后自动过渡到风格对应的重制主题。 */
-const LEGACY_THEME_ALIASES: Record<string, Config['CodeUpdate']['Theme']['Name']> = {
-  ocean: 'porcelain',
-  dark: 'midnight',
-  sunset: 'warmpaper',
-  forest: 'aurora',
-  pink: 'sakura',
-  lavender: 'twilight',
-  light: 'blueprint'
-}
 
 const colorVariables = {
   Background: '--git-bg',
@@ -39,12 +35,11 @@ function dimension (value: unknown, fallback: number, min: number, max: number) 
   return Number.isFinite(number) ? Math.min(max, Math.max(min, Math.round(number))) : fallback
 }
 
-/** 未配置或无效主题使用青瓷笺；旧版主题名自动映射；新主题只输出校验后的颜色、尺寸变量。 */
+/** 未配置或无效主题使用青瓷笺；新主题只输出校验后的颜色、尺寸变量。 */
 export function resolveCodeUpdateTheme (value?: unknown) {
   const settings = value && typeof value === 'object' && !Array.isArray(value) ? value as Record<string, unknown> : {}
-  const rawName = typeof settings.Name === 'string' ? settings.Name.trim().toLowerCase() : DEFAULT_CODE_UPDATE_THEME
-  const mappedName = Object.hasOwn(LEGACY_THEME_ALIASES, rawName) ? LEGACY_THEME_ALIASES[rawName] : rawName
-  const theme = CODE_UPDATE_THEMES.find(theme => theme.name === mappedName) ?? CODE_UPDATE_THEMES.find(theme => theme.name === DEFAULT_CODE_UPDATE_THEME)!
+  const name = typeof settings.Name === 'string' ? settings.Name.trim().toLowerCase() : DEFAULT_CODE_UPDATE_THEME
+  const theme = CODE_UPDATE_THEMES.find(theme => theme.name === name) ?? CODE_UPDATE_THEMES.find(theme => theme.name === DEFAULT_CODE_UPDATE_THEME)!
   // 切回原版时保留用户的新主题设置，但不将这些覆盖项应用到原始样式。
   if (theme.name === 'classic') return { ...theme, style: '' }
   const variables: string[] = []
