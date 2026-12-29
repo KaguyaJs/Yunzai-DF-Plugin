@@ -155,6 +155,49 @@ async function main () {
       await container.screenshot({ path: imagePath })
       reports.push({ name: preset.name, label: preset.label, description: preset.description, scale: preset.scale, overview: !!preset.overview, image: imagePath, ...metrics })
     }
+
+    const { STYLEKIT_THEMES } = harness.load('@CodeUpdate/utils/stylekitThemes')
+    const customColors = { Surface: '#112233', Text: '#f2f2f2', Border: '#abcdef', Background: '#0f172a', Accent: '#e4b863' }
+    const restoredShadowThemes = new Set(['apple-style', 'developer-terminal', 'data-dense', 'corporate-clean', 'material-design', 'shopify-clean', 'scandinavian', 'japanese-fresh', 'korean-minimal', 'ink-wash', 'soft-utility', 'dark-mode'])
+    for (const preset of STYLEKIT_THEMES) {
+      const htmlPath = path.join(output, `${preset.name}-custom-colors.html`)
+      await page.setViewport({ width: 1200, height: 900, deviceScaleFactor: 1 })
+      await fs.writeFile(htmlPath, template(path.join(project, 'resources/CodeUpdate/index.html'), {
+        ...data,
+        lifeData: data.lifeData,
+        renderCards: groupCommitCards(data.lifeData),
+        sys: { ...data.sys, scale: '' },
+        theme: resolveCodeUpdateTheme({ Name: preset.name, ...customColors }),
+        renderInfo: { repositories: 2, updates: data.lifeData.length }
+      }))
+      await page.goto(pathToFileURL(htmlPath).href, { waitUntil: 'networkidle0' })
+      const computed = await page.evaluate(() => {
+        const container = document.querySelector('#container')
+        const item = container.querySelector('.item')
+        const heads = [...container.querySelectorAll('.desc .head')]
+        const containerStyle = getComputedStyle(container)
+        return {
+          itemBg: getComputedStyle(item).backgroundColor,
+          borderTop: getComputedStyle(item).borderTopColor,
+          repoColor: getComputedStyle(container.querySelector('.repo-name')).color,
+          headColors: [...new Set(heads.map(el => getComputedStyle(el).color))],
+          headCount: heads.length,
+          containerBg: containerStyle.backgroundColor,
+          bgImage: containerStyle.backgroundImage,
+          itemShadow: getComputedStyle(item).boxShadow,
+          shadowListValid: CSS.supports('box-shadow', `${containerStyle.getPropertyValue('--git-shadow').trim()}, ${containerStyle.getPropertyValue('--git-card-highlight').trim()}`)
+        }
+      })
+      assert.equal(computed.itemBg, 'rgb(17, 34, 51)', `${preset.name}: custom Surface applies to card background`)
+      assert.equal(computed.borderTop, 'rgb(171, 205, 239)', `${preset.name}: custom Border applies to card top border`)
+      assert.equal(computed.repoColor, 'rgb(242, 242, 242)', `${preset.name}: custom Text applies to repo name`)
+      assert.ok(computed.headCount > 0 && computed.headColors.length === 1 && computed.headColors[0] === 'rgb(242, 242, 242)', `${preset.name}: custom Text applies to commit headings`)
+      assert.equal(computed.containerBg, 'rgb(15, 23, 42)', `${preset.name}: custom Background applies to container`)
+      assert.ok(computed.shadowListValid, `${preset.name}: combined shadow variables form a valid box-shadow list`)
+      if (restoredShadowThemes.has(preset.name)) assert.notEqual(computed.itemShadow, 'none', `${preset.name}: card shadow/highlight is not lost`)
+      if (preset.name === 'frutiger-aero') assert.doesNotMatch(computed.bgImage, /rgb\(184, 230, 252\)|rgb\(126, 200, 232\)|rgb\(95, 179, 204\)/, 'frutiger-aero: gradient stops follow custom Background')
+    }
+
     assert.deepEqual(errors, [], 'templates must not cause browser exceptions')
     assert.deepEqual(blockedRequests, [], 'the fixture must render entirely from local resources')
     const overviewHtml = `<!doctype html><html lang="zh-CN"><meta charset="utf-8"><title>仓库推送主题</title><style>

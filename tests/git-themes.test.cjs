@@ -162,9 +162,17 @@ test('默认YAML、锅巴和渲染器均使用青瓷笺，并保留经典原版�
   const html = fs.readFileSync(path.join(project, 'resources/CodeUpdate/index.html'), 'utf8')
   assert.equal(STYLEKIT_THEMES.length, 50)
   assert.ok(html.includes('CodeUpdate/stylekit-themes.css'))
+  assert.doesNotMatch(css, /--git-(?:shadow|card-highlight):\s*none\b/)
   for (const preset of STYLEKIT_THEMES) {
     assert.ok(css.includes(`.container[data-theme="${preset.name}"]`), `${preset.name}: missing theme css`)
-    assert.equal(resolveCodeUpdateTheme({ Name: preset.name, Accent: '#123456' }).name, preset.name)
+    const theme = resolveCodeUpdateTheme({ Name: preset.name, Accent: '#123456', Text: '#abcdef', Surface: '#112233', Border: '#fedcba', Background: '#221133' })
+    assert.equal(theme.name, preset.name)
+    const vars = declarations(theme.style)
+    assert.equal(vars['--git-accent'], '#123456')
+    assert.equal(vars['--git-text'], '#abcdef')
+    assert.equal(vars['--git-surface'], '#112233')
+    assert.equal(vars['--git-border'], '#fedcba')
+    assert.equal(vars['--git-bg'], '#221133')
   }
 })
 
