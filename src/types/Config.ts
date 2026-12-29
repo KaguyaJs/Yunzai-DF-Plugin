@@ -186,6 +186,13 @@ export interface Config {
        * @default 5
        */
       AssetLimit: number
+      /**
+       * Release正文的折叠阈值，按Unicode字符计算，0为不折叠
+       * 范围：0~10000
+       *
+       * @default 2000
+       */
+      BodyLimit: number
     }
     /**
      * 提交代码差异展示配置，自动推送与手动预览共用
@@ -197,6 +204,13 @@ export interface Config {
        * @default false
        */
       ShowDiff: boolean
+      /**
+       * 提交正文的折叠阈值，按Unicode字符计算，0为不折叠
+       * 范围：0~10000
+       *
+       * @default 2000
+       */
+      BodyLimit: number
       /**
        * 每条提交最多展开的文件数量，超过后收起代码
        * 范围：1~20

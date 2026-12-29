@@ -140,8 +140,10 @@ CodeUpdate:
   Release:
     ShowAssets: true
     AssetLimit: 5
+    BodyLimit: 2000
   Commit:
     ShowDiff: false
+    BodyLimit: 2000
     DiffMaxFiles: 3
     DiffMaxLines: 40
   Activity:
@@ -180,6 +182,8 @@ CodeUpdate:
 
 在锅巴开启“提交展示代码diff”（`CodeUpdate.Commit.ShowDiff: true`）后，单条提交和合并卡片中的每条提交都会展示文件路径、增删统计与代码差异，手动预览同样生效。该开关默认关闭，与 PR diff 开关独立。每条提交默认最多展开 `DiffMaxFiles: 3` 个文件、`DiffMaxLines: 40` 行（含上下文）；超过任一上限、补丁过长或平台只提供部分差异时，仅展示文件摘要。摘要显示确认后的文件总数，不能确认时只显示实际列出的文件数。Diff 块内不放链接，开启 `CodeUpdate.Activity.SendLinks` 后才在消息中附上可点击的完整 diff 链接。
 
+提交和 Release 正文分别由 `CodeUpdate.Commit.BodyLimit` 和 `CodeUpdate.Release.BodyLimit` 控制，默认 2000 个 Unicode 字符，设为 0 时不折叠。超过阈值时卡片末尾显示完整内容提示；开启 `CodeUpdate.Activity.SendLinks` 后会附带对应的提交或发布页链接。
+
 提交 diff 仅在确认需要推送新提交后按固定 SHA 额外获取，无更新检查、首次静默基线和失败消息重试都不重复请求；同仓库同 SHA 的多个分支或接收者在本次检查中共享获取结果。手动预览开启 diff 时按需获取。差异随待发送内容保存，重启或出现新 HEAD 后仍补发当时的代码；关闭开关后不再展示已保存的 diff。diff不可用时仍发送提交通知，回退到未开启diff的样式，沿用commit返回的文件数和增删统计，不展示diff不可用提示或额外diff链接；失败结果随待发送内容保存，重试不再次获取。GitHub、Gitee、Gitcode、CNB使用提交详情中的文件差异，Gitea使用固定 SHA 的原始 unified diff；二进制文件或平台省略的补丁会提示未提供文本差异，代码保持原文且不参与翻译。
 
 提交扫描共用 `CodeUpdate.Activity.PageSize`、`MaxPages` 和 `BatchSize`；扫描失败或达到上限但尚未确认完整时保留进度，可调高 `MaxPages` 后重试。CNB使用固定 SHA 的详情父链接口，节点预算为 `PageSize × MaxPages`。默认分支切换或完整历史确认旧提交已不可达时，会记录日志并从最新提交建立新基线，已有待补发内容继续保留；提交列表缺少父链信息的平台会记录提示，并按旧 SHA 的列表位置确定边界。
@@ -187,6 +191,8 @@ CodeUpdate:
 Release 默认忽略草稿，列表前面的草稿不会挡住正式发布。仓库条目设置 `includeDrafts: true` 后，检查范围包含接口返回的最新草稿，卡片显示“草稿 · 未发布”，尚无标签或发布时间的草稿也可展示。最新草稿的标题、正文、标签及附件变更，以及同一条发布从草稿转为正式，都会触发推送；仅更新时间或下载次数变化不会重复推送。预发布会显示“预发布”，转为正式版本也会触发推送；旧版ID游标会自动转换，升级时不会重推已有发布。不同接收者可使用不同草稿设置，共用一次列表获取，并分别保存推送进度；同一接收者匹配多个订阅时，相同发布只展示一次。草稿需要在“GitApi配置”中设置有读取权限的认证 Token；接口未返回的草稿无法监听。
 
 `CodeUpdate.Release.ShowAssets` 控制是否在图片中展示附件，默认开启；`AssetLimit` 默认 5，展示前 5 个文件的名称和大小，超出部分显示“已折叠 N 个文件”。填 0 折叠全部，填 -1 展示全部。无附件时不展示附件区域，完整附件可在发布页查看。锅巴中可调整“Release展示附件”和“Release附件展开数量”；这些设置同样用于手动预览。
+
+Release 正文超过 `BodyLimit` 时显示折叠提示，并在启用 `SendLinks` 时附上发布页链接。折叠阈值仅控制卡片内展示长度，Release 的正文更新检测仍基于完整内容。
 
 | 分支配置 | 提交监听范围 |
 | --- | --- |

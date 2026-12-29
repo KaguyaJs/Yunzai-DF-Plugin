@@ -346,6 +346,22 @@ export const CodeUpdate: GuobaSchemas = [
     bottomHelpMessage: '默认5；超出部分显示“已折叠N个文件”。0折叠全部，-1展示全部。'
   },
   {
+    field: 'CodeUpdate.Release.BodyLimit',
+    label: 'Release正文折叠阈值',
+    component: 'InputNumber',
+    defaultValue: 2000,
+    componentProps: { min: 0, max: 10000, precision: 0 },
+    bottomHelpMessage: '按Unicode字符数计算，默认2000；填0不折叠。超过阈值时在卡片正文末尾显示提示，开启发送链接后附发布页链接。'
+  },
+  {
+    field: 'CodeUpdate.Commit.BodyLimit',
+    label: '提交正文折叠阈值',
+    component: 'InputNumber',
+    defaultValue: 2000,
+    componentProps: { min: 0, max: 10000, precision: 0 },
+    bottomHelpMessage: '按Unicode字符数计算，默认2000；填0不折叠。超过阈值时在卡片正文末尾显示提示，开启发送链接后附提交链接。'
+  },
+  {
     field: 'CodeUpdate.Commit.ShowDiff',
     label: '提交展示代码diff',
     component: 'Switch',
@@ -411,9 +427,9 @@ export const CodeUpdate: GuobaSchemas = [
   },
   {
     field: 'CodeUpdate.Activity.SendLinks',
-    label: '提交diff/PR/Issue附带原始链接',
+    label: '发送原文链接',
     component: 'Switch',
-    bottomHelpMessage: '图片消息后附可点击链接；提交开启diff时也会附完整差异链接。'
+    bottomHelpMessage: 'PR/Issue附原始链接；提交或Release正文折叠时附对应页面链接；提交或PR开启diff时附差异链接。'
   },
   {
     field: 'CodeUpdate.Activity.ShowDiff',

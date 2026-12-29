@@ -65,12 +65,15 @@ CodeUpdate:
     Release附件展示设置
     ShowAssets: 在推送图片中展示附件名称和大小
     AssetLimit: 最多展开的附件数量，超出后显示折叠数量；0折叠全部，-1展示全部
+    BodyLimit: Release正文折叠阈值，按字符计算；0不折叠，开启SendLinks后附发布页链接
     草稿通过仓库条目的includeDrafts开启，默认忽略；接口认证账号需有读取草稿的权限
   Release:
     ShowAssets: true
     AssetLimit: 5
+    BodyLimit: 2000
   CommitTips: |-
     提交diff展示设置，自动推送与手动预览共用
+    BodyLimit: 提交正文折叠阈值，按字符计算；0不折叠，开启SendLinks后附提交链接
     ShowDiff: 在提交卡片中展示代码diff，默认关闭；仅确认需要推送新提交后额外请求，不在无更新检查或失败重试时获取
     DiffMaxFiles: 每条提交最多展开的文件数，超过后自动收起为文件摘要
     DiffMaxLines: 每条提交最多展开的总行数（含上下文），超过后自动收起
@@ -78,6 +81,7 @@ CodeUpdate:
     diff不可用时回退到未开启diff的样式，沿用commit返回的文件数和增删统计
   Commit:
     ShowDiff: false
+    BodyLimit: 2000
     DiffMaxFiles: 3
     DiffMaxLines: 40
   ActivityTips: |-
@@ -88,7 +92,7 @@ CodeUpdate:
     BatchSize: 自动推送包含提交/PR/Issue时每条消息的条目上限；手动预览汇总后一次回复，仍按multiPage决定是否分片
     BodyLimit: 正文/评论摘要最大字符数，0为隐藏正文
     OverlapSeconds: 增量查询回看秒数，避免时间边界遗漏
-    SendLinks: PR/Issue图片后附可点击的原始链接；提交展示diff时也会附完整diff链接
+    SendLinks: PR/Issue图片后附可点击的原始链接；提交或Release正文折叠时附对应页面链接，提交展示diff时也会附完整diff链接
     ShowDiff: 在PR卡片中展示代码diff，默认关闭；不用于评论通知
     DiffMaxFiles: 展开diff最多包含的文件数，超过后自动收起为文件摘要
     DiffMaxLines: 展开diff最多显示的总行数（含上下文），超过后自动收起

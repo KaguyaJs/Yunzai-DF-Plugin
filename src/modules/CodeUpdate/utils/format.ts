@@ -7,7 +7,7 @@ import { FacePoke } from '@/modules'
 import { getCodeUpdateTranslateName, translateCodeUpdateTextInfo } from './translate'
 import { markdown } from './markdown'
 import { releaseAssets } from './release'
-import { safeActivityUrl } from './activity'
+import { integerOption, safeActivityUrl } from './activity'
 import { commitDiffOptions, displayCodeDiff } from './diff'
 import { commitDiffStats } from './diffStats'
 import {
@@ -80,6 +80,7 @@ export async function formatCommitInfo (
 
   return {
     url: safeActivityUrl(data.html_url),
+    bodyCollapsed: message.bodyCollapsed,
     diff: renderedDiff,
     avatar: {
       is: author?.avatar_url !== committer?.avatar_url,
@@ -113,8 +114,8 @@ export async function formatMessage (message?: string): Promise<string> {
   return (await formatMessageInfo(message)).text
 }
 
-async function formatMessageInfo (message?: string): Promise<{ text: string, translated: boolean }> {
-  if (!message) return { text: '<span class="head">无提交信息</span>', translated: false }
+async function formatMessageInfo (message?: string): Promise<{ text: string, translated: boolean, bodyCollapsed: boolean }> {
+  if (!message) return { text: '<span class="head">无提交信息</span>', translated: false, bodyCollapsed: false }
 
   message = replaceEmojiCodes(message)
 
@@ -135,9 +136,10 @@ async function formatMessageInfo (message?: string): Promise<{ text: string, tra
 
   const rawRest = lines.slice(1).join('\n')
   const rest = rawRest.trim()
-  if (!rest) return { text: lines.join('<br>'), translated }
+  if (!rest) return { text: lines.join('<br>'), translated, bodyCollapsed: false }
 
-  const body = await translateCodeUpdateTextInfo(rawRest, { markdown: true })
+  const excerpt = collapseBody(rawRest, config.CodeUpdate.Commit?.BodyLimit)
+  const body = await translateCodeUpdateTextInfo(excerpt.text, { markdown: true })
   const renderBody = body.text
   translated ||= body.translated
 
@@ -145,7 +147,11 @@ async function formatMessageInfo (message?: string): Promise<{ text: string, tra
   try {
     tokens = markdown.lexer(renderBody)
   } catch {
-    return { text: [lines[0], ...body.text.split('\n')].join('<br>'), translated }
+    return {
+      text: [lines[0], ...body.text.split('\n')].join('<br>') + (excerpt.collapsed ? foldedBodyHint : ''),
+      translated,
+      bodyCollapsed: excerpt.collapsed
+    }
   }
 
   const isMarkdown = tokens.some(token => token.type === 'paragraph'
@@ -156,7 +162,21 @@ async function formatMessageInfo (message?: string): Promise<{ text: string, tra
     ? `${lines[0]}<br>${markdown.parser(tokens)}`
     : [lines[0], ...body.text.split('\n')].join('<br>')
 
-  return { text, translated }
+  return {
+    text: text + (excerpt.collapsed ? foldedBodyHint : ''),
+    translated,
+    bodyCollapsed: excerpt.collapsed
+  }
+}
+
+const foldedBodyHint = '<div class="body-folded-hint">正文已折叠，完整内容请查看原文</div>'
+
+function collapseBody (body: string, configuredLimit: unknown) {
+  const limit = integerOption(configuredLimit, 2000, 0, 10000)
+  const characters = Array.from(body)
+  return limit > 0 && characters.length > limit
+    ? { text: characters.slice(0, limit).join(''), collapsed: true }
+    : { text: body, collapsed: false }
 }
 
 /**
@@ -269,13 +289,15 @@ export async function formatReleaseInfo (
   const date = draft ? data.updated_at || data.created_at : publishedAt || data.created_at
   const authorTime = date ? `<span>${timeAgo(date)}</span>` : '未知'
   const releaseName = await translateCodeUpdateTextInfo(name || tagName || '未命名发布')
-  const releaseBody = await translateCodeUpdateTextInfo(replaceEmojiCodes(body || ''), { markdown: true })
-  const releaseText = markdown.parse(releaseBody.text, { async: false })
+  const excerpt = collapseBody(replaceEmojiCodes(body || ''), config.CodeUpdate.Release?.BodyLimit)
+  const releaseBody = await translateCodeUpdateTextInfo(excerpt.text, { markdown: true })
+  const releaseText = releaseBody.text ? markdown.parse(releaseBody.text, { async: false }) : ''
   const translated = releaseName.translated || releaseBody.translated
 
   return {
     release: true,
     url: safeActivityUrl(data.html_url),
+    bodyCollapsed: excerpt.collapsed,
     draft: !!draft,
     prerelease: !!prerelease,
     assets: releaseAssets(data),
@@ -288,7 +310,7 @@ export async function formatReleaseInfo (
       authorStart: authorName[0] ?? '?'
     },
     time_info: `<span>${authorName}</span> ${draft ? data.updated_at ? '草稿更新于' : '草稿创建于' : '发布于'} ${authorTime}`,
-    text: `<span class='head'>${releaseName.text}</span><br/>${releaseText}`,
+    text: `<span class='head'>${releaseName.text}</span><br/>${releaseText}${excerpt.collapsed ? foldedBodyHint : ''}`,
     translate: getTranslateInfo(translated)
   }
 }

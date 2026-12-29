@@ -115,6 +115,26 @@ test('提交diff默认关闭且独立于PR开关，仅发现新提交后请求�
   }
 })
 
+test('提交正文按Unicode字符阈值折叠，并仅在SendLinks开启时附提交链接', async () => {
+  for (const [bodyLimit, sendLinks] of [[4, false], [4, true], [0, true]]) {
+    const h = createHarness({ config: { FirstAdd: true, Commit: { BodyLimit: bodyLimit }, Activity: { SendLinks: sendLinks } } })
+    subscribe(h, 'commits', { branch: 'main' })
+    const state = fixture(h)
+    state.values[0].commit.message = 'feat: 标题\n😀世界ABC\n完整尾部'
+    const { CodeUpdate } = h.load('@CodeUpdate')
+    assert.equal(await CodeUpdate(true), 1)
+    const info = h.screenshots[0].data.lifeData[0]
+    const collapsed = bodyLimit === 4
+    assert.equal(info.bodyCollapsed, collapsed)
+    assert.match(info.text, /😀世界/)
+    assert.equal(info.text.includes('完整尾部'), !collapsed)
+    assert.equal(info.text.includes('正文已折叠，完整内容请查看原文'), collapsed)
+    const message = h.deliveries[0].message
+    const links = Array.isArray(message) ? message.filter(value => typeof value === 'string').join('\n') : ''
+    assert.equal(links.includes('https://github.com/owner/repo/commit/aaaaaa'), collapsed && sendLinks)
+  }
+})
+
 test('提交diff按独立文件与总行数上限折叠，边界值可以展开', async () => {
   for (const { files, lines, collapsed } of [
     { files: 2, lines: 8, collapsed: false },

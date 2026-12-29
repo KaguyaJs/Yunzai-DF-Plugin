@@ -633,7 +633,26 @@ test('Release旧ID游标及接收者记录升级不重推，后续预发布与�
   }
 })
 
-test('Release附件展示按数量折叠，0折叠全部、-1全展开；关闭和空附件不显示', async () => {
+test('Release正文按字符阈值折叠并遵守发送链接设置，附件按数量折叠', async () => {
+  for (const [bodyLimit, sendLinks] of [[4, false], [4, true], [0, true]]) {
+    const h = createHarness({ config: { Release: { BodyLimit: bodyLimit }, Activity: { SendLinks: sendLinks } } })
+    subscribe(h, 'releases')
+    h.router = () => ({ data: [releaseItem({ body: '发布😀正文后缀' })] })
+    const replies = []
+    await h.load('@CodeUpdate').CodeUpdate(false, { user_id: 999, reply: async message => replies.push(message) })
+    const info = h.screenshots[0].data.lifeData[0]
+    const collapsed = bodyLimit === 4
+    assert.equal(info.bodyCollapsed, collapsed)
+    assert.match(info.text, /发布😀/)
+    assert.equal(info.text.includes('后缀'), !collapsed)
+    assert.equal(info.text.includes('正文已折叠，完整内容请查看原文'), collapsed)
+    const template = require('art-template')
+    const html = template(path.join(project, 'resources/CodeUpdate/index.html'), { pluResPath: path.join(project, 'resources'), sys: { scale: '', copyright: 'test' }, lifeData: [plain(info)] })
+    assert.equal(html.includes('正文已折叠，完整内容请查看原文'), collapsed)
+    const message = replies.at(-1)
+    const links = Array.isArray(message) ? message.filter(value => typeof value === 'string').join('\n') : ''
+    assert.equal(links.includes('https://github.com/owner/repo/releases/tag/v1'), collapsed && sendLinks)
+  }
   const assets = Array.from({ length: 8 }, (_, index) => ({ name: `file-${index}.zip`, size: 1024 ** 2, browser_download_url: `https://example.com/${index}.zip` }))
   const template = require('art-template')
   for (const [limit, count] of [[undefined, 5], [2, 2], [0, 0], [-1, 8], [8, 8], [20, 8], [-2, 5], [1.5, 5]]) {
@@ -680,6 +699,7 @@ test('默认配置与锅巴表单覆盖所有活动设置和筛选项', () => {
   const walk = values => values.forEach(value => { if (value.field) fields.add(value.field); if (value.componentProps?.schemas) walk(value.componentProps.schemas) })
   walk(schemas)
   for (const key of Object.keys(defaults.CodeUpdate.Activity)) assert.ok(fields.has(`CodeUpdate.Activity.${key}`), key)
+  for (const key of Object.keys(defaults.CodeUpdate.Commit)) assert.ok(fields.has(`CodeUpdate.Commit.${key}`), key)
   for (const key of Object.keys(defaults.CodeUpdate.Release)) assert.ok(fields.has(`CodeUpdate.Release.${key}`), key)
   for (const key of ['events', 'labels', 'excludeLabels', 'authors', 'excludeAuthors', 'excludeBots', 'includeDrafts', 'baseBranches']) assert.ok(fields.has(key), key)
 })

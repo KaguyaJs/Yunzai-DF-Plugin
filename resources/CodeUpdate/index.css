@@ -1128,6 +1128,17 @@ body {
   overflow-wrap: anywhere;
 }
 
+.body-folded-hint {
+  margin-top: 8px;
+  padding: 6px 9px;
+  border-left: 2px solid var(--git-accent);
+  border-radius: 0 5px 5px 0;
+  background: var(--git-warning-soft);
+  color: var(--git-warning);
+  font-size: 11px;
+  line-height: 1.6;
+}
+
 .release,
 .commit-kind,
 .activity-kind {

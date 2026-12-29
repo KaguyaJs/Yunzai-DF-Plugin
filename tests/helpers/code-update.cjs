@@ -25,6 +25,8 @@ function createHarness (options = {}) {
       badgeStyle: true,
       multiPage: 2,
       Activity: { PageSize: 100, MaxPages: 20, InitialLimit: 10, BodyLimit: 600, OverlapSeconds: 60, SendLinks: true },
+      Release: { ShowAssets: true, AssetLimit: 5, BodyLimit: 2000 },
+      Commit: { ShowDiff: false, BodyLimit: 2000, DiffMaxFiles: 3, DiffMaxLines: 40 },
       repos: [{ provider: 'GitHub', ApiUrl: 'https://api.github.com/repos', token: 'fixture-token', icon: 'GitHub' }],
       List: [],
       ...options.config

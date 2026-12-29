@@ -2,6 +2,7 @@ import type { ActivityLabel, ActivityItem, CodeDiff, DiffStats, PullRequestDiff 
 
 export interface CommitInfo {
   url?: string
+  bodyCollapsed: boolean
   diff?: CodeDiff
   avatar: {
     is: boolean
@@ -28,6 +29,7 @@ export interface CommitInfo {
 
 export interface ReleaseInfo {
   url?: string
+  bodyCollapsed: boolean
   release: true
   draft: boolean
   prerelease: boolean

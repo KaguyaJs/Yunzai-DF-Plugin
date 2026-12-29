@@ -171,7 +171,12 @@ function withUpdateLinks (image: icqq.ImageElem | icqq.ImageElem[], updates: Rep
   const links = activityOptions().sendLinks
     ? Array.from(new Set(updates.flatMap(update => 'activity' in update.info
       ? [update.info.url, update.info.diff?.url].filter((url): url is string => !!url)
-      : 'diff' in update.info && update.info.diff?.url ? [update.info.diff.url] : [])))
+      : 'release' in update.info
+        ? update.info.bodyCollapsed && update.info.url ? [update.info.url] : []
+        : [
+            ...(update.info.bodyCollapsed && update.info.url ? [update.info.url] : []),
+            ...(update.info.diff?.url ? [update.info.diff.url] : [])
+          ])))
     : []
   return links.length ? [...(Array.isArray(image) ? image : [image]), `\n${links.join('\n')}`] : image
 }
