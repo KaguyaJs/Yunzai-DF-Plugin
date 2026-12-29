@@ -48,7 +48,9 @@ export function resolveCodeUpdateTheme (value?: unknown) {
   for (const [key, variable] of Object.entries(colorVariables)) {
     const color = settings[key]
     if (typeof color === 'string' && /^#(?:[\da-f]{3}|[\da-f]{6})$/i.test(color.trim())) {
-      variables.push(`${variable}:${color.trim().toLowerCase()}`)
+      const value = color.trim().toLowerCase()
+      variables.push(`${variable}:${value}`)
+      if (key === 'Border') variables.push(`--git-border-override:${value}`)
     }
   }
   variables.push(`--git-width:${dimension(settings.Width, 640, 520, 1000)}px`)

@@ -1314,7 +1314,7 @@
   --git-muted: #6b6a67;
   --git-accent: #8f2d2d;
   --git-accent-2: #816d70;
-  --git-border: #1c1c1c;
+  --git-border: #dcd8d0;
   --git-shadow: 0 2px 8px rgba(28,28,28,0.035);
   --git-card-highlight: inset 0 0 0 transparent;
   --git-icon-filter: brightness(0) opacity(0.8);
@@ -1330,14 +1330,12 @@
 }
 .container[data-theme="editorial"] .metric-chip { border-radius: 0; border-color: transparent; border-top: 1px solid #1c1c1c; background: transparent; box-shadow: none; }
 .container[data-theme="editorial"] .metric-chip-accent { border-color: #8f2d2d; background: rgba(143,45,45,0.05); }
-.container[data-theme="editorial"] .item {  border-width: 0 0 1px 0; border-top: 3px solid var(--git-border); background-color: var(--git-surface); box-shadow: none; padding: 18px 4px 20px; }
+.container[data-theme="editorial"] .item {  border-width: 0 0 1px 0; border-color: var(--git-border); border-top: 3px solid var(--git-border-override, #1c1c1c); background-color: var(--git-surface); box-shadow: none; padding: 18px 4px 20px; }
 .container[data-theme="editorial"] .repo-name, .container[data-theme="editorial"] .desc .head { font-family: Georgia, "Times New Roman", "DF Sans", serif; }
 .container[data-theme="editorial"] .repo-name { font-size: 16.5px; }
 .container[data-theme="editorial"] .release, .container[data-theme="editorial"] .commit-kind, .container[data-theme="editorial"] .activity-kind { border-radius: 0; font-family: "DF Mono", monospace; letter-spacing: 1.2px; }
 
 .container[data-theme="editorial"] .item { border-radius: var(--git-radius, 16px); }
-
-.container[data-theme="editorial"] .stats, .container[data-theme="editorial"] .desc hr { border-top-color: #dcd8d0; }
 
 /* 26 / 50 · 自然有机风 (natural-organic) — 橄榄绿与土壤棕的大地色系 */
 .container[data-theme="natural-organic"] {

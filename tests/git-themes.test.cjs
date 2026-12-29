@@ -65,6 +65,7 @@ test('主题覆盖仅接受十六进制颜色，拒绝CSS注入与外部资源�
     Name: 'blueprint', Accent: '#aBc', Background: '#fffef8', Surface: '#fff', Text: '#15233b', Muted: '#526078', Border: '#dde4ef'
   }).style)
   for (const key of ['accent', 'bg', 'surface', 'text', 'muted', 'border']) assert.match(valid[`--git-${key}`], /^#[0-9a-f]{3}(?:[0-9a-f]{3})?$/i, key)
+  assert.equal(valid['--git-border-override'], '#dde4ef')
   const untrusted = resolveCodeUpdateTheme({
     Name: 'blueprint',
     Accent: '#fff; background-image: url(https://example.invalid/leak)',
@@ -76,7 +77,10 @@ test('主题覆盖仅接受十六进制颜色，拒绝CSS注入与外部资源�
   })
   const unsafeValues = declarations(untrusted.style)
   for (const key of ['accent', 'bg', 'surface', 'text', 'muted', 'border']) assert.equal(unsafeValues[`--git-${key}`], undefined)
+  assert.equal(unsafeValues['--git-border-override'], undefined)
   assert.doesNotMatch(untrusted.style, /url\(|script|var\(|private\.txt/i)
+  assert.equal(declarations(resolveCodeUpdateTheme({ Name: 'editorial' }).style)['--git-border-override'], undefined)
+  assert.equal(declarations(resolveCodeUpdateTheme({ Name: 'editorial', Border: '#f00' }).style)['--git-border-override'], '#f00')
 })
 
 test('主题宽度圆角支持边界与数字文本，空值和非有限值回退且不超范围', () => {

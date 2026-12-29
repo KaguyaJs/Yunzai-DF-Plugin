@@ -176,9 +176,13 @@ async function main () {
         const item = container.querySelector('.item')
         const heads = [...container.querySelectorAll('.desc .head')]
         const containerStyle = getComputedStyle(container)
+        const hr = container.querySelector('.desc hr')
         return {
           itemBg: getComputedStyle(item).backgroundColor,
           borderTop: getComputedStyle(item).borderTopColor,
+          borderBottom: getComputedStyle(item).borderBottomColor,
+          statsBorderTop: getComputedStyle(container.querySelector('.stats')).borderTopColor,
+          hrBorderTop: hr ? getComputedStyle(hr).borderTopColor : null,
           repoColor: getComputedStyle(container.querySelector('.repo-name')).color,
           headColors: [...new Set(heads.map(el => getComputedStyle(el).color))],
           headCount: heads.length,
@@ -190,6 +194,9 @@ async function main () {
       })
       assert.equal(computed.itemBg, 'rgb(17, 34, 51)', `${preset.name}: custom Surface applies to card background`)
       assert.equal(computed.borderTop, 'rgb(171, 205, 239)', `${preset.name}: custom Border applies to card top border`)
+      assert.equal(computed.borderBottom, 'rgb(171, 205, 239)', `${preset.name}: custom Border applies to card bottom border`)
+      assert.equal(computed.statsBorderTop, 'rgb(171, 205, 239)', `${preset.name}: custom Border applies to stats divider`)
+      if (computed.hrBorderTop !== null) assert.equal(computed.hrBorderTop, 'rgb(171, 205, 239)', `${preset.name}: custom Border applies to content hr`)
       assert.equal(computed.repoColor, 'rgb(242, 242, 242)', `${preset.name}: custom Text applies to repo name`)
       assert.ok(computed.headCount > 0 && computed.headColors.length === 1 && computed.headColors[0] === 'rgb(242, 242, 242)', `${preset.name}: custom Text applies to commit headings`)
       assert.equal(computed.containerBg, 'rgb(15, 23, 42)', `${preset.name}: custom Background applies to container`)
@@ -197,6 +204,26 @@ async function main () {
       if (restoredShadowThemes.has(preset.name)) assert.notEqual(computed.itemShadow, 'none', `${preset.name}: card shadow/highlight is not lost`)
       if (preset.name === 'frutiger-aero') assert.doesNotMatch(computed.bgImage, /rgb\(184, 230, 252\)|rgb\(126, 200, 232\)|rgb\(95, 179, 204\)/, 'frutiger-aero: gradient stops follow custom Background')
     }
+
+    const editorialDefaultPath = path.join(output, 'editorial-default-borders.html')
+    await fs.writeFile(editorialDefaultPath, template(path.join(project, 'resources/CodeUpdate/index.html'), {
+      ...data,
+      lifeData: data.lifeData,
+      renderCards: groupCommitCards(data.lifeData),
+      sys: { ...data.sys, scale: '' },
+      theme: resolveCodeUpdateTheme({ Name: 'editorial' }),
+      renderInfo: { repositories: 2, updates: data.lifeData.length }
+    }))
+    await page.goto(pathToFileURL(editorialDefaultPath).href, { waitUntil: 'networkidle0' })
+    const editorialDefault = await page.evaluate(() => {
+      const item = document.querySelector('.item')
+      return {
+        top: getComputedStyle(item).borderTopColor,
+        bottom: getComputedStyle(item).borderBottomColor,
+        stats: getComputedStyle(document.querySelector('.stats')).borderTopColor
+      }
+    })
+    assert.deepEqual(editorialDefault, { top: 'rgb(28, 28, 28)', bottom: 'rgb(220, 216, 208)', stats: 'rgb(220, 216, 208)' }, 'editorial default keeps dark top border and light bottom/divider borders')
 
     assert.deepEqual(errors, [], 'templates must not cause browser exceptions')
     assert.deepEqual(blockedRequests, [], 'the fixture must render entirely from local resources')
