@@ -36,10 +36,10 @@ function installPreviewRouter (h) {
   }
 }
 
-test('经典原版、七套重制主题与七套原有主题均可选择，未配置或非法配置默认青瓷笺', () => {
+test('经典原版、原有主题与 50 套 StyleKit 主题均可选择，未配置或非法配置默认青瓷笺', () => {
   const h = createHarness()
   const { CODE_UPDATE_THEMES, resolveCodeUpdateTheme } = h.load('@CodeUpdate/utils/theme')
-  assert.deepEqual(plain(CODE_UPDATE_THEMES.map(value => value.name)), ['classic', 'porcelain', 'midnight', 'warmpaper', 'aurora', 'sakura', 'twilight', 'blueprint', 'dark', 'light', 'ocean', 'forest', 'sunset', 'lavender', 'pink'])
+  assert.deepEqual(plain(CODE_UPDATE_THEMES.map(value => value.name)), ['classic', 'porcelain', 'midnight', 'warmpaper', 'aurora', 'sakura', 'twilight', 'blueprint', 'dark', 'light', 'ocean', 'forest', 'sunset', 'lavender', 'pink', 'github-style', 'linear-style', 'notion-style', 'stripe-style', 'apple-style', 'developer-terminal', 'macos-vibrancy', 'data-dense', 'corporate-clean', 'minimalist-flat', 'dark-mode', 'fluent-design', 'material-design', 'shopify-clean', 'soft-ui', 'neumorphism', 'claymorphism', 'glassmorphism', 'liquid-glass', 'modern-gradient', 'neo-brutalist', 'neo-brutalist-soft', 'neo-brutalist-playful', 'swiss-style', 'editorial', 'natural-organic', 'scandinavian', 'japanese-fresh', 'korean-minimal', 'wabi-sabi', 'zen-garden', 'ink-wash', 'warm-dashboard', 'terracotta', 'e-ink', 'soft-utility', 'bauhaus', 'art-deco', 'mid-century-modern', 'retro-vintage', 'ukiyo-e-digital', 'risograph', 'paper-craft', 'distill-style', 'cyberpunk-neon', 'synthwave', 'sci-fi-hud', 'neon-gradient', 'frutiger-aero', 'vaporwave'])
   for (const preset of CODE_UPDATE_THEMES) {
     assert.ok(preset.label && preset.description)
     const theme = resolveCodeUpdateTheme({ Name: preset.name })
@@ -65,6 +65,7 @@ test('主题覆盖仅接受十六进制颜色，拒绝CSS注入与外部资源�
     Name: 'blueprint', Accent: '#aBc', Background: '#fffef8', Surface: '#fff', Text: '#15233b', Muted: '#526078', Border: '#dde4ef'
   }).style)
   for (const key of ['accent', 'bg', 'surface', 'text', 'muted', 'border']) assert.match(valid[`--git-${key}`], /^#[0-9a-f]{3}(?:[0-9a-f]{3})?$/i, key)
+  assert.equal(valid['--git-border-override'], '#dde4ef')
   const untrusted = resolveCodeUpdateTheme({
     Name: 'blueprint',
     Accent: '#fff; background-image: url(https://example.invalid/leak)',
@@ -76,7 +77,10 @@ test('主题覆盖仅接受十六进制颜色，拒绝CSS注入与外部资源�
   })
   const unsafeValues = declarations(untrusted.style)
   for (const key of ['accent', 'bg', 'surface', 'text', 'muted', 'border']) assert.equal(unsafeValues[`--git-${key}`], undefined)
+  assert.equal(unsafeValues['--git-border-override'], undefined)
   assert.doesNotMatch(untrusted.style, /url\(|script|var\(|private\.txt/i)
+  assert.equal(declarations(resolveCodeUpdateTheme({ Name: 'editorial' }).style)['--git-border-override'], undefined)
+  assert.equal(declarations(resolveCodeUpdateTheme({ Name: 'editorial', Border: '#f00' }).style)['--git-border-override'], '#f00')
 })
 
 test('主题宽度圆角支持边界与数字文本，空值和非有限值回退且不超范围', () => {
@@ -155,7 +159,25 @@ test('默认YAML、锅巴和渲染器均使用青瓷笺，并保留经典原版�
   assert.equal(selection.defaultValue, defaults.CodeUpdate.Theme.Name)
   assert.equal(resolveCodeUpdateTheme().name, defaults.CodeUpdate.Theme.Name)
   assert.equal(resolveCodeUpdateTheme({ Name: 'invalid' }).name, defaults.CodeUpdate.Theme.Name)
-  assert.deepEqual(plain(selection.componentProps.options.map(option => option.value)), ['classic', 'porcelain', 'midnight', 'warmpaper', 'aurora', 'sakura', 'twilight', 'blueprint', 'dark', 'light', 'ocean', 'forest', 'sunset', 'lavender', 'pink'])
+  assert.deepEqual(plain(selection.componentProps.options.map(option => option.value)), ['classic', 'porcelain', 'midnight', 'warmpaper', 'aurora', 'sakura', 'twilight', 'blueprint', 'dark', 'light', 'ocean', 'forest', 'sunset', 'lavender', 'pink', 'github-style', 'linear-style', 'notion-style', 'stripe-style', 'apple-style', 'developer-terminal', 'macos-vibrancy', 'data-dense', 'corporate-clean', 'minimalist-flat', 'dark-mode', 'fluent-design', 'material-design', 'shopify-clean', 'soft-ui', 'neumorphism', 'claymorphism', 'glassmorphism', 'liquid-glass', 'modern-gradient', 'neo-brutalist', 'neo-brutalist-soft', 'neo-brutalist-playful', 'swiss-style', 'editorial', 'natural-organic', 'scandinavian', 'japanese-fresh', 'korean-minimal', 'wabi-sabi', 'zen-garden', 'ink-wash', 'warm-dashboard', 'terracotta', 'e-ink', 'soft-utility', 'bauhaus', 'art-deco', 'mid-century-modern', 'retro-vintage', 'ukiyo-e-digital', 'risograph', 'paper-craft', 'distill-style', 'cyberpunk-neon', 'synthwave', 'sci-fi-hud', 'neon-gradient', 'frutiger-aero', 'vaporwave'])
+
+  const { STYLEKIT_THEMES } = h.load('@CodeUpdate/utils/stylekitThemes')
+  const css = fs.readFileSync(path.join(project, 'resources/CodeUpdate/stylekit-themes.css'), 'utf8')
+  const html = fs.readFileSync(path.join(project, 'resources/CodeUpdate/index.html'), 'utf8')
+  assert.equal(STYLEKIT_THEMES.length, 50)
+  assert.ok(html.includes('CodeUpdate/stylekit-themes.css'))
+  assert.doesNotMatch(css, /--git-(?:shadow|card-highlight):\s*none\b/)
+  for (const preset of STYLEKIT_THEMES) {
+    assert.ok(css.includes(`.container[data-theme="${preset.name}"]`), `${preset.name}: missing theme css`)
+    const theme = resolveCodeUpdateTheme({ Name: preset.name, Accent: '#123456', Text: '#abcdef', Surface: '#112233', Border: '#fedcba', Background: '#221133' })
+    assert.equal(theme.name, preset.name)
+    const vars = declarations(theme.style)
+    assert.equal(vars['--git-accent'], '#123456')
+    assert.equal(vars['--git-text'], '#abcdef')
+    assert.equal(vars['--git-surface'], '#112233')
+    assert.equal(vars['--git-border'], '#fedcba')
+    assert.equal(vars['--git-bg'], '#221133')
+  }
 })
 
 test('截图每次读取主题和分片配置，达到阈值时返回全部分片', async () => {

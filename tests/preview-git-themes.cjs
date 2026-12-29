@@ -155,11 +155,81 @@ async function main () {
       await container.screenshot({ path: imagePath })
       reports.push({ name: preset.name, label: preset.label, description: preset.description, scale: preset.scale, overview: !!preset.overview, image: imagePath, ...metrics })
     }
+
+    const { STYLEKIT_THEMES } = harness.load('@CodeUpdate/utils/stylekitThemes')
+    const customColors = { Surface: '#112233', Text: '#f2f2f2', Border: '#abcdef', Background: '#0f172a', Accent: '#e4b863' }
+    const restoredShadowThemes = new Set(['apple-style', 'developer-terminal', 'data-dense', 'corporate-clean', 'material-design', 'shopify-clean', 'scandinavian', 'japanese-fresh', 'korean-minimal', 'ink-wash', 'soft-utility', 'dark-mode'])
+    for (const preset of STYLEKIT_THEMES) {
+      const htmlPath = path.join(output, `${preset.name}-custom-colors.html`)
+      await page.setViewport({ width: 1200, height: 900, deviceScaleFactor: 1 })
+      await fs.writeFile(htmlPath, template(path.join(project, 'resources/CodeUpdate/index.html'), {
+        ...data,
+        lifeData: data.lifeData,
+        renderCards: groupCommitCards(data.lifeData),
+        sys: { ...data.sys, scale: '' },
+        theme: resolveCodeUpdateTheme({ Name: preset.name, ...customColors }),
+        renderInfo: { repositories: 2, updates: data.lifeData.length }
+      }))
+      await page.goto(pathToFileURL(htmlPath).href, { waitUntil: 'networkidle0' })
+      const computed = await page.evaluate(() => {
+        const container = document.querySelector('#container')
+        const item = container.querySelector('.item')
+        const heads = [...container.querySelectorAll('.desc .head')]
+        const containerStyle = getComputedStyle(container)
+        const hr = container.querySelector('.desc hr')
+        return {
+          itemBg: getComputedStyle(item).backgroundColor,
+          borderTop: getComputedStyle(item).borderTopColor,
+          borderBottom: getComputedStyle(item).borderBottomColor,
+          statsBorderTop: getComputedStyle(container.querySelector('.stats')).borderTopColor,
+          hrBorderTop: hr ? getComputedStyle(hr).borderTopColor : null,
+          repoColor: getComputedStyle(container.querySelector('.repo-name')).color,
+          headColors: [...new Set(heads.map(el => getComputedStyle(el).color))],
+          headCount: heads.length,
+          containerBg: containerStyle.backgroundColor,
+          bgImage: containerStyle.backgroundImage,
+          itemShadow: getComputedStyle(item).boxShadow,
+          shadowListValid: CSS.supports('box-shadow', `${containerStyle.getPropertyValue('--git-shadow').trim()}, ${containerStyle.getPropertyValue('--git-card-highlight').trim()}`)
+        }
+      })
+      assert.equal(computed.itemBg, 'rgb(17, 34, 51)', `${preset.name}: custom Surface applies to card background`)
+      assert.equal(computed.borderTop, 'rgb(171, 205, 239)', `${preset.name}: custom Border applies to card top border`)
+      assert.equal(computed.borderBottom, 'rgb(171, 205, 239)', `${preset.name}: custom Border applies to card bottom border`)
+      assert.equal(computed.statsBorderTop, 'rgb(171, 205, 239)', `${preset.name}: custom Border applies to stats divider`)
+      if (computed.hrBorderTop !== null) assert.equal(computed.hrBorderTop, 'rgb(171, 205, 239)', `${preset.name}: custom Border applies to content hr`)
+      assert.equal(computed.repoColor, 'rgb(242, 242, 242)', `${preset.name}: custom Text applies to repo name`)
+      assert.ok(computed.headCount > 0 && computed.headColors.length === 1 && computed.headColors[0] === 'rgb(242, 242, 242)', `${preset.name}: custom Text applies to commit headings`)
+      assert.equal(computed.containerBg, 'rgb(15, 23, 42)', `${preset.name}: custom Background applies to container`)
+      assert.ok(computed.shadowListValid, `${preset.name}: combined shadow variables form a valid box-shadow list`)
+      if (restoredShadowThemes.has(preset.name)) assert.notEqual(computed.itemShadow, 'none', `${preset.name}: card shadow/highlight is not lost`)
+      if (preset.name === 'frutiger-aero') assert.doesNotMatch(computed.bgImage, /rgb\(184, 230, 252\)|rgb\(126, 200, 232\)|rgb\(95, 179, 204\)/, 'frutiger-aero: gradient stops follow custom Background')
+    }
+
+    const editorialDefaultPath = path.join(output, 'editorial-default-borders.html')
+    await fs.writeFile(editorialDefaultPath, template(path.join(project, 'resources/CodeUpdate/index.html'), {
+      ...data,
+      lifeData: data.lifeData,
+      renderCards: groupCommitCards(data.lifeData),
+      sys: { ...data.sys, scale: '' },
+      theme: resolveCodeUpdateTheme({ Name: 'editorial' }),
+      renderInfo: { repositories: 2, updates: data.lifeData.length }
+    }))
+    await page.goto(pathToFileURL(editorialDefaultPath).href, { waitUntil: 'networkidle0' })
+    const editorialDefault = await page.evaluate(() => {
+      const item = document.querySelector('.item')
+      return {
+        top: getComputedStyle(item).borderTopColor,
+        bottom: getComputedStyle(item).borderBottomColor,
+        stats: getComputedStyle(document.querySelector('.stats')).borderTopColor
+      }
+    })
+    assert.deepEqual(editorialDefault, { top: 'rgb(28, 28, 28)', bottom: 'rgb(220, 216, 208)', stats: 'rgb(220, 216, 208)' }, 'editorial default keeps dark top border and light bottom/divider borders')
+
     assert.deepEqual(errors, [], 'templates must not cause browser exceptions')
     assert.deepEqual(blockedRequests, [], 'the fixture must render entirely from local resources')
     const overviewHtml = `<!doctype html><html lang="zh-CN"><meta charset="utf-8"><title>仓库推送主题</title><style>
 *{box-sizing:border-box}body{margin:0;background:#eef1f4;color:#1b2826;font-family:"Microsoft YaHei",system-ui,sans-serif}.overview{width:1760px;padding:38px 38px 34px}.eyebrow{font-size:12px;letter-spacing:3px;color:#5a6f6b;font-weight:700}h1{margin:10px 0 8px;font-size:34px;letter-spacing:1px}header p{margin:0;color:#5a6f6b;font-size:15px}.themes{display:grid;grid-template-columns:repeat(5,1fr);gap:20px;margin-top:28px}.theme{background:#fff;border:1px solid #d7e0dc;border-radius:18px;overflow:hidden;box-shadow:0 8px 24px #1836300d}.theme h2{font-size:17px;margin:0 0 6px}.theme p{font-size:12px;color:#5a6f6b;margin:0;line-height:1.5}.theme-title{padding:15px 16px 13px}.preview{height:580px;overflow:hidden;background:#dce4e1}.preview img{width:100%;display:block}footer{margin-top:24px;color:#5a6f6b;font-size:13px}
-</style><div class="overview"><header><div class="eyebrow">GIT UPDATE · CLASSIC + ${newThemeCount} THEMES</div><h1>十五款主题，随心挑选</h1><p>默认青瓷笺，包含精修经典原版、7 套重制风格主题及原有 7 套柔和主题；非原版主题支持自定义配色、宽度与圆角</p></header><div class="themes">${reports.filter(report => report.overview).map(report => `<section class="theme"><div class="theme-title"><h2>${escapeHtml(report.label)}</h2><p>${escapeHtml(report.description)}</p></div><div class="preview"><img src="${escapeHtml(pathToFileURL(report.image).href)}" alt="${escapeHtml(report.label)}"></div></section>`).join('')}</div><footer>主题预览 · 完整长图分别保存在各主题 PNG 中</footer></div></html>`
+</style><div class="overview"><header><div class="eyebrow">GIT UPDATE · CLASSIC + ${newThemeCount} THEMES</div><h1>${newThemeCount + 1} 款主题，随心挑选</h1><p>默认青瓷笺，包含精修经典原版、原有 14 套主题及 50 套 StyleKit 精选视觉主题；非原版主题支持自定义配色、宽度与圆角</p></header><div class="themes">${reports.filter(report => report.overview).map(report => `<section class="theme"><div class="theme-title"><h2>${escapeHtml(report.label)}</h2><p>${escapeHtml(report.description)}</p></div><div class="preview"><img src="${escapeHtml(pathToFileURL(report.image).href)}" alt="${escapeHtml(report.label)}"></div></section>`).join('')}</div><footer>主题预览 · 完整长图分别保存在各主题 PNG 中</footer></div></html>`
     const overviewPath = path.join(output, 'overview.html')
     await fs.writeFile(overviewPath, overviewHtml)
     await page.setViewport({ width: 1800, height: 1000, deviceScaleFactor: 1 })

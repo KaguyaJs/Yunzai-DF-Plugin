@@ -24,6 +24,12 @@ CodeUpdate:
   ThemeTips: |-
     仓库更新图片主题，自动推送与手动汇总共用，默认使用青瓷笺，经典原版与原有主题均完整保留供自由选择
     Name: classic经典原版、porcelain青瓷笺、midnight曜石深空、warmpaper暖笺手札、aurora极光暮夜、sakura绯樱晴雪、twilight暮紫星夜、blueprint晴空蓝图、dark深空、light晨光、ocean海盐蓝、forest松石绿、sunset暖砂橙、lavender薰衣草、pink樱花粉
+    50 套精选风格主题（name 使用英文风格标识）：
+    github-style GitHub风格、linear-style Linear风格、notion-style Notion风格、stripe-style Stripe风格、apple-style Apple风格、developer-terminal 终端风、macos-vibrancy macOS毛玻璃、data-dense 数据密集、corporate-clean 企业简洁风、minimalist-flat 极简扁平风
+    dark-mode 暗黑模式、fluent-design 流利设计、material-design 材料设计、shopify-clean 清爽电商、soft-ui 柔和界面风、neumorphism 新拟物派、claymorphism 粘土拟态、glassmorphism 玻璃拟态、liquid-glass 液态玻璃、modern-gradient 现代渐变风
+    neo-brutalist 新野兽派、neo-brutalist-soft 柔和野兽派、neo-brutalist-playful 俏皮野兽派、swiss-style 瑞士国际风格、editorial 编辑杂志风、natural-organic 自然有机风、scandinavian 北欧极简风、japanese-fresh 日系清新风、korean-minimal 韩式极简、wabi-sabi 侘寂风
+    zen-garden 枯山水、ink-wash 水墨画风、warm-dashboard 暖色仪表盘、terracotta 赤陶暖调、e-ink 电子纸、soft-utility 柔和工具风、bauhaus 包豪斯风格、art-deco 装饰艺术风格、mid-century-modern 中世纪现代、retro-vintage 复古怀旧风
+    ukiyo-e-digital 浮世绘数字风、risograph Risograph印刷风、paper-craft 纸艺手作、distill-style 学术科普风、cyberpunk-neon 赛博朋克霓虹、synthwave 合成波、sci-fi-hud 科幻HUD、neon-gradient 霓虹渐变、frutiger-aero Frutiger Aero、vaporwave 霓虹复古
     Accent: 强调色；Background: 图片背景；Surface: 卡片背景；Text: 主文字；Muted: 辅助文字；Border: 边框
     颜色留空跟随所选主题，支持#RGB或#RRGGBB格式；切换主题后已填写的颜色仍会覆盖预设
     自定义颜色、宽度和圆角仅对新主题生效；经典原版保持独立暗黑磨砂外观，切回时保留自定义设置供下次选择新主题使用

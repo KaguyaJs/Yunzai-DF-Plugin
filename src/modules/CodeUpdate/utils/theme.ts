@@ -1,4 +1,5 @@
 import type { Config } from '@/types'
+import { STYLEKIT_THEMES } from './stylekitThemes'
 
 /** 仓库更新图片的内置主题；经典原版使用独立模板，其余名称对应 data-theme。 */
 export const CODE_UPDATE_THEMES = [
@@ -16,7 +17,8 @@ export const CODE_UPDATE_THEMES = [
   { name: 'forest', label: '松石绿', description: '柔和自然的绿色层次' },
   { name: 'sunset', label: '暖砂橙', description: '温暖的砂色与橙色点缀' },
   { name: 'lavender', label: '薰衣草', description: '轻盈柔和的紫色卡片' },
-  { name: 'pink', label: '樱花粉', description: '柔和粉色与玫瑰色点缀' }
+  { name: 'pink', label: '樱花粉', description: '柔和粉色与玫瑰色点缀' },
+  ...STYLEKIT_THEMES
 ] as const satisfies readonly { name: Config['CodeUpdate']['Theme']['Name'], label: string, description: string }[]
 
 export const DEFAULT_CODE_UPDATE_THEME: Config['CodeUpdate']['Theme']['Name'] = 'porcelain'
@@ -46,7 +48,9 @@ export function resolveCodeUpdateTheme (value?: unknown) {
   for (const [key, variable] of Object.entries(colorVariables)) {
     const color = settings[key]
     if (typeof color === 'string' && /^#(?:[\da-f]{3}|[\da-f]{6})$/i.test(color.trim())) {
-      variables.push(`${variable}:${color.trim().toLowerCase()}`)
+      const value = color.trim().toLowerCase()
+      variables.push(`${variable}:${value}`)
+      if (key === 'Border') variables.push(`--git-border-override:${value}`)
     }
   }
   variables.push(`--git-width:${dimension(settings.Width, 640, 520, 1000)}px`)
