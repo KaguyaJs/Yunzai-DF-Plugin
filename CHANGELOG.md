@@ -1,5 +1,15 @@
 # Changelog
 
+## [2.16.0](https://github.com/KaguyaJs/Yunzai-DF-Plugin/compare/yunzai-df-plugin-v2.15.0...yunzai-df-plugin-v2.16.0) (2026-12-29)
+
+
+### ✨ 新功能
+
+* **CodeUpdate:** 新增 50 套推送图片主题 ([#82](https://github.com/KaguyaJs/Yunzai-DF-Plugin/issues/82)) ([bd7e6e0](https://github.com/KaguyaJs/Yunzai-DF-Plugin/commit/bd7e6e065e03e91c1dae7b8dba1b71ced0492892))
+* **CodeUpdate:** 重做晴空蓝图主题并保留原有七套主题 ([a424530](https://github.com/KaguyaJs/Yunzai-DF-Plugin/commit/a424530fe789bfb533428b8da9533acdba7b0bc2))
+* 折叠 Git 主题进阶配置 ([6ca935d](https://github.com/KaguyaJs/Yunzai-DF-Plugin/commit/6ca935d4901858fc9df0aed3e1d5a0eea821b5a3))
+* 折叠过长的提交与Release正文 ([9b68a55](https://github.com/KaguyaJs/Yunzai-DF-Plugin/commit/9b68a55452bdff13cd84f09c3f6b810d4eff4c80))
+
 ## [2.15.0](https://github.com/KaguyaJs/Yunzai-DF-Plugin/compare/yunzai-df-plugin-v2.14.0...yunzai-df-plugin-v2.15.0) (2026-12-28)
 
 
