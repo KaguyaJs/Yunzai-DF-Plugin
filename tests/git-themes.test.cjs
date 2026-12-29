@@ -149,6 +149,27 @@ test('新主题切回经典时不套用新配色与布局，再次选择新主�
   assert.ok(h.screenshots.every(screenshot => screenshot.options.multiPage === false))
 })
 
+test('锅巴默认收起主题配色和布局设置，主题选择保留在折叠组外', () => {
+  const h = createHarness()
+  const schemas = h.load('@/modules/guoba/schemas/CodeUpdate').CodeUpdate
+  const advancedTheme = schemas.find(schema => schema.component === 'GCollapse' && schema.label === '主题颜色与布局进阶配置')
+  assert.ok(advancedTheme)
+  assert.equal(advancedTheme.componentProps.defaultExpand, false)
+  assert.notEqual(advancedTheme.componentProps.canExpand, false)
+  assert.deepEqual(plain(advancedTheme.componentProps.schemas.map(schema => schema.field)), [
+    'CodeUpdate.Theme.Accent',
+    'CodeUpdate.Theme.Background',
+    'CodeUpdate.Theme.Surface',
+    'CodeUpdate.Theme.Text',
+    'CodeUpdate.Theme.Muted',
+    'CodeUpdate.Theme.Border',
+    'CodeUpdate.Theme.Width',
+    'CodeUpdate.Theme.Radius'
+  ])
+  const topLevelThemeFields = schemas.filter(schema => schema.field?.startsWith('CodeUpdate.Theme.'))
+  assert.deepEqual(plain(topLevelThemeFields.map(schema => schema.field)), ['CodeUpdate.Theme.Name'])
+})
+
 test('默认YAML、锅巴和渲染器均使用青瓷笺，并保留经典原版及全部新主题入口', () => {
   const h = createHarness()
   const { resolveCodeUpdateTheme } = h.load('@CodeUpdate/utils/theme')

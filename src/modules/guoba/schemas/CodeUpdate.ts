@@ -269,39 +269,48 @@ export const CodeUpdate: GuobaSchemas = [
     componentProps: {
       options: CODE_UPDATE_THEMES.map(theme => ({ value: theme.name, label: `${theme.label} · ${theme.description}` }))
     },
-    bottomHelpMessage: '默认青瓷笺，可自由切换经典原版、原有主题及 50 套精选视觉风格主题。经典原版使用独立暗黑磨砂布局；保存后下次截图生效，下方自定义项对非经典原版主题生效。'
-  },
-  ...([
-    ['Accent', '主题强调色', '标题点缀、链接等的颜色'],
-    ['Background', '图片背景色', '整张图片的背景颜色'],
-    ['Surface', '卡片背景色', '每条更新卡片的背景颜色'],
-    ['Text', '主要文字颜色', '仓库名、标题等主要文字的颜色'],
-    ['Muted', '辅助文字颜色', '正文摘要、作者和时间等的颜色'],
-    ['Border', '边框颜色', '卡片边框和分隔线的颜色']
-  ] as const).map(([field, label, description]) => ({
-    field: `CodeUpdate.Theme.${field}` as const,
-    label,
-    component: 'Input' as const,
-    defaultValue: '',
-    componentProps: { placeholder: '留空跟随主题，例如 #58a6ff' },
-    bottomHelpMessage: `${description}。仅对新主题生效；支持#RGB或#RRGGBB，清空恢复预设。切回经典原版时保留设置，原版外观不受影响。`,
-    rules: [{ pattern: /^\s*(?:#(?:[0-9a-fA-F]{3}|[0-9a-fA-F]{6}))?\s*$/, message: '请填写#RGB或#RRGGBB格式的颜色，或留空使用主题预设' }]
-  })),
-  {
-    field: 'CodeUpdate.Theme.Width',
-    label: '推送图片布局宽度',
-    component: 'InputNumber',
-    defaultValue: 640,
-    componentProps: { min: 520, max: 1000, precision: 0 },
-    bottomHelpMessage: '仅对新主题生效，单位像素；实际输出还会应用渲染精度缩放。内容较多时可适当加宽。'
+    bottomHelpMessage: '默认青瓷笺，可自由切换经典原版、原有主题及 50 套精选视觉风格主题。经典原版使用独立暗黑磨砂布局。保存后下次截图生效，展开「主题颜色与布局进阶配置」可自定义非经典原版主题。'
   },
   {
-    field: 'CodeUpdate.Theme.Radius',
-    label: '更新卡片圆角',
-    component: 'InputNumber',
-    defaultValue: 16,
-    componentProps: { min: 0, max: 28, precision: 0 },
-    bottomHelpMessage: '仅对新主题生效，单位像素，0为直角。'
+    component: 'GCollapse',
+    label: '主题颜色与布局进阶配置',
+    componentProps: {
+      defaultExpand: false,
+      schemas: [
+        ...([
+          ['Accent', '主题强调色', '标题点缀、链接等的颜色'],
+          ['Background', '图片背景色', '整张图片的背景颜色'],
+          ['Surface', '卡片背景色', '每条更新卡片的背景颜色'],
+          ['Text', '主要文字颜色', '仓库名、标题等主要文字的颜色'],
+          ['Muted', '辅助文字颜色', '正文摘要、作者和时间等的颜色'],
+          ['Border', '边框颜色', '卡片边框和分隔线的颜色']
+        ] as const).map(([field, label, description]) => ({
+          field: `CodeUpdate.Theme.${field}` as const,
+          label,
+          component: 'Input' as const,
+          defaultValue: '',
+          componentProps: { placeholder: '留空跟随主题，例如 #58a6ff' },
+          bottomHelpMessage: `${description}。仅对新主题生效；支持#RGB或#RRGGBB，清空恢复预设。切回经典原版时保留设置，原版外观不受影响。`,
+          rules: [{ pattern: /^\s*(?:#(?:[0-9a-fA-F]{3}|[0-9a-fA-F]{6}))?\s*$/, message: '请填写#RGB或#RRGGBB格式的颜色，或留空使用主题预设' }]
+        })),
+        {
+          field: 'CodeUpdate.Theme.Width',
+          label: '推送图片布局宽度',
+          component: 'InputNumber',
+          defaultValue: 640,
+          componentProps: { min: 520, max: 1000, precision: 0 },
+          bottomHelpMessage: '仅对新主题生效，单位像素；实际输出还会应用渲染精度缩放。内容较多时可适当加宽。'
+        },
+        {
+          field: 'CodeUpdate.Theme.Radius',
+          label: '更新卡片圆角',
+          component: 'InputNumber',
+          defaultValue: 16,
+          componentProps: { min: 0, max: 28, precision: 0 },
+          bottomHelpMessage: '仅对新主题生效，单位像素，0为直角。'
+        }
+      ]
+    }
   },
   {
     component: 'Divider',
