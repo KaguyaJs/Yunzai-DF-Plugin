@@ -293,6 +293,17 @@ body {
   overflow-wrap: anywhere;
 }
 
+.body-folded-hint {
+  margin-top: 8px;
+  padding: 6px 9px;
+  border-left: 2px solid #84d5eb;
+  border-radius: 0 5px 5px 0;
+  background: rgba(245, 205, 133, 0.06);
+  color: #f3cc8b;
+  font-size: 11px;
+  line-height: 1.6;
+}
+
 .list .item .title .desc img {
   max-width: 100%;
   height: auto;
