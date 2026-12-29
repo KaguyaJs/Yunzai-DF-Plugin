@@ -1,0 +1,2431 @@
+/* 50 套精选视觉主题
+   按 data-theme 匹配风格 slug；基础色、宽度与圆角支持配置覆盖。 */
+
+
+.container[data-theme="github-style"],
+.container[data-theme="linear-style"],
+.container[data-theme="notion-style"],
+.container[data-theme="stripe-style"],
+.container[data-theme="apple-style"],
+.container[data-theme="developer-terminal"],
+.container[data-theme="macos-vibrancy"],
+.container[data-theme="data-dense"],
+.container[data-theme="corporate-clean"],
+.container[data-theme="minimalist-flat"],
+.container[data-theme="dark-mode"],
+.container[data-theme="fluent-design"],
+.container[data-theme="material-design"],
+.container[data-theme="shopify-clean"],
+.container[data-theme="soft-ui"],
+.container[data-theme="neumorphism"],
+.container[data-theme="claymorphism"],
+.container[data-theme="glassmorphism"],
+.container[data-theme="liquid-glass"],
+.container[data-theme="modern-gradient"],
+.container[data-theme="neo-brutalist"],
+.container[data-theme="neo-brutalist-soft"],
+.container[data-theme="neo-brutalist-playful"],
+.container[data-theme="swiss-style"],
+.container[data-theme="editorial"],
+.container[data-theme="natural-organic"],
+.container[data-theme="scandinavian"],
+.container[data-theme="japanese-fresh"],
+.container[data-theme="korean-minimal"],
+.container[data-theme="wabi-sabi"],
+.container[data-theme="zen-garden"],
+.container[data-theme="ink-wash"],
+.container[data-theme="warm-dashboard"],
+.container[data-theme="terracotta"],
+.container[data-theme="e-ink"],
+.container[data-theme="soft-utility"],
+.container[data-theme="bauhaus"],
+.container[data-theme="art-deco"],
+.container[data-theme="mid-century-modern"],
+.container[data-theme="retro-vintage"],
+.container[data-theme="ukiyo-e-digital"],
+.container[data-theme="risograph"],
+.container[data-theme="paper-craft"],
+.container[data-theme="distill-style"],
+.container[data-theme="cyberpunk-neon"],
+.container[data-theme="synthwave"],
+.container[data-theme="sci-fi-hud"],
+.container[data-theme="neon-gradient"],
+.container[data-theme="frutiger-aero"],
+.container[data-theme="vaporwave"] {
+  --git-card-highlight: inset 0 0 0 transparent;
+}
+.container[data-theme="github-style"] .item,
+.container[data-theme="linear-style"] .item,
+.container[data-theme="notion-style"] .item,
+.container[data-theme="stripe-style"] .item,
+.container[data-theme="apple-style"] .item,
+.container[data-theme="developer-terminal"] .item,
+.container[data-theme="macos-vibrancy"] .item,
+.container[data-theme="data-dense"] .item,
+.container[data-theme="corporate-clean"] .item,
+.container[data-theme="minimalist-flat"] .item,
+.container[data-theme="dark-mode"] .item,
+.container[data-theme="fluent-design"] .item,
+.container[data-theme="material-design"] .item,
+.container[data-theme="shopify-clean"] .item,
+.container[data-theme="soft-ui"] .item,
+.container[data-theme="neumorphism"] .item,
+.container[data-theme="claymorphism"] .item,
+.container[data-theme="glassmorphism"] .item,
+.container[data-theme="liquid-glass"] .item,
+.container[data-theme="modern-gradient"] .item,
+.container[data-theme="neo-brutalist"] .item,
+.container[data-theme="neo-brutalist-soft"] .item,
+.container[data-theme="neo-brutalist-playful"] .item,
+.container[data-theme="swiss-style"] .item,
+.container[data-theme="editorial"] .item,
+.container[data-theme="natural-organic"] .item,
+.container[data-theme="scandinavian"] .item,
+.container[data-theme="japanese-fresh"] .item,
+.container[data-theme="korean-minimal"] .item,
+.container[data-theme="wabi-sabi"] .item,
+.container[data-theme="zen-garden"] .item,
+.container[data-theme="ink-wash"] .item,
+.container[data-theme="warm-dashboard"] .item,
+.container[data-theme="terracotta"] .item,
+.container[data-theme="e-ink"] .item,
+.container[data-theme="soft-utility"] .item,
+.container[data-theme="bauhaus"] .item,
+.container[data-theme="art-deco"] .item,
+.container[data-theme="mid-century-modern"] .item,
+.container[data-theme="retro-vintage"] .item,
+.container[data-theme="ukiyo-e-digital"] .item,
+.container[data-theme="risograph"] .item,
+.container[data-theme="paper-craft"] .item,
+.container[data-theme="distill-style"] .item,
+.container[data-theme="cyberpunk-neon"] .item,
+.container[data-theme="synthwave"] .item,
+.container[data-theme="sci-fi-hud"] .item,
+.container[data-theme="neon-gradient"] .item,
+.container[data-theme="frutiger-aero"] .item,
+.container[data-theme="vaporwave"] .item {
+  background-color: var(--git-surface);
+  border-color: var(--git-border);
+  border-radius: var(--git-radius, 16px);
+  box-shadow: var(--git-shadow, 0 0 0 transparent), var(--git-card-highlight, inset 0 0 0 transparent);
+}
+
+
+/* 深色 StyleKit 主题使用淡彩徽章以保证对比度 */
+.container[data-theme="linear-style"] .commit-prefix,
+.container[data-theme="developer-terminal"] .commit-prefix,
+.container[data-theme="macos-vibrancy"] .commit-prefix,
+.container[data-theme="dark-mode"] .commit-prefix,
+.container[data-theme="glassmorphism"] .commit-prefix,
+.container[data-theme="modern-gradient"] .commit-prefix,
+.container[data-theme="art-deco"] .commit-prefix,
+.container[data-theme="cyberpunk-neon"] .commit-prefix,
+.container[data-theme="synthwave"] .commit-prefix,
+.container[data-theme="sci-fi-hud"] .commit-prefix,
+.container[data-theme="neon-gradient"] .commit-prefix,
+.container[data-theme="vaporwave"] .commit-prefix {
+  color: var(--git-body);
+  background: var(--git-surface-raised);
+  border-color: var(--git-border);
+}
+.container[data-theme="linear-style"] .commit-prefix.prefix-feat,
+.container[data-theme="developer-terminal"] .commit-prefix.prefix-feat,
+.container[data-theme="macos-vibrancy"] .commit-prefix.prefix-feat,
+.container[data-theme="dark-mode"] .commit-prefix.prefix-feat,
+.container[data-theme="glassmorphism"] .commit-prefix.prefix-feat,
+.container[data-theme="modern-gradient"] .commit-prefix.prefix-feat,
+.container[data-theme="art-deco"] .commit-prefix.prefix-feat,
+.container[data-theme="cyberpunk-neon"] .commit-prefix.prefix-feat,
+.container[data-theme="synthwave"] .commit-prefix.prefix-feat,
+.container[data-theme="sci-fi-hud"] .commit-prefix.prefix-feat,
+.container[data-theme="neon-gradient"] .commit-prefix.prefix-feat,
+.container[data-theme="vaporwave"] .commit-prefix.prefix-feat {
+  color: var(--git-success);
+  background: var(--git-success-soft);
+  border-color: var(--git-success-border);
+}
+.container[data-theme="linear-style"] .commit-prefix.prefix-fix,
+.container[data-theme="linear-style"] .commit-prefix.prefix-refactor,
+.container[data-theme="developer-terminal"] .commit-prefix.prefix-fix,
+.container[data-theme="developer-terminal"] .commit-prefix.prefix-refactor,
+.container[data-theme="macos-vibrancy"] .commit-prefix.prefix-fix,
+.container[data-theme="macos-vibrancy"] .commit-prefix.prefix-refactor,
+.container[data-theme="dark-mode"] .commit-prefix.prefix-fix,
+.container[data-theme="dark-mode"] .commit-prefix.prefix-refactor,
+.container[data-theme="glassmorphism"] .commit-prefix.prefix-fix,
+.container[data-theme="glassmorphism"] .commit-prefix.prefix-refactor,
+.container[data-theme="modern-gradient"] .commit-prefix.prefix-fix,
+.container[data-theme="modern-gradient"] .commit-prefix.prefix-refactor,
+.container[data-theme="art-deco"] .commit-prefix.prefix-fix,
+.container[data-theme="art-deco"] .commit-prefix.prefix-refactor,
+.container[data-theme="cyberpunk-neon"] .commit-prefix.prefix-fix,
+.container[data-theme="cyberpunk-neon"] .commit-prefix.prefix-refactor,
+.container[data-theme="synthwave"] .commit-prefix.prefix-fix,
+.container[data-theme="synthwave"] .commit-prefix.prefix-refactor,
+.container[data-theme="sci-fi-hud"] .commit-prefix.prefix-fix,
+.container[data-theme="sci-fi-hud"] .commit-prefix.prefix-refactor,
+.container[data-theme="neon-gradient"] .commit-prefix.prefix-fix,
+.container[data-theme="neon-gradient"] .commit-prefix.prefix-refactor,
+.container[data-theme="vaporwave"] .commit-prefix.prefix-fix,
+.container[data-theme="vaporwave"] .commit-prefix.prefix-refactor {
+  color: var(--git-warning);
+  background: var(--git-warning-soft);
+  border-color: var(--git-warning-border);
+}
+.container[data-theme="linear-style"] .commit-prefix.prefix-docs,
+.container[data-theme="linear-style"] .commit-prefix.prefix-build,
+.container[data-theme="linear-style"] .commit-prefix.prefix-ci,
+.container[data-theme="developer-terminal"] .commit-prefix.prefix-docs,
+.container[data-theme="developer-terminal"] .commit-prefix.prefix-build,
+.container[data-theme="developer-terminal"] .commit-prefix.prefix-ci,
+.container[data-theme="macos-vibrancy"] .commit-prefix.prefix-docs,
+.container[data-theme="macos-vibrancy"] .commit-prefix.prefix-build,
+.container[data-theme="macos-vibrancy"] .commit-prefix.prefix-ci,
+.container[data-theme="dark-mode"] .commit-prefix.prefix-docs,
+.container[data-theme="dark-mode"] .commit-prefix.prefix-build,
+.container[data-theme="dark-mode"] .commit-prefix.prefix-ci,
+.container[data-theme="glassmorphism"] .commit-prefix.prefix-docs,
+.container[data-theme="glassmorphism"] .commit-prefix.prefix-build,
+.container[data-theme="glassmorphism"] .commit-prefix.prefix-ci,
+.container[data-theme="modern-gradient"] .commit-prefix.prefix-docs,
+.container[data-theme="modern-gradient"] .commit-prefix.prefix-build,
+.container[data-theme="modern-gradient"] .commit-prefix.prefix-ci,
+.container[data-theme="art-deco"] .commit-prefix.prefix-docs,
+.container[data-theme="art-deco"] .commit-prefix.prefix-build,
+.container[data-theme="art-deco"] .commit-prefix.prefix-ci,
+.container[data-theme="cyberpunk-neon"] .commit-prefix.prefix-docs,
+.container[data-theme="cyberpunk-neon"] .commit-prefix.prefix-build,
+.container[data-theme="cyberpunk-neon"] .commit-prefix.prefix-ci,
+.container[data-theme="synthwave"] .commit-prefix.prefix-docs,
+.container[data-theme="synthwave"] .commit-prefix.prefix-build,
+.container[data-theme="synthwave"] .commit-prefix.prefix-ci,
+.container[data-theme="sci-fi-hud"] .commit-prefix.prefix-docs,
+.container[data-theme="sci-fi-hud"] .commit-prefix.prefix-build,
+.container[data-theme="sci-fi-hud"] .commit-prefix.prefix-ci,
+.container[data-theme="neon-gradient"] .commit-prefix.prefix-docs,
+.container[data-theme="neon-gradient"] .commit-prefix.prefix-build,
+.container[data-theme="neon-gradient"] .commit-prefix.prefix-ci,
+.container[data-theme="vaporwave"] .commit-prefix.prefix-docs,
+.container[data-theme="vaporwave"] .commit-prefix.prefix-build,
+.container[data-theme="vaporwave"] .commit-prefix.prefix-ci {
+  color: var(--git-info);
+  background: var(--git-info-soft);
+  border-color: var(--git-info-border);
+}
+.container[data-theme="linear-style"] .commit-prefix.prefix-style,
+.container[data-theme="linear-style"] .commit-prefix.prefix-pr,
+.container[data-theme="developer-terminal"] .commit-prefix.prefix-style,
+.container[data-theme="developer-terminal"] .commit-prefix.prefix-pr,
+.container[data-theme="macos-vibrancy"] .commit-prefix.prefix-style,
+.container[data-theme="macos-vibrancy"] .commit-prefix.prefix-pr,
+.container[data-theme="dark-mode"] .commit-prefix.prefix-style,
+.container[data-theme="dark-mode"] .commit-prefix.prefix-pr,
+.container[data-theme="glassmorphism"] .commit-prefix.prefix-style,
+.container[data-theme="glassmorphism"] .commit-prefix.prefix-pr,
+.container[data-theme="modern-gradient"] .commit-prefix.prefix-style,
+.container[data-theme="modern-gradient"] .commit-prefix.prefix-pr,
+.container[data-theme="art-deco"] .commit-prefix.prefix-style,
+.container[data-theme="art-deco"] .commit-prefix.prefix-pr,
+.container[data-theme="cyberpunk-neon"] .commit-prefix.prefix-style,
+.container[data-theme="cyberpunk-neon"] .commit-prefix.prefix-pr,
+.container[data-theme="synthwave"] .commit-prefix.prefix-style,
+.container[data-theme="synthwave"] .commit-prefix.prefix-pr,
+.container[data-theme="sci-fi-hud"] .commit-prefix.prefix-style,
+.container[data-theme="sci-fi-hud"] .commit-prefix.prefix-pr,
+.container[data-theme="neon-gradient"] .commit-prefix.prefix-style,
+.container[data-theme="neon-gradient"] .commit-prefix.prefix-pr,
+.container[data-theme="vaporwave"] .commit-prefix.prefix-style,
+.container[data-theme="vaporwave"] .commit-prefix.prefix-pr {
+  color: var(--git-purple);
+  background: var(--git-purple-soft);
+  border-color: var(--git-purple-border);
+}
+.container[data-theme="linear-style"] .commit-prefix.prefix-perf,
+.container[data-theme="linear-style"] .commit-prefix.prefix-revert,
+.container[data-theme="developer-terminal"] .commit-prefix.prefix-perf,
+.container[data-theme="developer-terminal"] .commit-prefix.prefix-revert,
+.container[data-theme="macos-vibrancy"] .commit-prefix.prefix-perf,
+.container[data-theme="macos-vibrancy"] .commit-prefix.prefix-revert,
+.container[data-theme="dark-mode"] .commit-prefix.prefix-perf,
+.container[data-theme="dark-mode"] .commit-prefix.prefix-revert,
+.container[data-theme="glassmorphism"] .commit-prefix.prefix-perf,
+.container[data-theme="glassmorphism"] .commit-prefix.prefix-revert,
+.container[data-theme="modern-gradient"] .commit-prefix.prefix-perf,
+.container[data-theme="modern-gradient"] .commit-prefix.prefix-revert,
+.container[data-theme="art-deco"] .commit-prefix.prefix-perf,
+.container[data-theme="art-deco"] .commit-prefix.prefix-revert,
+.container[data-theme="cyberpunk-neon"] .commit-prefix.prefix-perf,
+.container[data-theme="cyberpunk-neon"] .commit-prefix.prefix-revert,
+.container[data-theme="synthwave"] .commit-prefix.prefix-perf,
+.container[data-theme="synthwave"] .commit-prefix.prefix-revert,
+.container[data-theme="sci-fi-hud"] .commit-prefix.prefix-perf,
+.container[data-theme="sci-fi-hud"] .commit-prefix.prefix-revert,
+.container[data-theme="neon-gradient"] .commit-prefix.prefix-perf,
+.container[data-theme="neon-gradient"] .commit-prefix.prefix-revert,
+.container[data-theme="vaporwave"] .commit-prefix.prefix-perf,
+.container[data-theme="vaporwave"] .commit-prefix.prefix-revert {
+  color: var(--git-danger);
+  background: var(--git-danger-soft);
+  border-color: var(--git-danger-border);
+}
+.container[data-theme="linear-style"] .commit-prefix.prefix-test,
+.container[data-theme="developer-terminal"] .commit-prefix.prefix-test,
+.container[data-theme="macos-vibrancy"] .commit-prefix.prefix-test,
+.container[data-theme="dark-mode"] .commit-prefix.prefix-test,
+.container[data-theme="glassmorphism"] .commit-prefix.prefix-test,
+.container[data-theme="modern-gradient"] .commit-prefix.prefix-test,
+.container[data-theme="art-deco"] .commit-prefix.prefix-test,
+.container[data-theme="cyberpunk-neon"] .commit-prefix.prefix-test,
+.container[data-theme="synthwave"] .commit-prefix.prefix-test,
+.container[data-theme="sci-fi-hud"] .commit-prefix.prefix-test,
+.container[data-theme="neon-gradient"] .commit-prefix.prefix-test,
+.container[data-theme="vaporwave"] .commit-prefix.prefix-test {
+  color: var(--git-teal);
+  background: var(--git-teal-soft);
+  border-color: var(--git-teal-border);
+}
+
+/* 01 / 50 · GitHub 风格 (github-style) — GitHub Primer 白底灰框与深灰顶栏 */
+.container[data-theme="github-style"] {
+  --git-bg: #f6f8fa;
+  --git-surface: #ffffff;
+  --git-text: #1f2328;
+  --git-muted: #656d76;
+  --git-accent: #0969da;
+  --git-accent-2: #1f883d;
+  --git-border: #d0d7de;
+  --git-success: #1f883d;
+  --git-danger: #cf222e;
+  --git-warning: #9a6700;
+  --git-info: #0969da;
+  --git-shadow: 0 1px 3px rgba(27, 31, 36, 0.1);
+  --git-card-highlight: inset 0 1px 0 rgba(255,255,255,0.8);
+}
+
+.container[data-theme="github-style"] .head_box {
+  padding: 20px 22px;
+  margin-bottom: 18px;
+  border: 1px solid #24292f;
+  border-radius: var(--git-radius, 16px);
+  background: linear-gradient(135deg, #24292f, #32383f);
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.18);
+
+}
+.container[data-theme="github-style"] .id_text { color: #ffffff;  }
+.container[data-theme="github-style"] .eyebrow { color: #7ee787; }
+.container[data-theme="github-style"] .kicker-bar { background: #3fb950;  }
+.container[data-theme="github-style"] .kicker-sep { color: rgba(240,246,252,0.82); }
+.container[data-theme="github-style"] .theme-label { color: rgba(240,246,252,0.82); }
+.container[data-theme="github-style"] .metric-chip { background: rgba(255,255,255,0.14); border-color: rgba(255,255,255,0.28); box-shadow: none;  }
+.container[data-theme="github-style"] .metric-chip-accent { background: rgba(63, 185, 80, 0.2); border-color: rgba(63, 185, 80, 0.45); }
+.container[data-theme="github-style"] .metric-value { color: #ffffff; }
+.container[data-theme="github-style"] .metric-chip-accent .metric-value { color: #7ee787; }
+.container[data-theme="github-style"] .metric-chip .metric-label { color: rgba(240,246,252,0.82); }
+.container[data-theme="github-style"] .metric-chip-accent .metric-label { color: rgba(240,246,252,0.82); }
+
+.container[data-theme="github-style"] .item {  }
+.container[data-theme="github-style"] .metric-chip, .container[data-theme="github-style"] .release, .container[data-theme="github-style"] .commit-kind, .container[data-theme="github-style"] .activity-kind { border-radius: 999px; }
+
+.container[data-theme="github-style"] .item { border-radius: var(--git-radius, 16px); }
+
+/* 02 / 50 · Linear 风格 (linear-style) — 极净炭黑面板与靛紫微光 */
+.container[data-theme="linear-style"] {
+  --git-bg: #0a0a0b;
+  --git-surface: #121215;
+  --git-text: #f4f4f6;
+  --git-muted: #8a8f98;
+  --git-accent: #8b95f2;
+  --git-accent-2: #5e6ad2;
+  --git-border: #24242c;
+  --git-success: #4ade80;
+  --git-danger: #f87171;
+  --git-warning: #fbbf24;
+  --git-info: #38bdf8;
+  --git-purple: #a78bfa;
+  --git-shadow: 0 1px 0 rgba(255,255,255,0.03);
+  --git-card-highlight: inset 0 1px 0 rgba(255,255,255,0.04);
+  --git-icon-filter: brightness(0) invert(1);
+}
+
+.container[data-theme="linear-style"] { background-image: radial-gradient(ellipse 520px 240px at 30% -6%, rgba(94, 106, 210, 0.2), transparent 72%); }
+.container[data-theme="linear-style"] .head_box { border-bottom-color: rgba(139, 149, 242, 0.18); }
+.container[data-theme="linear-style"] .kicker-bar { background: linear-gradient(90deg, #5e6ad2, #8b5cf6); }
+.container[data-theme="linear-style"] .metric-chip { background: rgba(255,255,255,0.03); }
+.container[data-theme="linear-style"] .metric-chip-accent { background: rgba(94,106,210,0.14); }
+.container[data-theme="linear-style"] .item { box-shadow: inset 0 1px 0 rgba(255,255,255,0.04); }
+
+.container[data-theme="linear-style"] .item { border-radius: var(--git-radius, 16px); }
+
+/* 03 / 50 · Notion 风格 (notion-style) — 纸白文档排版与浅灰分隔 */
+.container[data-theme="notion-style"] {
+  --git-bg: #ffffff;
+  --git-surface: #ffffff;
+  --git-text: #37352f;
+  --git-muted: #73726e;
+  --git-accent: #187698;
+  --git-accent-2: #0f7b6c;
+  --git-border: #e9e9e7;
+  --git-success: #0f7b6c;
+  --git-danger: #c2453c;
+  --git-warning: #b47a09;
+  --git-info: #187698;
+  --git-purple: #6940a5;
+  --git-shadow: 0 1px 2px rgba(55, 53, 47, 0.05);
+  --git-card-highlight: inset 0 0 0 transparent;
+}
+
+.container[data-theme="notion-style"] .head_box { padding-bottom: 16px; border-bottom: 1px solid var(--git-border); }
+.container[data-theme="notion-style"] .kicker-bar { background: #37352f; }
+.container[data-theme="notion-style"] .metric-chip { background: #f7f6f3; border-color: transparent; border-radius: 6px; }
+.container[data-theme="notion-style"] .metric-chip-accent { background: #e8f3f8; border-color: transparent; }
+.container[data-theme="notion-style"] .item { box-shadow: 0 1px 2px rgba(55, 53, 47, 0.04); }
+.container[data-theme="notion-style"] .provider-icon { background: #f7f6f3; border-color: transparent; }
+
+.container[data-theme="notion-style"] .item { border-radius: var(--git-radius, 16px); }
+
+/* 04 / 50 · Stripe 风格 (stripe-style) — Stripe 紫斜纹刊头与细腻浮层 */
+.container[data-theme="stripe-style"] {
+  --git-bg: #f6f9fc;
+  --git-surface: #ffffff;
+  --git-text: #0a2540;
+  --git-muted: #425466;
+  --git-accent: #635bff;
+  --git-accent-2: #00b8d9;
+  --git-border: #e3e8ee;
+  --git-success: #0e7c5b;
+  --git-danger: #df1b41;
+  --git-warning: #b25e09;
+  --git-info: #635bff;
+  --git-purple: #635bff;
+  --git-shadow: 0 2px 4px rgba(0,0,0,0.04), 0 10px 20px rgba(10, 37, 64, 0.06);
+  --git-card-highlight: inset 0 1px 0 rgba(255,255,255,0.9);
+}
+
+.container[data-theme="stripe-style"] .head_box {
+  padding: 20px 22px;
+  margin-bottom: 18px;
+  border: 1px solid rgba(255,255,255,0.2);
+  border-radius: var(--git-radius, 16px);
+  background: linear-gradient(135deg, #635bff 0%, #7a73ff 58%, #00a9ce 100%);
+  box-shadow: 0 12px 28px rgba(99, 91, 255, 0.26);
+  background-image: linear-gradient(115deg, rgba(255,255,255,0.08) 0 2px, transparent 2px 24px), linear-gradient(115deg, rgba(255,255,255,0.08) 0 2px, transparent 2px 24px); background-size: 24px 24px; background-color: #635bff;
+}
+.container[data-theme="stripe-style"] .id_text { color: #ffffff;  }
+.container[data-theme="stripe-style"] .eyebrow { color: #d6f7ff; }
+.container[data-theme="stripe-style"] .kicker-bar { background: #80e9ff;  }
+.container[data-theme="stripe-style"] .kicker-sep { color: rgba(255,255,255,0.65); }
+.container[data-theme="stripe-style"] .theme-label { color: rgba(255,255,255,0.9); }
+.container[data-theme="stripe-style"] .metric-chip { background: rgba(255,255,255,0.14); border-color: rgba(255,255,255,0.28); box-shadow: none;  }
+.container[data-theme="stripe-style"] .metric-chip-accent { background: rgba(255,255,255,0.22); border-color: rgba(255,255,255,0.34); }
+.container[data-theme="stripe-style"] .metric-value { color: #ffffff; }
+.container[data-theme="stripe-style"] .metric-chip-accent .metric-value { color: #ffffff; }
+.container[data-theme="stripe-style"] .metric-chip .metric-label { color: rgba(255,255,255,0.82); }
+.container[data-theme="stripe-style"] .metric-chip-accent .metric-label { color: rgba(255,255,255,0.82); }
+
+.container[data-theme="stripe-style"] .item { position: relative; }
+.container[data-theme="stripe-style"] .sha-ref { font-weight: 700; }
+
+.container[data-theme="stripe-style"] .item { border-radius: var(--git-radius, 16px); }
+
+/* 05 / 50 · Apple 风格 (apple-style) — 浅灰留白与纯净白卡的克制层次 */
+.container[data-theme="apple-style"] {
+  --git-bg: #f5f5f7;
+  --git-surface: #ffffff;
+  --git-text: #1d1d1f;
+  --git-muted: #6e6e73;
+  --git-accent: #0071e3;
+  --git-accent-2: #34c759;
+  --git-border: #e5e5ea;
+  --git-shadow: 0 4px 24px rgba(0, 0, 0, 0.045);
+  --git-card-highlight: inset 0 0 0 transparent;
+}
+
+.container[data-theme="apple-style"] .head_box { border-bottom-color: rgba(0,0,0,0.07); }
+.container[data-theme="apple-style"] .id_text { letter-spacing: -0.4px; font-weight: 700; }
+.container[data-theme="apple-style"] .repo-name { letter-spacing: -0.2px; }
+.container[data-theme="apple-style"] .metric-chip { border-radius: 999px; background: #ffffff; }
+.container[data-theme="apple-style"] .metric-chip-accent { background: rgba(0, 113, 227, 0.09); border-color: transparent; }
+.container[data-theme="apple-style"] .release, .container[data-theme="apple-style"] .commit-kind, .container[data-theme="apple-style"] .activity-kind { border-radius: 999px; }
+
+.container[data-theme="apple-style"] .item { border-radius: var(--git-radius, 16px); }
+
+/* 06 / 50 · 终端风 (developer-terminal) — 黑底荧光绿字符与命令行窗口 */
+.container[data-theme="developer-terminal"] {
+  --git-bg: #0a0e12;
+  --git-surface: #0d141b;
+  --git-text: #d6f5d0;
+  --git-muted: #7fa28c;
+  --git-accent: #4af626;
+  --git-accent-2: #8be9fd;
+  --git-border: #1f3d2b;
+  --git-success: #4af626;
+  --git-danger: #ff6b7a;
+  --git-warning: #ffb86c;
+  --git-info: #8be9fd;
+  --git-purple: #ff79c6;
+  --git-teal: #50fa7b;
+  --git-shadow: 0 0 0 1px rgba(74, 246, 38, 0.06);
+  --git-card-highlight: inset 0 0 0 transparent;
+  --git-icon-filter: brightness(0) invert(0.9) sepia(0.3) hue-rotate(70deg);
+}
+
+.container[data-theme="developer-terminal"] { background-image: repeating-linear-gradient(0deg, rgba(74,246,38,0.025) 0 1px, transparent 1px 3px); }
+.container[data-theme="developer-terminal"] .head_box {
+  padding: 16px 20px; border: 1px solid #245136; border-radius: 8px;
+  background: #0d1712;
+}
+.container[data-theme="developer-terminal"] .head_box::before {
+  content: ''; position: absolute; top: 9px; left: 14px; width: 9px; height: 9px; border-radius: 50%;
+  background: #ff5f56; box-shadow: 15px 0 0 #ffbd2e, 30px 0 0 #27c93f;
+}
+.container[data-theme="developer-terminal"] .header-main { padding-top: 8px; width: 100%; }
+.container[data-theme="developer-terminal"] .header-kicker::before { content: 'root@bot:~# '; color: #4af626; font-family: "DF Mono", monospace; font-size: 11px; font-weight: 700; }
+.container[data-theme="developer-terminal"] .id_text { font-family: "DF Mono", "DF Sans", monospace; color: #4af626; font-size: 26px; letter-spacing: 1px; }
+.container[data-theme="developer-terminal"] .eyebrow, .container[data-theme="developer-terminal"] .theme-label, .container[data-theme="developer-terminal"] .kicker-sep { color: #8be9fd; }
+.container[data-theme="developer-terminal"] .kicker-bar { display: none; }
+.container[data-theme="developer-terminal"] .metric-chip { background: #0a120d; border-color: #2c5e3f; border-radius: 4px; }
+.container[data-theme="developer-terminal"] .metric-value, .container[data-theme="developer-terminal"] .metric-chip-accent .metric-value { color: #4af626; font-family: "DF Mono", monospace; }
+.container[data-theme="developer-terminal"] .metric-label { color: #7fa28c; }
+.container[data-theme="developer-terminal"] .item {  }
+.container[data-theme="developer-terminal"] .repo-name { font-family: "DF Mono", "DF Sans", monospace; }
+.container[data-theme="developer-terminal"] .release, .container[data-theme="developer-terminal"] .commit-kind, .container[data-theme="developer-terminal"] .activity-kind, .container[data-theme="developer-terminal"] .sha-ref, .container[data-theme="developer-terminal"] .branch-ref { border-radius: 3px; }
+
+.container[data-theme="developer-terminal"] .item { border-radius: var(--git-radius, 16px); }
+
+/* 07 / 50 · macOS 毛玻璃 (macos-vibrancy) — 深灰半透明面板与桌面毛玻璃 */
+.container[data-theme="macos-vibrancy"] {
+  --git-bg: #1c1c1e;
+  --git-surface: rgba(44, 44, 46, 0.86);
+  --git-text: #f5f5f7;
+  --git-muted: #a1a1aa;
+  --git-accent: #2997ff;
+  --git-accent-2: #0a84ff;
+  --git-border: #434347;
+  --git-success: #30d158;
+  --git-danger: #ff453a;
+  --git-warning: #ff9f0a;
+  --git-info: #0a84ff;
+  --git-purple: #bf5af2;
+  --git-teal: #64d2ff;
+  --git-shadow: 0 18px 40px rgba(0,0,0,0.35);
+  --git-card-highlight: inset 0 1px 0 rgba(255,255,255,0.08);
+  --git-icon-filter: brightness(0) invert(1);
+}
+
+.container[data-theme="macos-vibrancy"] {
+  background-image:
+    radial-gradient(ellipse 420px 280px at 12% 0%, rgba(10,132,255,0.32), transparent 70%),
+    radial-gradient(ellipse 380px 320px at 95% 35%, rgba(191,90,242,0.22), transparent 72%),
+    radial-gradient(ellipse 420px 260px at 30% 100%, rgba(48,209,88,0.14), transparent 70%);
+}
+.container[data-theme="macos-vibrancy"] .item { background-color: var(--git-surface); backdrop-filter: blur(30px) saturate(180%); -webkit-backdrop-filter: blur(30px) saturate(180%); }
+
+.container[data-theme="macos-vibrancy"] .head_box {
+  padding: 20px 22px;
+  margin-bottom: 18px;
+  border: 1px solid rgba(255,255,255,0.12);
+  border-radius: var(--git-radius, 16px);
+  background: rgba(58, 58, 60, 0.78);
+  box-shadow: 0 12px 30px rgba(0,0,0,0.28);
+  backdrop-filter: blur(30px) saturate(180%); -webkit-backdrop-filter: blur(30px) saturate(180%); position: relative;
+}
+.container[data-theme="macos-vibrancy"] .id_text { color: #ffffff;  }
+.container[data-theme="macos-vibrancy"] .eyebrow { color: #64d2ff; }
+.container[data-theme="macos-vibrancy"] .kicker-bar { background: #0a84ff;  }
+.container[data-theme="macos-vibrancy"] .kicker-sep { color: rgba(255,255,255,0.65); }
+.container[data-theme="macos-vibrancy"] .theme-label { color: rgba(255,255,255,0.9); }
+.container[data-theme="macos-vibrancy"] .metric-chip { background: rgba(255,255,255,0.14); border-color: rgba(255,255,255,0.28); box-shadow: none;  }
+.container[data-theme="macos-vibrancy"] .metric-chip-accent { background: rgba(255,255,255,0.22); border-color: rgba(255,255,255,0.34); }
+.container[data-theme="macos-vibrancy"] .metric-value { color: #ffffff; }
+.container[data-theme="macos-vibrancy"] .metric-chip-accent .metric-value { color: #ffffff; }
+.container[data-theme="macos-vibrancy"] .metric-chip .metric-label { color: rgba(255,255,255,0.82); }
+.container[data-theme="macos-vibrancy"] .metric-chip-accent .metric-label { color: rgba(255,255,255,0.82); }
+
+.container[data-theme="macos-vibrancy"] .head_box::before {
+  content: ''; position: absolute; top: 10px; left: 14px; width: 10px; height: 10px; border-radius: 50%;
+  background: #ff5f57; box-shadow: 16px 0 0 #febc2e, 32px 0 0 #28c840;
+}
+.container[data-theme="macos-vibrancy"] .header-main { width: 100%; padding-top: 6px; }
+
+.container[data-theme="macos-vibrancy"] .item { border-radius: var(--git-radius, 16px); }
+
+/* 08 / 50 · 数据密集 (data-dense) — 紧凑信息排布与清晰蓝色索引 */
+.container[data-theme="data-dense"] {
+  --git-bg: #eef2f6;
+  --git-surface: #ffffff;
+  --git-text: #0f172a;
+  --git-muted: #475569;
+  --git-accent: #2563eb;
+  --git-accent-2: #3b82f6;
+  --git-border: #cbd5e1;
+  --git-shadow: 0 1px 2px rgba(15, 23, 42, 0.06);
+  --git-card-highlight: inset 0 0 0 transparent;
+}
+
+.container[data-theme="data-dense"] { padding: 18px 20px 16px; }
+.container[data-theme="data-dense"] .head_box { padding: 10px 14px; margin-bottom: 12px; border: 1px solid var(--git-border); border-left: 4px solid var(--git-accent); background: #ffffff; border-radius: 6px; }
+.container[data-theme="data-dense"] .id_text { font-size: 24px; letter-spacing: 0.2px; }
+.container[data-theme="data-dense"] .kicker-bar { display: none; }
+.container[data-theme="data-dense"] .metric-chip { padding: 4px 9px; border-radius: 4px; background: #f8fafc; }
+.container[data-theme="data-dense"] .metric-chip-accent { background: #eff6ff; border-color: #bfdbfe; }
+.container[data-theme="data-dense"] .list { gap: 10px; }
+.container[data-theme="data-dense"] .item { padding: 14px 16px 13px;  }
+.container[data-theme="data-dense"] .branch, .container[data-theme="data-dense"] .dec { margin-top: 8px; }
+.container[data-theme="data-dense"] .desc { margin-top: 9px; font-size: 13px; line-height: 1.65; }
+.container[data-theme="data-dense"] .stats { margin-top: 10px; padding-top: 7px; }
+.container[data-theme="data-dense"] .release, .container[data-theme="data-dense"] .commit-kind, .container[data-theme="data-dense"] .activity-kind { border-radius: 4px; }
+
+.container[data-theme="data-dense"] .item { border-radius: var(--git-radius, 16px); }
+
+/* 09 / 50 · 企业简洁风 (corporate-clean) — 企业蓝横幅与规范卡片栅格 */
+.container[data-theme="corporate-clean"] {
+  --git-bg: #f8fafc;
+  --git-surface: #ffffff;
+  --git-text: #0f172a;
+  --git-muted: #64748b;
+  --git-accent: #1d4ed8;
+  --git-accent-2: #3b82f6;
+  --git-border: #e2e8f0;
+  --git-success: #059669;
+  --git-info: #2563eb;
+  --git-shadow: 0 4px 12px rgba(15, 23, 42, 0.05);
+  --git-card-highlight: inset 0 0 0 transparent;
+}
+
+.container[data-theme="corporate-clean"] .head_box {
+  padding: 20px 22px;
+  margin-bottom: 18px;
+  border: 1px solid #1e40af;
+  border-radius: var(--git-radius, 16px);
+  background: linear-gradient(135deg, #1e40af, #2563eb);
+  box-shadow: 0 8px 20px rgba(30, 64, 175, 0.2);
+
+}
+.container[data-theme="corporate-clean"] .id_text { color: #ffffff;  }
+.container[data-theme="corporate-clean"] .eyebrow { color: #bfdbfe; }
+.container[data-theme="corporate-clean"] .kicker-bar { background: #93c5fd;  }
+.container[data-theme="corporate-clean"] .kicker-sep { color: rgba(255,255,255,0.65); }
+.container[data-theme="corporate-clean"] .theme-label { color: rgba(255,255,255,0.9); }
+.container[data-theme="corporate-clean"] .metric-chip { background: rgba(255,255,255,0.14); border-color: rgba(255,255,255,0.28); box-shadow: none;  }
+.container[data-theme="corporate-clean"] .metric-chip-accent { background: rgba(255,255,255,0.22); border-color: rgba(255,255,255,0.34); }
+.container[data-theme="corporate-clean"] .metric-value { color: #ffffff; }
+.container[data-theme="corporate-clean"] .metric-chip-accent .metric-value { color: #ffffff; }
+.container[data-theme="corporate-clean"] .metric-chip .metric-label { color: rgba(255,255,255,0.82); }
+.container[data-theme="corporate-clean"] .metric-chip-accent .metric-label { color: rgba(255,255,255,0.82); }
+
+.container[data-theme="corporate-clean"] .metric-chip-accent { background: rgba(255,255,255,0.2); }
+
+.container[data-theme="corporate-clean"] .item { border-radius: var(--git-radius, 16px); }
+
+/* 10 / 50 · 极简扁平风 (minimalist-flat) — 黑白线框与洋红几何点缀 */
+.container[data-theme="minimalist-flat"] {
+  --git-bg: #f6f6f3;
+  --git-surface: #ffffff;
+  --git-text: #141414;
+  --git-muted: #5c5c5c;
+  --git-accent: #d92652;
+  --git-accent-2: #ff3366;
+  --git-border: #1f1f1f;
+  --git-success: #008f72;
+  --git-danger: #d92652;
+  --git-warning: #9a6a00;
+  --git-info: #1d4ed8;
+  --git-shadow: 0 0 0 transparent;
+  --git-card-highlight: inset 0 0 0 transparent;
+}
+
+.container[data-theme="minimalist-flat"] .head_box { padding-bottom: 14px; border-bottom: 4px solid var(--git-text); }
+.container[data-theme="minimalist-flat"] .kicker-bar { width: 22px; height: 10px; border-radius: 0; background: #ff3366; }
+.container[data-theme="minimalist-flat"] .eyebrow { color: var(--git-text); letter-spacing: 2.4px; }
+.container[data-theme="minimalist-flat"] .id_text { letter-spacing: -0.5px; font-weight: 800; }
+.container[data-theme="minimalist-flat"] .metric-chip { border: 2px solid var(--git-text); border-radius: 0; background: #ffffff; }
+.container[data-theme="minimalist-flat"] .metric-chip-accent { background: #ff3366; border-color: #ff3366; }
+.container[data-theme="minimalist-flat"] .metric-chip-accent .metric-value, .container[data-theme="minimalist-flat"] .metric-chip-accent .metric-label { color: #ffffff; }
+.container[data-theme="minimalist-flat"] .item { border-width: 2px; box-shadow: none; }
+.container[data-theme="minimalist-flat"] .provider-icon, .container[data-theme="minimalist-flat"] .branch-ref, .container[data-theme="minimalist-flat"] .sha-ref, .container[data-theme="minimalist-flat"] .commit-prefix { border-radius: 0; }
+.container[data-theme="minimalist-flat"] .release, .container[data-theme="minimalist-flat"] .commit-kind, .container[data-theme="minimalist-flat"] .activity-kind { border-radius: 0; }
+
+.container[data-theme="minimalist-flat"] .item { border-radius: var(--git-radius, 16px); }
+
+/* 11 / 50 · 暗黑模式 (dark-mode) — Slate 深灰蓝分层与柔和蓝高光 */
+.container[data-theme="dark-mode"] {
+  --git-bg: #0f172a;
+  --git-surface: #1e293b;
+  --git-text: #f1f5f9;
+  --git-muted: #94a3b8;
+  --git-accent: #60a5fa;
+  --git-accent-2: #3b82f6;
+  --git-border: #334155;
+  --git-success: #4ade80;
+  --git-danger: #f87171;
+  --git-warning: #fbbf24;
+  --git-info: #38bdf8;
+  --git-purple: #c084fc;
+  --git-teal: #2dd4bf;
+  --git-shadow: 0 0 0 transparent;
+  --git-card-highlight: inset 0 1px 0 rgba(255,255,255,0.03);
+  --git-icon-filter: brightness(0) invert(1);
+}
+
+.container[data-theme="dark-mode"] { background-image: radial-gradient(ellipse 500px 220px at 80% 0%, rgba(59,130,246,0.14), transparent 70%); }
+
+.container[data-theme="dark-mode"] .head_box {
+  padding: 20px 22px;
+  margin-bottom: 18px;
+  border: 1px solid #334155;
+  border-radius: var(--git-radius, 16px);
+  background: rgba(30, 41, 59, 0.72);
+  box-shadow: none;
+
+}
+.container[data-theme="dark-mode"] .id_text { color: #ffffff;  }
+.container[data-theme="dark-mode"] .eyebrow { color: #60a5fa; }
+.container[data-theme="dark-mode"] .kicker-bar { background: #3b82f6;  }
+.container[data-theme="dark-mode"] .kicker-sep { color: rgba(255,255,255,0.65); }
+.container[data-theme="dark-mode"] .theme-label { color: rgba(255,255,255,0.9); }
+.container[data-theme="dark-mode"] .metric-chip { background: rgba(255,255,255,0.14); border-color: rgba(255,255,255,0.28); box-shadow: none;  }
+.container[data-theme="dark-mode"] .metric-chip-accent { background: rgba(255,255,255,0.22); border-color: rgba(255,255,255,0.34); }
+.container[data-theme="dark-mode"] .metric-value { color: #ffffff; }
+.container[data-theme="dark-mode"] .metric-chip-accent .metric-value { color: #ffffff; }
+.container[data-theme="dark-mode"] .metric-chip .metric-label { color: rgba(255,255,255,0.82); }
+.container[data-theme="dark-mode"] .metric-chip-accent .metric-label { color: rgba(255,255,255,0.82); }
+
+.container[data-theme="dark-mode"] .item { border-radius: var(--git-radius, 16px); }
+
+/* 12 / 50 · 流利设计 (fluent-design) — 亚克力浅光面板与微软蓝顶线 */
+.container[data-theme="fluent-design"] {
+  --git-bg: #f3f2f1;
+  --git-surface: #ffffff;
+  --git-text: #323130;
+  --git-muted: #605e5c;
+  --git-accent: #0078d4;
+  --git-accent-2: #106ebe;
+  --git-border: #e1dfdd;
+  --git-success: #107c10;
+  --git-danger: #d13438;
+  --git-warning: #b26b00;
+  --git-info: #0078d4;
+  --git-shadow: 0 3.2px 7.2px rgba(0,0,0,0.12), 0 0.6px 1.8px rgba(0,0,0,0.1);
+  --git-card-highlight: inset 0 1px 0 rgba(255,255,255,0.9);
+}
+
+.container[data-theme="fluent-design"] .head_box {
+  padding: 20px 22px;
+  margin-bottom: 18px;
+  border: 1px solid #e1dfdd;
+  border-radius: var(--git-radius, 16px);
+  background: linear-gradient(135deg, rgba(255,255,255,0.94), rgba(243,242,241,0.94));
+  box-shadow: 0 3.2px 7.2px rgba(0,0,0,0.1);
+
+}
+.container[data-theme="fluent-design"] .id_text { color: #323130;  }
+.container[data-theme="fluent-design"] .eyebrow { color: #0078d4; }
+.container[data-theme="fluent-design"] .kicker-bar { background: #0078d4;  }
+.container[data-theme="fluent-design"] .kicker-sep { color: #a19f9d; }
+.container[data-theme="fluent-design"] .theme-label { color: #605e5c; }
+.container[data-theme="fluent-design"] .metric-chip { background: #f3f2f1; border-color: #e1dfdd; box-shadow: none;  }
+.container[data-theme="fluent-design"] .metric-chip-accent { background: #e5f3ff; border-color: #0078d4; }
+.container[data-theme="fluent-design"] .metric-value { color: #323130; }
+.container[data-theme="fluent-design"] .metric-chip-accent .metric-value { color: #005a9e; }
+.container[data-theme="fluent-design"] .metric-chip .metric-label { color: #605e5c; }
+.container[data-theme="fluent-design"] .metric-chip-accent .metric-label { color: #605e5c; }
+.container[data-theme="fluent-design"] .head_box { border-top: 4px solid var(--git-accent); }
+.container[data-theme="fluent-design"] .item { backdrop-filter: blur(16px); }
+.container[data-theme="fluent-design"] .metric-chip, .container[data-theme="fluent-design"] .release, .container[data-theme="fluent-design"] .commit-kind, .container[data-theme="fluent-design"] .activity-kind { border-radius: 4px; }
+
+.container[data-theme="fluent-design"] .item { border-radius: var(--git-radius, 16px); }
+
+/* 13 / 50 · 材料设计 (material-design) — Material 紫应用栏与纸层 elevation */
+.container[data-theme="material-design"] {
+  --git-bg: #fafafa;
+  --git-surface: #ffffff;
+  --git-text: #212121;
+  --git-muted: #616161;
+  --git-accent: #6200ee;
+  --git-accent-2: #018786;
+  --git-border: #e0e0e0;
+  --git-success: #00897b;
+  --git-danger: #b00020;
+  --git-warning: #c77700;
+  --git-info: #6200ee;
+  --git-purple: #6200ee;
+  --git-teal: #018786;
+  --git-shadow: 0 3px 6px rgba(0,0,0,0.14), 0 2px 4px rgba(0,0,0,0.12);
+  --git-card-highlight: inset 0 0 0 transparent;
+}
+
+.container[data-theme="material-design"] .head_box {
+  padding: 20px 22px;
+  margin-bottom: 18px;
+  border: 1px solid #6200ee;
+  border-radius: var(--git-radius, 16px);
+  background: #6200ee;
+  box-shadow: 0 4px 10px rgba(98, 0, 238, 0.3);
+
+}
+.container[data-theme="material-design"] .id_text { color: #ffffff;  }
+.container[data-theme="material-design"] .eyebrow { color: #d1c4e9; }
+.container[data-theme="material-design"] .kicker-bar { background: #03dac6;  }
+.container[data-theme="material-design"] .kicker-sep { color: rgba(255,255,255,0.65); }
+.container[data-theme="material-design"] .theme-label { color: rgba(255,255,255,0.9); }
+.container[data-theme="material-design"] .metric-chip { background: rgba(255,255,255,0.14); border-color: rgba(255,255,255,0.28); box-shadow: none;  }
+.container[data-theme="material-design"] .metric-chip-accent { background: rgba(255,255,255,0.22); border-color: rgba(255,255,255,0.34); }
+.container[data-theme="material-design"] .metric-value { color: #ffffff; }
+.container[data-theme="material-design"] .metric-chip-accent .metric-value { color: #ffffff; }
+.container[data-theme="material-design"] .metric-chip .metric-label { color: rgba(255,255,255,0.82); }
+.container[data-theme="material-design"] .metric-chip-accent .metric-label { color: rgba(255,255,255,0.82); }
+
+.container[data-theme="material-design"] .metric-chip { border-radius: 4px; }
+.container[data-theme="material-design"] .metric-chip-accent { background: rgba(3, 218, 198, 0.2); border-color: rgba(3, 218, 198, 0.5); }
+.container[data-theme="material-design"] .metric-chip-accent .metric-value { color: #e0f2f1; }
+.container[data-theme="material-design"] .item { border-color: var(--git-border); }
+.container[data-theme="material-design"] .repo-name { font-size: 16px; }
+
+.container[data-theme="material-design"] .item { border-radius: var(--git-radius, 16px); }
+
+/* 14 / 50 · 清爽电商 (shopify-clean) — Polaris 墨绿点缀与清爽后台卡片 */
+.container[data-theme="shopify-clean"] {
+  --git-bg: #f7f7f8;
+  --git-surface: #ffffff;
+  --git-text: #1a1a1a;
+  --git-muted: #5c5f62;
+  --git-accent: #008060;
+  --git-accent-2: #005e46;
+  --git-border: #dcdce0;
+  --git-success: #008060;
+  --git-danger: #c52d2f;
+  --git-warning: #b36b00;
+  --git-info: #007cbd;
+  --git-shadow: 0 1px 0 rgba(0,0,0,0.05), 0 3px 6px rgba(0,0,0,0.04);
+  --git-card-highlight: inset 0 0 0 transparent;
+}
+
+.container[data-theme="shopify-clean"] .head_box { padding: 16px 20px; border: 1px solid var(--git-border); border-bottom: 3px solid #008060; background: #ffffff; border-radius: var(--git-radius, 16px); box-shadow: 0 2px 6px rgba(0,0,0,0.04); }
+.container[data-theme="shopify-clean"] .kicker-bar { background: #008060; border-radius: 2px; }
+.container[data-theme="shopify-clean"] .metric-chip-accent { background: #e3f5ef; border-color: #a4e3cd; }
+.container[data-theme="shopify-clean"] .metric-chip-accent .metric-value { color: #008060; }
+.container[data-theme="shopify-clean"] .metric-chip, .container[data-theme="shopify-clean"] .provider-icon, .container[data-theme="shopify-clean"] .branch-ref, .container[data-theme="shopify-clean"] .sha-ref { border-radius: 8px; }
+
+.container[data-theme="shopify-clean"] .item { border-radius: var(--git-radius, 16px); }
+
+/* 15 / 50 · 柔和界面风 (soft-ui) — 浅灰蓝底与大圆角柔和投影 */
+.container[data-theme="soft-ui"] {
+  --git-bg: #f1f5f9;
+  --git-surface: #ffffff;
+  --git-text: #1e293b;
+  --git-muted: #64748b;
+  --git-accent: #5b5ff0;
+  --git-accent-2: #6366f1;
+  --git-border: #e2e8f0;
+  --git-shadow: 0 14px 30px -12px rgba(99, 102, 241, 0.16), 0 4px 12px rgba(15, 23, 42, 0.05);
+  --git-card-highlight: inset 0 1px 0 rgba(255,255,255,0.9);
+}
+
+.container[data-theme="soft-ui"] .head_box {
+  padding: 20px 22px; border: 1px solid rgba(255,255,255,0.85); border-radius: var(--git-radius, 16px);
+  background: linear-gradient(135deg, #eef2ff 0%, #f8fafc 65%, #fdf4ff 100%);
+  box-shadow: 0 14px 30px -14px rgba(99,102,241,0.22);
+}
+.container[data-theme="soft-ui"] .kicker-bar { width: 22px; height: 6px; }
+.container[data-theme="soft-ui"] .metric-chip { border-color: rgba(255,255,255,0.9); box-shadow: 0 6px 14px rgba(99,102,241,0.08); border-radius: 999px; }
+.container[data-theme="soft-ui"] .metric-chip-accent { background: #e0e7ff; border-color: #c7d2fe; }
+.container[data-theme="soft-ui"] .release, .container[data-theme="soft-ui"] .commit-kind, .container[data-theme="soft-ui"] .activity-kind, .container[data-theme="soft-ui"] .sha-ref, .container[data-theme="soft-ui"] .branch-ref, .container[data-theme="soft-ui"] .translate-tip { border-radius: 999px; }
+
+.container[data-theme="soft-ui"] .item { border-radius: var(--git-radius, 16px); }
+
+/* 16 / 50 · 新拟物派 (neumorphism) — 同色背景与内外双阴影浮雕 */
+.container[data-theme="neumorphism"] {
+  --git-bg: #e0e5ec;
+  --git-surface: #e0e5ec;
+  --git-text: #333333;
+  --git-muted: #58606e;
+  --git-accent: #5246e0;
+  --git-accent-2: #5a4ee0;
+  --git-border: rgba(255,255,255,0.35);
+  --git-success: #2d8a63;
+  --git-danger: #c94f5c;
+  --git-warning: #a87620;
+  --git-info: #4a7fd4;
+  --git-purple: #7a52c7;
+  --git-teal: #2a8c94;
+  --git-shadow: 8px 8px 16px #b8bcc2, -8px -8px 16px #ffffff;
+  --git-card-highlight: inset 1px 1px 0 rgba(255,255,255,0.6);
+  --git-icon-filter: brightness(0) opacity(0.7);
+}
+
+.container[data-theme="neumorphism"] .head_box {
+  padding: 22px 24px; border: 0; border-radius: calc(var(--git-radius, 16px) + 4px);
+  background: #e0e5ec; box-shadow: 8px 8px 16px #b8bcc2, -8px -8px 16px #ffffff;
+}
+.container[data-theme="neumorphism"] .metric-chip {
+  background: #e0e5ec; border-color: transparent; border-radius: 14px;
+  box-shadow: inset 3px 3px 6px #c3c8d0, inset -3px -3px 6px #ffffff;
+}
+.container[data-theme="neumorphism"] .metric-chip-accent { background: #e0e5ec; border-color: transparent; }
+.container[data-theme="neumorphism"] .item { border-color: var(--git-border); }
+.container[data-theme="neumorphism"] .provider-icon { background: #e0e5ec; box-shadow: inset 2px 2px 4px #c8cdd6, inset -2px -2px 4px #ffffff; border-color: transparent; }
+.container[data-theme="neumorphism"] .branch-ref, .container[data-theme="neumorphism"] .sha-ref, .container[data-theme="neumorphism"] .release, .container[data-theme="neumorphism"] .commit-kind, .container[data-theme="neumorphism"] .activity-kind { border-radius: 999px; box-shadow: inset 2px 2px 4px rgba(184,188,194,0.45), inset -2px -2px 4px rgba(255,255,255,0.85); background: #e0e5ec; }
+.container[data-theme="neumorphism"] .desc code, .container[data-theme="neumorphism"] .desc pre { border-color: #d1d6e0; }
+
+.container[data-theme="neumorphism"] .item { border-radius: var(--git-radius, 16px); }
+
+/* 17 / 50 · 粘土拟态 (claymorphism) — 粉彩粘土圆角与蓬松内外阴影 */
+.container[data-theme="claymorphism"] {
+  --git-bg: #fbeff6;
+  --git-surface: #fff8fc;
+  --git-text: #5c2347;
+  --git-muted: #945a7c;
+  --git-accent: #c0267c;
+  --git-accent-2: #7c5cd6;
+  --git-border: rgba(255,255,255,0.8);
+  --git-success: #2e9e76;
+  --git-danger: #d94f6c;
+  --git-warning: #b87a18;
+  --git-info: #4b86d8;
+  --git-purple: #8b5cf6;
+  --git-teal: #2fa7a0;
+  --git-shadow: 0 12px 24px rgba(190, 24, 93, 0.12), inset 0 4px 8px rgba(255,255,255,0.95), inset -4px -6px 10px rgba(244,114,182,0.14);
+  --git-card-highlight: inset 0 2px 0 rgba(255,255,255,0.95);
+  --git-icon-filter: brightness(0) opacity(0.68);
+}
+
+.container[data-theme="claymorphism"] {
+  background-image:
+    radial-gradient(circle 180px at 8% 4%, rgba(254,243,199,0.95), transparent 72%),
+    radial-gradient(circle 200px at 96% 26%, rgba(167,243,208,0.65), transparent 72%),
+    radial-gradient(circle 220px at 10% 95%, rgba(196,181,253,0.45), transparent 72%);
+}
+
+.container[data-theme="claymorphism"] .head_box {
+  padding: 20px 22px;
+  margin-bottom: 18px;
+  border: 2px solid rgba(255,255,255,0.85);
+  border-radius: var(--git-radius, 16px);
+  background: linear-gradient(135deg, #fbcfe8 0%, #f8b4d9 50%, #c4b5fd 100%);
+  box-shadow: 0 12px 24px rgba(190,24,93,0.16), inset 0 4px 8px rgba(255,255,255,0.8);
+
+}
+.container[data-theme="claymorphism"] .id_text { color: #5c2347;  }
+.container[data-theme="claymorphism"] .eyebrow { color: #9d2268; }
+.container[data-theme="claymorphism"] .kicker-bar { background: #ffffff;  }
+.container[data-theme="claymorphism"] .kicker-sep { color: #b0528a; }
+.container[data-theme="claymorphism"] .theme-label { color: #7c2d62; }
+.container[data-theme="claymorphism"] .metric-chip { background: rgba(255,255,255,0.6); border-color: rgba(255,255,255,0.9); box-shadow: none;  }
+.container[data-theme="claymorphism"] .metric-chip-accent { background: #ffffff; border-color: #ffffff; }
+.container[data-theme="claymorphism"] .metric-value { color: #5c2347; }
+.container[data-theme="claymorphism"] .metric-chip-accent .metric-value { color: #c0267c; }
+.container[data-theme="claymorphism"] .metric-chip .metric-label { color: #7c2d62; }
+.container[data-theme="claymorphism"] .metric-chip-accent .metric-label { color: #7c2d62; }
+.container[data-theme="claymorphism"] .metric-chip { border-radius: 14px; }
+.container[data-theme="claymorphism"] .item { border: 2px solid var(--git-border); }
+.container[data-theme="claymorphism"] .release, .container[data-theme="claymorphism"] .commit-kind, .container[data-theme="claymorphism"] .activity-kind, .container[data-theme="claymorphism"] .sha-ref, .container[data-theme="claymorphism"] .branch-ref { border-radius: 12px; }
+.container[data-theme="claymorphism"] .avatar-circle { border-radius: 10px; }
+
+.container[data-theme="claymorphism"] .item { border-radius: var(--git-radius, 16px); }
+
+/* 18 / 50 · 玻璃拟态 (glassmorphism) — 深夜蓝光晕与半透明磨砂卡片 */
+.container[data-theme="glassmorphism"] {
+  --git-bg: #0b1322;
+  --git-surface: rgba(28, 45, 74, 0.72);
+  --git-surface-raised: color-mix(in srgb, var(--git-surface) 72%, rgba(12, 22, 40, 0.98));
+  --git-code-bg: color-mix(in srgb, var(--git-surface) 32%, rgba(9, 18, 34, 0.98));
+  --git-text: #f4f7ff;
+  --git-muted: #b4c2da;
+  --git-accent: #8fb8ff;
+  --git-accent-2: #e4b863;
+  --git-border: rgba(255, 255, 255, 0.2);
+  --git-accent-soft: color-mix(in srgb, var(--git-accent) 20%, rgba(24, 40, 68, 0.96));
+  --git-accent-border: color-mix(in srgb, var(--git-accent) 46%, rgba(56, 82, 122, 0.95));
+  --git-success: #4ade80;
+  --git-success-soft: color-mix(in srgb, var(--git-success) 22%, rgba(14, 34, 30, 0.97));
+  --git-success-border: color-mix(in srgb, var(--git-success) 44%, rgba(30, 62, 54, 0.95));
+  --git-danger: #fb7185;
+  --git-danger-soft: color-mix(in srgb, var(--git-danger) 20%, rgba(42, 18, 30, 0.97));
+  --git-danger-border: color-mix(in srgb, var(--git-danger) 42%, rgba(74, 36, 50, 0.95));
+  --git-warning: #e4b863;
+  --git-warning-soft: color-mix(in srgb, var(--git-warning) 20%, rgba(46, 34, 18, 0.97));
+  --git-warning-border: color-mix(in srgb, var(--git-warning) 42%, rgba(80, 62, 34, 0.95));
+  --git-info: #60a5fa;
+  --git-info-soft: color-mix(in srgb, var(--git-info) 20%, rgba(18, 34, 58, 0.97));
+  --git-info-border: color-mix(in srgb, var(--git-info) 42%, rgba(36, 62, 98, 0.95));
+  --git-purple: #c084fc;
+  --git-purple-soft: color-mix(in srgb, var(--git-purple) 22%, rgba(34, 22, 56, 0.97));
+  --git-purple-border: color-mix(in srgb, var(--git-purple) 42%, rgba(62, 42, 96, 0.95));
+  --git-teal: #2dd4bf;
+  --git-teal-soft: color-mix(in srgb, var(--git-teal) 20%, rgba(16, 40, 42, 0.97));
+  --git-teal-border: color-mix(in srgb, var(--git-teal) 42%, rgba(28, 72, 76, 0.95));
+  --git-shadow: 0 20px 44px rgba(2, 8, 24, 0.5);
+  --git-card-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.28), inset 0 -1px 0 rgba(255, 255, 255, 0.06);
+  --git-icon-filter: brightness(0) invert(1);
+}
+
+.container[data-theme="glassmorphism"] {
+  background-image:
+    radial-gradient(ellipse 360px 260px at 10% 6%, rgba(59, 130, 246, 0.62), transparent 72%),
+    radial-gradient(ellipse 340px 280px at 96% 32%, rgba(139, 92, 246, 0.48), transparent 72%),
+    radial-gradient(ellipse 380px 280px at 8% 72%, rgba(14, 165, 233, 0.38), transparent 72%),
+    radial-gradient(ellipse 360px 260px at 88% 98%, rgba(228, 184, 99, 0.26), transparent 72%);
+}
+
+.container[data-theme="glassmorphism"] .head_box {
+  padding: 20px 22px;
+  margin-bottom: 18px;
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  border-radius: var(--git-radius, 16px);
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.16) 0%, rgba(255, 255, 255, 0.06) 55%, rgba(124, 156, 196, 0.12) 100%);
+  backdrop-filter: blur(32px) saturate(180%);
+  -webkit-backdrop-filter: blur(32px) saturate(180%);
+  box-shadow: 0 18px 40px rgba(3, 7, 18, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.32);
+}
+.container[data-theme="glassmorphism"] .head_box .id_text { color: #ffffff; text-shadow: 0 2px 12px rgba(4, 12, 28, 0.35); }
+.container[data-theme="glassmorphism"] .head_box .eyebrow { color: #b9d4ff; }
+.container[data-theme="glassmorphism"] .head_box .kicker-bar { background: linear-gradient(90deg, #e4b863, #7c9cc4); }
+.container[data-theme="glassmorphism"] .head_box .kicker-sep { color: rgba(255, 255, 255, 0.45); }
+.container[data-theme="glassmorphism"] .head_box .theme-label { color: rgba(244, 247, 255, 0.86); }
+.container[data-theme="glassmorphism"] .metric-chip {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.22);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16);
+}
+.container[data-theme="glassmorphism"] .metric-value { color: #ffffff; }
+.container[data-theme="glassmorphism"] .metric-label { color: rgba(226, 236, 255, 0.82); }
+.container[data-theme="glassmorphism"] .metric-chip-accent { background: rgba(228, 184, 99, 0.2); border-color: rgba(228, 184, 99, 0.5); }
+.container[data-theme="glassmorphism"] .metric-chip-accent .metric-value { color: #f6d38b; }
+.container[data-theme="glassmorphism"] .metric-chip-accent .metric-label { color: #f6e3b8; }
+
+.container[data-theme="glassmorphism"] .item {
+  background-color: var(--git-surface);
+  background-image: linear-gradient(135deg, rgba(255, 255, 255, 0.09) 0%, rgba(255, 255, 255, 0.015) 40%, rgba(255, 255, 255, 0.035) 100%);
+  border-color: var(--git-border);
+  border-radius: var(--git-radius, 16px);
+  backdrop-filter: blur(28px) saturate(170%);
+  -webkit-backdrop-filter: blur(28px) saturate(170%);
+  box-shadow: var(--git-shadow), var(--git-card-highlight);
+}
+.container[data-theme="glassmorphism"] .provider-icon {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+.container[data-theme="glassmorphism"] .release-assets,
+.container[data-theme="glassmorphism"] .pr-diff {
+  background-color: var(--git-code-bg);
+  border-color: rgba(255, 255, 255, 0.18);
+}
+.container[data-theme="glassmorphism"] .branch-ref,
+.container[data-theme="glassmorphism"] .sha-ref {
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+/* 19 / 50 · 液态玻璃 (liquid-glass) — 暖纸微光底与深青液态玻璃 */
+.container[data-theme="liquid-glass"] {
+  --git-bg: #f3f2ed;
+  --git-surface: rgba(255, 255, 255, 0.62);
+  --git-text: #202929;
+  --git-muted: #4c5d57;
+  --git-accent: #25414a;
+  --git-accent-2: #557b79;
+  --git-border: rgba(255,255,255,0.78);
+  --git-success: #2f7d5b;
+  --git-danger: #b94a48;
+  --git-warning: #9b6b1c;
+  --git-info: #2d6f8e;
+  --git-purple: #6558a6;
+  --git-teal: #3b827c;
+  --git-shadow: 0 8px 22px rgba(8,24,50,0.1);
+  --git-card-highlight: inset 0 1px 0 rgba(255,255,255,0.92);
+  --git-icon-filter: brightness(0) opacity(0.78);
+}
+
+.container[data-theme="liquid-glass"] {
+  background-image:
+    radial-gradient(ellipse 320px 260px at 88% 6%, rgba(199,228,229,0.95), transparent 72%),
+    radial-gradient(ellipse 280px 240px at 6% 48%, rgba(196,214,196,0.6), transparent 70%),
+    radial-gradient(ellipse 320px 260px at 90% 94%, rgba(210,222,236,0.85), transparent 72%);
+}
+.container[data-theme="liquid-glass"] .item {
+  background-color: var(--git-surface);
+  border-color: var(--git-border);
+  backdrop-filter: blur(20px) saturate(150%);
+  -webkit-backdrop-filter: blur(20px) saturate(150%);
+  box-shadow: 0 8px 22px rgba(8,24,50,0.1), inset 0 1px 0 rgba(255,255,255,0.9);
+}
+
+.container[data-theme="liquid-glass"] .head_box {
+  padding: 20px 22px;
+  margin-bottom: 18px;
+  border: 1px solid rgba(255,255,255,0.3);
+  border-radius: var(--git-radius, 16px);
+  background: linear-gradient(135deg, rgba(32,52,59,0.92), rgba(37,65,74,0.88));
+  box-shadow: 0 12px 28px rgba(24,38,46,0.22);
+  backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
+}
+.container[data-theme="liquid-glass"] .id_text { color: #ffffff;  }
+.container[data-theme="liquid-glass"] .eyebrow { color: #c7e4e5; }
+.container[data-theme="liquid-glass"] .kicker-bar { background: #c7e4e5;  }
+.container[data-theme="liquid-glass"] .kicker-sep { color: rgba(255,255,255,0.65); }
+.container[data-theme="liquid-glass"] .theme-label { color: rgba(255,255,255,0.9); }
+.container[data-theme="liquid-glass"] .metric-chip { background: rgba(255,255,255,0.14); border-color: rgba(255,255,255,0.28); box-shadow: none;  }
+.container[data-theme="liquid-glass"] .metric-chip-accent { background: rgba(199,228,229,0.2); border-color: rgba(199,228,229,0.5); }
+.container[data-theme="liquid-glass"] .metric-value { color: #ffffff; }
+.container[data-theme="liquid-glass"] .metric-chip-accent .metric-value { color: #e4efeb; }
+.container[data-theme="liquid-glass"] .metric-chip .metric-label { color: rgba(255,255,255,0.82); }
+.container[data-theme="liquid-glass"] .metric-chip-accent .metric-label { color: rgba(255,255,255,0.82); }
+
+.container[data-theme="liquid-glass"] .metric-chip, .container[data-theme="liquid-glass"] .release, .container[data-theme="liquid-glass"] .commit-kind, .container[data-theme="liquid-glass"] .activity-kind { border-radius: 999px; }
+
+.container[data-theme="liquid-glass"] .item { border-radius: var(--git-radius, 16px); }
+
+/* 20 / 50 · 现代渐变风 (modern-gradient) — 靛紫洋红青渐变与暗夜玻璃 */
+.container[data-theme="modern-gradient"] {
+  --git-bg: #1e1b4b;
+  --git-surface: rgba(30, 27, 75, 0.78);
+  --git-text: #ffffff;
+  --git-muted: #c7c9e8;
+  --git-accent: #c4b5fd;
+  --git-accent-2: #06b6d4;
+  --git-border: rgba(255,255,255,0.2);
+  --git-success: #34d399;
+  --git-danger: #fb7185;
+  --git-warning: #fbbf24;
+  --git-info: #22d3ee;
+  --git-purple: #c084fc;
+  --git-teal: #2dd4bf;
+  --git-shadow: 0 18px 36px rgba(12, 8, 44, 0.45);
+  --git-card-highlight: inset 0 1px 0 rgba(255,255,255,0.14);
+  --git-icon-filter: brightness(0) invert(1);
+}
+
+.container[data-theme="modern-gradient"] {
+  background-image:
+    radial-gradient(ellipse 420px 260px at 95% 0%, rgba(236,72,153,0.35), transparent 70%),
+    radial-gradient(ellipse 420px 300px at 5% 45%, rgba(6,182,212,0.28), transparent 72%),
+    radial-gradient(ellipse 500px 280px at 80% 100%, rgba(139,92,246,0.4), transparent 72%);
+}
+.container[data-theme="modern-gradient"] .item { background-color: var(--git-surface); border-color: var(--git-border); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); }
+
+.container[data-theme="modern-gradient"] .head_box {
+  padding: 20px 22px;
+  margin-bottom: 18px;
+  border: 1px solid rgba(255,255,255,0.32);
+  border-radius: var(--git-radius, 16px);
+  background: linear-gradient(120deg, #7c3aed 0%, #d946ef 52%, #06b6d4 100%);
+  box-shadow: 0 16px 34px rgba(124,58,237,0.38);
+
+}
+.container[data-theme="modern-gradient"] .id_text { color: #ffffff;  }
+.container[data-theme="modern-gradient"] .eyebrow { color: #ffffff; }
+.container[data-theme="modern-gradient"] .kicker-bar { background: #ffffff;  }
+.container[data-theme="modern-gradient"] .kicker-sep { color: rgba(255,255,255,0.65); }
+.container[data-theme="modern-gradient"] .theme-label { color: rgba(255,255,255,0.9); }
+.container[data-theme="modern-gradient"] .metric-chip { background: rgba(255,255,255,0.14); border-color: rgba(255,255,255,0.28); box-shadow: none;  }
+.container[data-theme="modern-gradient"] .metric-chip-accent { background: rgba(255,255,255,0.22); border-color: rgba(255,255,255,0.34); }
+.container[data-theme="modern-gradient"] .metric-value { color: #ffffff; }
+.container[data-theme="modern-gradient"] .metric-chip-accent .metric-value { color: #ffffff; }
+.container[data-theme="modern-gradient"] .metric-chip .metric-label { color: rgba(255,255,255,0.82); }
+.container[data-theme="modern-gradient"] .metric-chip-accent .metric-label { color: rgba(255,255,255,0.82); }
+
+.container[data-theme="modern-gradient"] .item { border-radius: var(--git-radius, 16px); }
+
+/* 21 / 50 · 新野兽派 (neo-brutalist) — 粗黑边框、硬偏移阴影与明黄色块 */
+.container[data-theme="neo-brutalist"] {
+  --git-bg: #fffdf2;
+  --git-surface: #ffffff;
+  --git-text: #000000;
+  --git-muted: #3f3f46;
+  --git-accent: #d90062;
+  --git-accent-2: #00a8c6;
+  --git-border: #000000;
+  --git-success: #0d8a4e;
+  --git-danger: #d90062;
+  --git-warning: #9c6200;
+  --git-info: #0077b6;
+  --git-purple: #7c3aed;
+  --git-teal: #008c95;
+  --git-shadow: 6px 6px 0 #000000;
+  --git-card-highlight: inset 0 0 0 transparent;
+  --git-icon-filter: brightness(0);
+}
+
+.container[data-theme="neo-brutalist"] .head_box {
+  padding: 20px 22px;
+  margin-bottom: 18px;
+  border: 3px solid #000000;
+  border-radius: var(--git-radius, 16px);
+  background: #ffe500;
+  box-shadow: 6px 6px 0 #000000;
+
+}
+.container[data-theme="neo-brutalist"] .id_text { color: #000000;  }
+.container[data-theme="neo-brutalist"] .eyebrow { color: #000000; }
+.container[data-theme="neo-brutalist"] .kicker-bar { background: #000000;  }
+.container[data-theme="neo-brutalist"] .kicker-sep { color: #000000; }
+.container[data-theme="neo-brutalist"] .theme-label { color: #111111; }
+.container[data-theme="neo-brutalist"] .metric-chip { background: #ffffff; border-color: #000000; box-shadow: none;  }
+.container[data-theme="neo-brutalist"] .metric-chip-accent { background: #ff006e; border-color: #000000; }
+.container[data-theme="neo-brutalist"] .metric-value { color: #000000; }
+.container[data-theme="neo-brutalist"] .metric-chip-accent .metric-value { color: #ffffff; }
+.container[data-theme="neo-brutalist"] .metric-chip .metric-label { color: #111111; }
+.container[data-theme="neo-brutalist"] .metric-chip-accent .metric-label { color: #ffffff; }
+.container[data-theme="neo-brutalist"] .metric-chip, .container[data-theme="neo-brutalist"] .metric-chip-accent { border-width: 2px; box-shadow: 3px 3px 0 #000; border-radius: 0; } .container[data-theme="neo-brutalist"] .metric-chip-accent .metric-value { color: #fff; } .container[data-theme="neo-brutalist"] .kicker-bar { width: 24px; height: 12px; border-radius: 0; }
+.container[data-theme="neo-brutalist"] .item { border: 3px solid var(--git-border); box-shadow: 6px 6px 0 #000000; }
+.container[data-theme="neo-brutalist"] .provider-icon, .container[data-theme="neo-brutalist"] .branch-ref, .container[data-theme="neo-brutalist"] .sha-ref, .container[data-theme="neo-brutalist"] .release, .container[data-theme="neo-brutalist"] .commit-kind, .container[data-theme="neo-brutalist"] .activity-kind, .container[data-theme="neo-brutalist"] .commit-prefix { border-radius: 0; border-color: #000000; }
+.container[data-theme="neo-brutalist"] .sha-ref { background: #ccff00; color: #000; }
+.container[data-theme="neo-brutalist"] .desc .head, .container[data-theme="neo-brutalist"] .desc strong { font-weight: 800; }
+
+.container[data-theme="neo-brutalist"] .item { border-radius: var(--git-radius, 16px); }
+
+/* 22 / 50 · 柔和野兽派 (neo-brutalist-soft) — 粉彩黄粉撞色与柔和硬投影 */
+.container[data-theme="neo-brutalist-soft"] {
+  --git-bg: #f5f5f5;
+  --git-surface: #ffffff;
+  --git-text: #1a1a1a;
+  --git-muted: #4b5563;
+  --git-accent: #db2777;
+  --git-accent-2: #0284c7;
+  --git-border: #1f2937;
+  --git-success: #4d7c0f;
+  --git-danger: #db2777;
+  --git-warning: #b45309;
+  --git-info: #0284c7;
+  --git-purple: #7c3aed;
+  --git-teal: #0f766e;
+  --git-shadow: 4px 4px 0 rgba(0,0,0,0.2);
+  --git-card-highlight: inset 0 0 0 transparent;
+  --git-icon-filter: brightness(0) opacity(0.85);
+}
+
+.container[data-theme="neo-brutalist-soft"] .head_box {
+  padding: 20px 22px;
+  margin-bottom: 18px;
+  border: 2px solid #1f2937;
+  border-radius: var(--git-radius, 16px);
+  background: #fbcfe8;
+  box-shadow: 5px 5px 0 #1f2937;
+
+}
+.container[data-theme="neo-brutalist-soft"] .id_text { color: #1a1a1a;  }
+.container[data-theme="neo-brutalist-soft"] .eyebrow { color: #9d174d; }
+.container[data-theme="neo-brutalist-soft"] .kicker-bar { background: #1a1a1a;  }
+.container[data-theme="neo-brutalist-soft"] .kicker-sep { color: #9d174d; }
+.container[data-theme="neo-brutalist-soft"] .theme-label { color: #4b2440; }
+.container[data-theme="neo-brutalist-soft"] .metric-chip { background: #ffffff; border-color: #1f2937; box-shadow: none;  }
+.container[data-theme="neo-brutalist-soft"] .metric-chip-accent { background: #a3e635; border-color: #1f2937; }
+.container[data-theme="neo-brutalist-soft"] .metric-value { color: #1a1a1a; }
+.container[data-theme="neo-brutalist-soft"] .metric-chip-accent .metric-value { color: #1a1a1a; }
+.container[data-theme="neo-brutalist-soft"] .metric-chip .metric-label { color: #4b2440; }
+.container[data-theme="neo-brutalist-soft"] .metric-chip-accent .metric-label { color: #4b2440; }
+.container[data-theme="neo-brutalist-soft"] .metric-chip, .container[data-theme="neo-brutalist-soft"] .metric-chip-accent { border-width: 2px; border-radius: 4px; }
+.container[data-theme="neo-brutalist-soft"] .item { border: 2px solid var(--git-border); box-shadow: 4px 4px 0 rgba(0,0,0,0.22); }
+.container[data-theme="neo-brutalist-soft"] .release, .container[data-theme="neo-brutalist-soft"] .commit-kind, .container[data-theme="neo-brutalist-soft"] .activity-kind, .container[data-theme="neo-brutalist-soft"] .branch-ref, .container[data-theme="neo-brutalist-soft"] .sha-ref, .container[data-theme="neo-brutalist-soft"] .commit-prefix { border-radius: 4px; }
+.container[data-theme="neo-brutalist-soft"] .release { background: #e0f2fe; border-color: #7dd3fc; }
+
+.container[data-theme="neo-brutalist-soft"] .item { border-radius: var(--git-radius, 16px); }
+
+/* 23 / 50 · 俏皮野兽派 (neo-brutalist-playful) — 柠檬黄与珊瑚粉 playful 色块 */
+.container[data-theme="neo-brutalist-playful"] {
+  --git-bg: #fffdf2;
+  --git-surface: #ffffff;
+  --git-text: #111111;
+  --git-muted: #4b5563;
+  --git-accent: #e11d48;
+  --git-accent-2: #0d9488;
+  --git-border: #000000;
+  --git-success: #0f766e;
+  --git-danger: #e11d48;
+  --git-warning: #a16207;
+  --git-info: #2563eb;
+  --git-purple: #9333ea;
+  --git-teal: #0d9488;
+  --git-shadow: 5px 5px 0 #000000;
+  --git-card-highlight: inset 0 0 0 transparent;
+  --git-icon-filter: brightness(0);
+}
+
+.container[data-theme="neo-brutalist-playful"] .head_box {
+  padding: 20px 22px;
+  margin-bottom: 18px;
+  border: 2px solid #000000;
+  border-radius: var(--git-radius, 16px);
+  background: #ffe66d;
+  box-shadow: 5px 5px 0 #000000;
+
+}
+.container[data-theme="neo-brutalist-playful"] .id_text { color: #000000;  }
+.container[data-theme="neo-brutalist-playful"] .eyebrow { color: #9f1239; }
+.container[data-theme="neo-brutalist-playful"] .kicker-bar { background: #ff6b6b;  }
+.container[data-theme="neo-brutalist-playful"] .kicker-sep { color: #000000; }
+.container[data-theme="neo-brutalist-playful"] .theme-label { color: #333333; }
+.container[data-theme="neo-brutalist-playful"] .metric-chip { background: #95e1d3; border-color: #000000; box-shadow: none;  }
+.container[data-theme="neo-brutalist-playful"] .metric-chip-accent { background: #ff6b6b; border-color: #000000; }
+.container[data-theme="neo-brutalist-playful"] .metric-value { color: #000000; }
+.container[data-theme="neo-brutalist-playful"] .metric-chip-accent .metric-value { color: #111111; }
+.container[data-theme="neo-brutalist-playful"] .metric-chip .metric-label { color: #111111; }
+.container[data-theme="neo-brutalist-playful"] .metric-chip-accent .metric-label { color: #111111; }
+.container[data-theme="neo-brutalist-playful"] .metric-chip, .container[data-theme="neo-brutalist-playful"] .metric-chip-accent { border: 2px solid #000; box-shadow: 3px 3px 0 #000; border-radius: 10px; }
+.container[data-theme="neo-brutalist-playful"] .item { border: 2px solid var(--git-border); box-shadow: 5px 5px 0 #000; }
+.container[data-theme="neo-brutalist-playful"] .provider-icon, .container[data-theme="neo-brutalist-playful"] .commit-prefix { border-radius: 8px; border-color: #000; }
+.container[data-theme="neo-brutalist-playful"] .release { background: #c4b5fd; color: #111; border-color: #000; border-radius: 999px; }
+.container[data-theme="neo-brutalist-playful"] .commit-kind { background: #4ecdc4; color: #111; border-color: #000; border-radius: 999px; }
+
+.container[data-theme="neo-brutalist-playful"] .item { border-radius: var(--git-radius, 16px); }
+
+/* 24 / 50 · 瑞士国际风格 (swiss-style) — 严格黑白网格与瑞士红方块 */
+.container[data-theme="swiss-style"] {
+  --git-bg: #f4f4f2;
+  --git-surface: #ffffff;
+  --git-text: #111111;
+  --git-muted: #52525b;
+  --git-accent: #d90000;
+  --git-accent-2: #0057b8;
+  --git-border: #18181b;
+  --git-success: #15803d;
+  --git-danger: #d90000;
+  --git-warning: #a16207;
+  --git-info: #0057b8;
+  --git-purple: #6d28d9;
+  --git-teal: #0f766e;
+  --git-shadow: 0 0 0 transparent;
+  --git-card-highlight: inset 0 0 0 transparent;
+  --git-icon-filter: brightness(0);
+}
+
+.container[data-theme="swiss-style"] .head_box { padding: 16px 0 16px; border: 0; border-top: 7px solid #111111; border-bottom: 2px solid #111111; background: transparent; border-radius: 0; }
+.container[data-theme="swiss-style"] .kicker-bar { width: 14px; height: 14px; border-radius: 0; background: #d90000; }
+.container[data-theme="swiss-style"] .eyebrow { color: #d90000; letter-spacing: 2px; }
+.container[data-theme="swiss-style"] .id_text { font-size: 34px; font-weight: 800; letter-spacing: -0.8px; }
+.container[data-theme="swiss-style"] .metric-chip { border: 2px solid #111111; border-radius: 0; background: #ffffff; }
+.container[data-theme="swiss-style"] .metric-chip-accent { background: #111111; border-color: #111111; }
+.container[data-theme="swiss-style"] .metric-chip-accent .metric-value, .container[data-theme="swiss-style"] .metric-chip-accent .metric-label { color: #ffffff; }
+.container[data-theme="swiss-style"] .item { border: 2px solid var(--git-border);  box-shadow: none; }
+.container[data-theme="swiss-style"] .provider-icon, .container[data-theme="swiss-style"] .branch-ref, .container[data-theme="swiss-style"] .sha-ref, .container[data-theme="swiss-style"] .release, .container[data-theme="swiss-style"] .commit-kind, .container[data-theme="swiss-style"] .activity-kind, .container[data-theme="swiss-style"] .commit-prefix, .container[data-theme="swiss-style"] .translate-tip, .container[data-theme="swiss-style"] .activity-state { border-radius: 0 !important; }
+.container[data-theme="swiss-style"] .commit-kind { background: #d90000; border-color: #d90000; color: #ffffff; }
+.container[data-theme="swiss-style"] .desc .head { font-weight: 800; letter-spacing: -0.2px; }
+
+.container[data-theme="swiss-style"] .item { border-radius: var(--git-radius, 16px); }
+
+/* 25 / 50 · 编辑杂志风 (editorial) — 暖纸细线分栏与衬线标题排版 */
+.container[data-theme="editorial"] {
+  --git-bg: #f9f8f6;
+  --git-surface: #f9f8f6;
+  --git-text: #1c1c1c;
+  --git-muted: #6b6a67;
+  --git-accent: #8f2d2d;
+  --git-accent-2: #816d70;
+  --git-border: #dcd8d0;
+  --git-shadow: 0 2px 8px rgba(28,28,28,0.035);
+  --git-card-highlight: inset 0 0 0 transparent;
+  --git-icon-filter: brightness(0) opacity(0.8);
+}
+
+.container[data-theme="editorial"] .head_box { padding: 4px 0 18px; border-bottom: 2px solid #1c1c1c; }
+.container[data-theme="editorial"] .kicker-bar { width: 26px; height: 2px; border-radius: 0; background: #8f2d2d; }
+.container[data-theme="editorial"] .eyebrow { letter-spacing: 3px; color: #8f2d2d; }
+.container[data-theme="editorial"] .theme-label { letter-spacing: 1.5px; }
+.container[data-theme="editorial"] .id_text {
+  font-family: Georgia, "Times New Roman", "DF Sans", serif;
+  font-weight: 700; font-size: 34px; letter-spacing: 0.5px;
+}
+.container[data-theme="editorial"] .metric-chip { border-radius: 0; border-color: transparent; border-top: 1px solid #1c1c1c; background: transparent; box-shadow: none; }
+.container[data-theme="editorial"] .metric-chip-accent { border-color: #8f2d2d; background: rgba(143,45,45,0.05); }
+.container[data-theme="editorial"] .item {  border-width: 0 0 1px 0; border-color: var(--git-border); border-top: 3px solid var(--git-border-override, #1c1c1c); background-color: var(--git-surface); box-shadow: none; padding: 18px 4px 20px; }
+.container[data-theme="editorial"] .repo-name, .container[data-theme="editorial"] .desc .head { font-family: Georgia, "Times New Roman", "DF Sans", serif; }
+.container[data-theme="editorial"] .repo-name { font-size: 16.5px; }
+.container[data-theme="editorial"] .release, .container[data-theme="editorial"] .commit-kind, .container[data-theme="editorial"] .activity-kind { border-radius: 0; font-family: "DF Mono", monospace; letter-spacing: 1.2px; }
+
+.container[data-theme="editorial"] .item { border-radius: var(--git-radius, 16px); }
+
+/* 26 / 50 · 自然有机风 (natural-organic) — 橄榄绿与土壤棕的大地色系 */
+.container[data-theme="natural-organic"] {
+  --git-bg: #faf6f1;
+  --git-surface: #ffffff;
+  --git-text: #3b2b22;
+  --git-muted: #6f5d50;
+  --git-accent: #557044;
+  --git-accent-2: #8b9d77;
+  --git-border: #e5dcd0;
+  --git-success: #4d7c45;
+  --git-warning: #9c6422;
+  --git-info: #557044;
+  --git-purple: #7d5a72;
+  --git-teal: #4c8577;
+  --git-shadow: 0 10px 24px rgba(92, 64, 51, 0.07);
+  --git-card-highlight: inset 0 1px 0 rgba(255,255,255,0.9);
+}
+
+.container[data-theme="natural-organic"] .head_box {
+  padding: 20px 22px;
+  margin-bottom: 18px;
+  border: 1px solid rgba(255,255,255,0.2);
+  border-radius: var(--git-radius, 16px);
+  background: linear-gradient(135deg, #4a5d3c, #6b8256);
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.18);
+
+}
+.container[data-theme="natural-organic"] .id_text { color: #ffffff;  }
+.container[data-theme="natural-organic"] .eyebrow { color: #e3ecd2; }
+.container[data-theme="natural-organic"] .kicker-bar { background: #d4c99b;  }
+.container[data-theme="natural-organic"] .kicker-sep { color: rgba(250,246,241,0.88); }
+.container[data-theme="natural-organic"] .theme-label { color: rgba(250,246,241,0.88); }
+.container[data-theme="natural-organic"] .metric-chip { background: rgba(255,255,255,0.14); border-color: rgba(255,255,255,0.28); box-shadow: none;  }
+.container[data-theme="natural-organic"] .metric-chip-accent { background: rgba(212,163,115,0.28); border-color: rgba(243,219,186,0.55); }
+.container[data-theme="natural-organic"] .metric-value { color: #ffffff; }
+.container[data-theme="natural-organic"] .metric-chip-accent .metric-value { color: #fbe8c8; }
+.container[data-theme="natural-organic"] .metric-chip .metric-label { color: rgba(250,246,241,0.88); }
+.container[data-theme="natural-organic"] .metric-chip-accent .metric-label { color: rgba(250,246,241,0.88); }
+
+.container[data-theme="natural-organic"] .release, .container[data-theme="natural-organic"] .commit-kind, .container[data-theme="natural-organic"] .activity-kind, .container[data-theme="natural-organic"] .sha-ref, .container[data-theme="natural-organic"] .branch-ref, .container[data-theme="natural-organic"] .metric-chip, .container[data-theme="natural-organic"] .commit-prefix { border-radius: 999px; }
+.container[data-theme="natural-organic"] .avatar-circle { border-radius: 45% 55% 52% 48%; }
+
+.container[data-theme="natural-organic"] .item { border-radius: var(--git-radius, 16px); }
+
+/* 27 / 50 · 北欧极简风 (scandinavian) — 燕麦暖白与鼠尾草绿留白 */
+.container[data-theme="scandinavian"] {
+  --git-bg: #f5f0eb;
+  --git-surface: #fcfaf8;
+  --git-text: #2f2f2f;
+  --git-muted: #7d6f5f;
+  --git-accent: #4d6b5c;
+  --git-accent-2: #6d90a8;
+  --git-border: #e2dbd3;
+  --git-shadow: 0 6px 18px rgba(61, 61, 61, 0.045);
+  --git-card-highlight: inset 0 0 0 transparent;
+  --git-icon-filter: brightness(0) opacity(0.68);
+}
+
+.container[data-theme="scandinavian"] .head_box {
+  padding: 20px 22px; margin-bottom: 20px; border: 1px solid #e2dbd3; border-radius: var(--git-radius, 16px);
+  background: linear-gradient(135deg, #e8efeb, #f7f4ef);
+}
+.container[data-theme="scandinavian"] .kicker-bar { width: 18px; height: 3px; background: #5a7a6b; }
+.container[data-theme="scandinavian"] .metric-chip { background: #fcfaf8; border-color: #e2dbd3; border-radius: 6px; box-shadow: none; }
+.container[data-theme="scandinavian"] .metric-chip-accent { background: #dfeae4; border-color: #bdd3c6; }
+.container[data-theme="scandinavian"] .metric-chip-accent .metric-value { color: #4d6b5c; }
+.container[data-theme="scandinavian"] .item {  }
+.container[data-theme="scandinavian"] .release, .container[data-theme="scandinavian"] .commit-kind, .container[data-theme="scandinavian"] .activity-kind { border-radius: 4px; }
+
+.container[data-theme="scandinavian"] .item { border-radius: var(--git-radius, 16px); }
+
+/* 28 / 50 · 日系清新风 (japanese-fresh) — 米白晴空蓝与薄荷粉彩点缀 */
+.container[data-theme="japanese-fresh"] {
+  --git-bg: #fafaf8;
+  --git-surface: #ffffff;
+  --git-text: #374151;
+  --git-muted: #596b80;
+  --git-accent: #2674b5;
+  --git-accent-2: #55b89f;
+  --git-border: #dfe7eb;
+  --git-success: #3c9a7d;
+  --git-danger: #d96b80;
+  --git-warning: #b8892e;
+  --git-info: #4a9ede;
+  --git-purple: #8b7ec8;
+  --git-teal: #3c9a7d;
+  --git-shadow: 0 4px 14px rgba(100, 181, 246, 0.08);
+  --git-card-highlight: inset 0 0 0 transparent;
+}
+
+.container[data-theme="japanese-fresh"] .head_box {
+  padding: 20px 22px; margin-bottom: 18px; border: 1px solid rgba(255,255,255,0.9); border-radius: var(--git-radius, 16px);
+  background: linear-gradient(120deg, #e3f2fd 0%, #e7f7f2 58%, #fff0f4 100%);
+}
+.container[data-theme="japanese-fresh"] .id_text { color: #2f4f6f; letter-spacing: 2px; }
+.container[data-theme="japanese-fresh"] .kicker-bar { background: #64b5f6; }
+.container[data-theme="japanese-fresh"] .eyebrow { color: #3f92d2; }
+.container[data-theme="japanese-fresh"] .metric-chip { background: rgba(255,255,255,0.78); border-color: rgba(255,255,255,0.95); border-radius: 999px; }
+.container[data-theme="japanese-fresh"] .metric-chip-accent { background: #fff0f4; border-color: #ffd4de; }
+.container[data-theme="japanese-fresh"] .metric-chip-accent .metric-value, .container[data-theme="japanese-fresh"] .metric-chip-accent .metric-label { color: #c74b6c; }
+.container[data-theme="japanese-fresh"] .release, .container[data-theme="japanese-fresh"] .commit-kind, .container[data-theme="japanese-fresh"] .activity-kind { border-radius: 999px; }
+
+.container[data-theme="japanese-fresh"] .item { border-radius: var(--git-radius, 16px); }
+
+/* 29 / 50 · 韩式极简 (korean-minimal) — 暖白 slate 蓝与淡腮红粉 */
+.container[data-theme="korean-minimal"] {
+  --git-bg: #faf9f7;
+  --git-surface: #ffffff;
+  --git-text: #3d4a5c;
+  --git-muted: #647184;
+  --git-accent: #3d4a5c;
+  --git-accent-2: #c88d8d;
+  --git-border: #ebe8e3;
+  --git-shadow: 0 4px 12px rgba(61, 74, 92, 0.06);
+  --git-card-highlight: inset 0 0 0 transparent;
+  --git-icon-filter: brightness(0) opacity(0.65);
+}
+
+.container[data-theme="korean-minimal"] .head_box { border-bottom: 1px solid #ebe8e3; }
+.container[data-theme="korean-minimal"] .kicker-bar { background: #d4a5a5; width: 16px; height: 16px; border-radius: 6px; }
+.container[data-theme="korean-minimal"] .eyebrow { color: #3d4a5c; letter-spacing: 1.8px; }
+.container[data-theme="korean-minimal"] .id_text { letter-spacing: -0.3px; color: #3d4a5c; }
+.container[data-theme="korean-minimal"] .metric-chip { border-radius: 999px; background: #faf9f7; }
+.container[data-theme="korean-minimal"] .metric-chip-accent { background: #f8ecec; border-color: #eed5d5; }
+.container[data-theme="korean-minimal"] .metric-chip-accent .metric-value { color: #b47a7a; }
+.container[data-theme="korean-minimal"] .release, .container[data-theme="korean-minimal"] .commit-kind, .container[data-theme="korean-minimal"] .activity-kind, .container[data-theme="korean-minimal"] .sha-ref, .container[data-theme="korean-minimal"] .branch-ref { border-radius: 999px; }
+.container[data-theme="korean-minimal"] .release { background: #f8ecec; border-color: #eed5d5; color: #a86868; }
+
+.container[data-theme="korean-minimal"] .item { border-radius: var(--git-radius, 16px); }
+
+/* 30 / 50 · 侘寂风 (wabi-sabi) — 素陶茶褐与苔藓灰的克制肌理 */
+.container[data-theme="wabi-sabi"] {
+  --git-bg: #f7f3ec;
+  --git-surface: #f4efe6;
+  --git-text: #3a3a3a;
+  --git-muted: #6b6255;
+  --git-accent: #7a5f41;
+  --git-accent-2: #8a9a7b;
+  --git-border: #d8d0c2;
+  --git-shadow: 0 2px 6px rgba(58, 58, 58, 0.04);
+  --git-card-highlight: inset 0 0 0 transparent;
+  --git-icon-filter: brightness(0) opacity(0.62);
+}
+
+.container[data-theme="wabi-sabi"] .head_box { border-bottom: 1px solid #d4c9b8; padding-bottom: 16px; }
+.container[data-theme="wabi-sabi"] .kicker-bar { width: 10px; height: 10px; border-radius: 2px; background: #8a9a7b; }
+.container[data-theme="wabi-sabi"] .eyebrow { color: #7a6b54; letter-spacing: 2.2px; }
+.container[data-theme="wabi-sabi"] .id_text { font-weight: 600; letter-spacing: 4px; }
+.container[data-theme="wabi-sabi"] .metric-chip { background: transparent; border-color: #d4c9b8; box-shadow: none; border-radius: 3px; }
+.container[data-theme="wabi-sabi"] .metric-chip-accent { background: rgba(138,154,123,0.12); border-color: #b8c4ae; }
+.container[data-theme="wabi-sabi"] .item { box-shadow: none; }
+.container[data-theme="wabi-sabi"] .release, .container[data-theme="wabi-sabi"] .commit-kind, .container[data-theme="wabi-sabi"] .activity-kind, .container[data-theme="wabi-sabi"] .sha-ref, .container[data-theme="wabi-sabi"] .branch-ref { border-radius: 3px; }
+.container[data-theme="wabi-sabi"] .desc .head { font-weight: 600; }
+
+.container[data-theme="wabi-sabi"] .item { border-radius: var(--git-radius, 16px); }
+
+/* 31 / 50 · 枯山水 (zen-garden) — 耙砂纹理与苔石静寂色调 */
+.container[data-theme="zen-garden"] {
+  --git-bg: #f5f3ee;
+  --git-surface: #faf9f5;
+  --git-text: #4a5548;
+  --git-muted: #7a7062;
+  --git-accent: #62785f;
+  --git-accent-2: #8a9a7b;
+  --git-border: #d8d2c5;
+  --git-shadow: 0 0 0 transparent;
+  --git-card-highlight: inset 0 0 0 transparent;
+  --git-icon-filter: brightness(0) opacity(0.66);
+}
+
+.container[data-theme="zen-garden"] { background-image: repeating-linear-gradient(0deg, transparent 0 7px, rgba(122, 112, 98, 0.04) 7px 8px); }
+.container[data-theme="zen-garden"] .head_box { border-bottom: 2px solid #cfc6b6; }
+.container[data-theme="zen-garden"] .kicker-bar { width: 24px; height: 2px; border-radius: 0; background: #62785f; }
+.container[data-theme="zen-garden"] .id_text { letter-spacing: 6px; font-weight: 600; }
+.container[data-theme="zen-garden"] .metric-chip { background: #f5f3ee; border-color: #d8d2c5; border-radius: 2px; box-shadow: none; }
+.container[data-theme="zen-garden"] .metric-chip-accent { background: #e6ebe2; border-color: #c4d1bf; }
+.container[data-theme="zen-garden"] .item {  box-shadow: none; }
+.container[data-theme="zen-garden"] .item, .container[data-theme="zen-garden"] .release, .container[data-theme="zen-garden"] .commit-kind, .container[data-theme="zen-garden"] .activity-kind, .container[data-theme="zen-garden"] .sha-ref, .container[data-theme="zen-garden"] .branch-ref { border-radius: 3px; }
+
+.container[data-theme="zen-garden"] .item { border-radius: var(--git-radius, 16px); }
+
+/* 32 / 50 · 水墨画风 (ink-wash) — 宣纸墨韵、苔青与朱印点缀 */
+.container[data-theme="ink-wash"] {
+  --git-bg: #f8f5f0;
+  --git-surface: #fcfaf6;
+  --git-text: #2c2c2c;
+  --git-muted: #7a7267;
+  --git-accent: #556b5e;
+  --git-accent-2: #b5372a;
+  --git-border: #ddd6cb;
+  --git-success: #3f6e57;
+  --git-danger: #b5372a;
+  --git-warning: #8f6b32;
+  --git-info: #4f6861;
+  --git-purple: #6d5d7c;
+  --git-teal: #4f7a70;
+  --git-shadow: 0 3px 10px rgba(44, 44, 44, 0.045);
+  --git-card-highlight: inset 0 0 0 transparent;
+  --git-icon-filter: brightness(0) opacity(0.82);
+}
+
+.container[data-theme="ink-wash"] {
+  background-image: radial-gradient(ellipse 420px 200px at 95% 0%, rgba(107, 123, 110, 0.12), transparent 72%);
+}
+.container[data-theme="ink-wash"] .head_box { position: relative; border-bottom: 0; }
+.container[data-theme="ink-wash"] .head_box::after {
+  content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 3px;
+  background: linear-gradient(90deg, rgba(44,44,44,0.85), rgba(44,44,44,0.28) 62%, transparent);
+  border-radius: 3px;
+}
+.container[data-theme="ink-wash"] .kicker-bar { width: 13px; height: 13px; border-radius: 2px; background: #b5372a; }
+.container[data-theme="ink-wash"] .eyebrow { color: #b5372a; letter-spacing: 2.6px; }
+.container[data-theme="ink-wash"] .id_text { font-weight: 600; letter-spacing: 6px; color: #2c2c2c; }
+.container[data-theme="ink-wash"] .metric-chip { background: transparent; border-color: #d6cec1; border-radius: 2px; box-shadow: none; }
+.container[data-theme="ink-wash"] .metric-chip-accent { border-color: rgba(181, 55, 42, 0.5); background: rgba(181, 55, 42, 0.06); }
+.container[data-theme="ink-wash"] .metric-chip-accent .metric-value { color: #b5372a; }
+.container[data-theme="ink-wash"] .release { background: rgba(181,55,42,0.07); color: #b5372a; border-color: rgba(181,55,42,0.55); border-radius: 2px; letter-spacing: 1.5px; }
+.container[data-theme="ink-wash"] .commit-kind, .container[data-theme="ink-wash"] .activity-kind, .container[data-theme="ink-wash"] .sha-ref, .container[data-theme="ink-wash"] .branch-ref, .container[data-theme="ink-wash"] .commit-prefix { border-radius: 2px; }
+
+.container[data-theme="ink-wash"] .item { border-radius: var(--git-radius, 16px); }
+
+/* 33 / 50 · 暖色仪表盘 (warm-dashboard) — 陶土粉外框与暖白茶青卡片 */
+.container[data-theme="warm-dashboard"] {
+  --git-bg: #d4a088;
+  --git-surface: #faf8f5;
+  --git-text: #2f353f;
+  --git-muted: #4f352a;
+  --git-accent: #357e7b;
+  --git-accent-2: #b88235;
+  --git-border: #eadcd2;
+  --git-success: #3c8c74;
+  --git-danger: #c17767;
+  --git-warning: #a86f24;
+  --git-info: #4a9d9a;
+  --git-purple: #8568a8;
+  --git-teal: #4a9d9a;
+  --git-shadow: 0 12px 26px rgba(92, 48, 28, 0.14);
+  --git-card-highlight: inset 0 1px 0 rgba(255,255,255,0.95);
+  --git-icon-filter: brightness(0) opacity(0.7);
+}
+
+.container[data-theme="warm-dashboard"] {
+  background-image:
+    radial-gradient(circle 220px at 90% 2%, rgba(232,184,109,0.4), transparent 70%),
+    radial-gradient(circle 200px at 4% 90%, rgba(193,119,103,0.35), transparent 70%);
+}
+.container[data-theme="warm-dashboard"] .head_box {
+  padding: 20px 22px; margin-bottom: 18px; border: 1px solid rgba(255,255,255,0.7); border-radius: var(--git-radius, 16px);
+  background: #faf8f5; box-shadow: 0 10px 24px rgba(92, 48, 28, 0.12);
+}
+.container[data-theme="warm-dashboard"] .head_box .metric-label, .container[data-theme="warm-dashboard"] .theme-label, .container[data-theme="warm-dashboard"] .kicker-sep { color: #6e564a; }
+.container[data-theme="warm-dashboard"] .metric-chip { background: #f4efea; border-color: #e8ded4; border-radius: 14px; }
+.container[data-theme="warm-dashboard"] .metric-chip-accent { background: #e2f2f0; border-color: #b5dcd8; }
+.container[data-theme="warm-dashboard"] .metric-chip-accent .metric-value { color: #357e7b; }
+.container[data-theme="warm-dashboard"] .commit-kind, .container[data-theme="warm-dashboard"] .release, .container[data-theme="warm-dashboard"] .activity-kind { border-radius: 10px; }
+
+.container[data-theme="warm-dashboard"] .item { border-radius: var(--git-radius, 16px); }
+
+/* 34 / 50 · 赤陶暖调 (terracotta) — 赤陶砖红横幅与暖沙色系 */
+.container[data-theme="terracotta"] {
+  --git-bg: #faf5ef;
+  --git-surface: #ffffff;
+  --git-text: #4d392c;
+  --git-muted: #7a6350;
+  --git-accent: #a6563c;
+  --git-accent-2: #c98a5b;
+  --git-border: #ecd9c8;
+  --git-success: #5e7f48;
+  --git-danger: #b5453c;
+  --git-warning: #a6702a;
+  --git-info: #a6563c;
+  --git-purple: #866183;
+  --git-teal: #6d8a6a;
+  --git-shadow: 0 6px 16px rgba(181, 101, 74, 0.08);
+  --git-card-highlight: inset 0 1px 0 rgba(255,255,255,0.9);
+}
+
+.container[data-theme="terracotta"] .head_box {
+  padding: 20px 22px;
+  margin-bottom: 18px;
+  border: 1px solid rgba(255,255,255,0.2);
+  border-radius: var(--git-radius, 16px);
+  background: linear-gradient(135deg, #9c4d35 0%, #b5654a 58%, #c97e5e 100%);
+  box-shadow: 0 12px 26px rgba(156, 77, 53, 0.24);
+
+}
+.container[data-theme="terracotta"] .id_text { color: #ffffff;  }
+.container[data-theme="terracotta"] .eyebrow { color: #f9dcc5; }
+.container[data-theme="terracotta"] .kicker-bar { background: #f3c896;  }
+.container[data-theme="terracotta"] .kicker-sep { color: rgba(255,255,255,0.65); }
+.container[data-theme="terracotta"] .theme-label { color: rgba(255,255,255,0.9); }
+.container[data-theme="terracotta"] .metric-chip { background: rgba(255,255,255,0.14); border-color: rgba(255,255,255,0.28); box-shadow: none;  }
+.container[data-theme="terracotta"] .metric-chip-accent { background: rgba(212, 163, 115, 0.3); border-color: rgba(250, 227, 200, 0.5); }
+.container[data-theme="terracotta"] .metric-value { color: #ffffff; }
+.container[data-theme="terracotta"] .metric-chip-accent .metric-value { color: #ffead2; }
+.container[data-theme="terracotta"] .metric-chip .metric-label { color: rgba(255,255,255,0.82); }
+.container[data-theme="terracotta"] .metric-chip-accent .metric-label { color: rgba(255,255,255,0.82); }
+
+.container[data-theme="terracotta"] .metric-chip { border-radius: 10px; }
+.container[data-theme="terracotta"] .release, .container[data-theme="terracotta"] .commit-kind, .container[data-theme="terracotta"] .activity-kind, .container[data-theme="terracotta"] .sha-ref { border-radius: 8px; }
+
+.container[data-theme="terracotta"] .item { border-radius: var(--git-radius, 16px); }
+
+/* 35 / 50 · 电子纸 (e-ink) — 纯墨纸白、无阴影高反差线框 */
+.container[data-theme="e-ink"] {
+  --git-bg: #f5f3ea;
+  --git-surface: #faf9f2;
+  --git-text: #20211e;
+  --git-muted: #555750;
+  --git-accent: #20211e;
+  --git-accent-2: #555750;
+  --git-border: #20211e;
+  --git-success: #20211e;
+  --git-danger: #20211e;
+  --git-warning: #2d2e2a;
+  --git-info: #20211e;
+  --git-purple: #2d2e2a;
+  --git-teal: #2d2e2a;
+  --git-shadow: 0 0 0 transparent;
+  --git-card-highlight: inset 0 0 0 transparent;
+  --git-icon-filter: brightness(0) grayscale(1);
+}
+
+.container[data-theme="e-ink"] .head_box { border-bottom: 3px double #20211e; padding-bottom: 12px; }
+.container[data-theme="e-ink"] .kicker-bar { width: 14px; height: 14px; border-radius: 0; background: #20211e; }
+.container[data-theme="e-ink"] .eyebrow { color: #20211e; }
+.container[data-theme="e-ink"] .metric-chip { border: 1.5px solid #20211e; background: #faf9f2; border-radius: 0; box-shadow: none; }
+.container[data-theme="e-ink"] .metric-chip-accent { background: #20211e; }
+.container[data-theme="e-ink"] .metric-chip-accent .metric-value, .container[data-theme="e-ink"] .metric-chip-accent .metric-label { color: #f5f3ea; }
+.container[data-theme="e-ink"] .item { border: 1.5px solid var(--git-border); box-shadow: none; }
+.container[data-theme="e-ink"] .provider-icon { border-radius: 0; }
+.container[data-theme="e-ink"] .icon { filter: grayscale(1) contrast(1.4); }
+.container[data-theme="e-ink"] .release, .container[data-theme="e-ink"] .commit-kind, .container[data-theme="e-ink"] .activity-kind, .container[data-theme="e-ink"] .sha-ref, .container[data-theme="e-ink"] .branch-ref, .container[data-theme="e-ink"] .commit-prefix, .container[data-theme="e-ink"] .translate-tip { border-radius: 0; color: #20211e !important; background: #f5f3ea !important; border-color: #20211e !important; box-shadow: none; }
+.container[data-theme="e-ink"] .commit-prefix { font-weight: 800; }
+.container[data-theme="e-ink"] .pr-diff, .container[data-theme="e-ink"] .diff-file, .container[data-theme="e-ink"] .diff-summary, .container[data-theme="e-ink"] .diff-file-heading { border-color: #bab9b0; }
+.container[data-theme="e-ink"] .diff-add, .container[data-theme="e-ink"] .diff-delete { background: #ebe9df !important; color: #20211e !important; }
+.container[data-theme="e-ink"] .additions, .container[data-theme="e-ink"] .deletions { color: #20211e !important; }
+
+.container[data-theme="e-ink"] .item { border-radius: var(--git-radius, 16px); }
+
+/* 36 / 50 · 柔和工具风 (soft-utility) — 薄荷浅灰底与深青工具面板 */
+.container[data-theme="soft-utility"] {
+  --git-bg: #f4f8f6;
+  --git-surface: #ffffff;
+  --git-text: #203b40;
+  --git-muted: #557077;
+  --git-accent: #2d5b63;
+  --git-accent-2: #c98d35;
+  --git-border: #d9e8e3;
+  --git-success: #3c7d63;
+  --git-danger: #b85c52;
+  --git-warning: #a9792e;
+  --git-info: #2d5b63;
+  --git-purple: #6274a8;
+  --git-teal: #3c857c;
+  --git-shadow: 0 4px 12px rgba(45, 91, 99, 0.07);
+  --git-card-highlight: inset 0 0 0 transparent;
+}
+
+.container[data-theme="soft-utility"] .head_box {
+  padding: 20px 22px;
+  margin-bottom: 18px;
+  border: 1px solid #2d5b63;
+  border-radius: var(--git-radius, 16px);
+  background: #2d5b63;
+  box-shadow: 0 8px 18px rgba(45, 91, 99, 0.2);
+
+}
+.container[data-theme="soft-utility"] .id_text { color: #ffffff;  }
+.container[data-theme="soft-utility"] .eyebrow { color: #a9d8cc; }
+.container[data-theme="soft-utility"] .kicker-bar { background: #f3c98b;  }
+.container[data-theme="soft-utility"] .kicker-sep { color: rgba(255,255,255,0.65); }
+.container[data-theme="soft-utility"] .theme-label { color: rgba(255,255,255,0.9); }
+.container[data-theme="soft-utility"] .metric-chip { background: rgba(255,255,255,0.14); border-color: rgba(255,255,255,0.28); box-shadow: none;  }
+.container[data-theme="soft-utility"] .metric-chip-accent { background: #f3c98b; border-color: #f3c98b; }
+.container[data-theme="soft-utility"] .metric-value { color: #ffffff; }
+.container[data-theme="soft-utility"] .metric-chip-accent .metric-value { color: #203b40; }
+.container[data-theme="soft-utility"] .metric-chip .metric-label { color: rgba(255,255,255,0.82); }
+.container[data-theme="soft-utility"] .metric-chip-accent .metric-label { color: #5c421a; }
+
+.container[data-theme="soft-utility"] .metric-chip, .container[data-theme="soft-utility"] .release, .container[data-theme="soft-utility"] .commit-kind, .container[data-theme="soft-utility"] .activity-kind { border-radius: 8px; }
+
+.container[data-theme="soft-utility"] .item { border-radius: var(--git-radius, 16px); }
+
+/* 37 / 50 · 包豪斯风格 (bauhaus) — 红黄蓝原色块与几何黑线框 */
+.container[data-theme="bauhaus"] {
+  --git-bg: #f5f3ec;
+  --git-surface: #ffffff;
+  --git-text: #111111;
+  --git-muted: #52525b;
+  --git-accent: #0033cc;
+  --git-accent-2: #d90000;
+  --git-border: #111111;
+  --git-success: #007a3d;
+  --git-danger: #d90000;
+  --git-warning: #9c7200;
+  --git-info: #0033cc;
+  --git-purple: #5b21b6;
+  --git-teal: #007a78;
+  --git-shadow: 0 0 0 transparent;
+  --git-card-highlight: inset 0 0 0 transparent;
+  --git-icon-filter: brightness(0);
+}
+
+.container[data-theme="bauhaus"] .head_box {
+  padding: 20px 22px;
+  margin-bottom: 18px;
+  border: 3px solid #111111;
+  border-radius: var(--git-radius, 16px);
+  background: #ffffff;
+  box-shadow: none;
+
+}
+.container[data-theme="bauhaus"] .id_text { color: #111111;  }
+.container[data-theme="bauhaus"] .eyebrow { color: #d90000; }
+.container[data-theme="bauhaus"] .kicker-bar { background: #d90000;  }
+.container[data-theme="bauhaus"] .kicker-sep { color: #111111; }
+.container[data-theme="bauhaus"] .theme-label { color: #111111; }
+.container[data-theme="bauhaus"] .metric-chip { background: #0033cc; border-color: #111111; box-shadow: none;  }
+.container[data-theme="bauhaus"] .metric-chip-accent { background: #ffcc00; border-color: #111111; }
+.container[data-theme="bauhaus"] .metric-value { color: #ffffff; }
+.container[data-theme="bauhaus"] .metric-chip-accent .metric-value { color: #111111; }
+.container[data-theme="bauhaus"] .metric-chip .metric-label { color: #dbeafe; }
+.container[data-theme="bauhaus"] .metric-chip-accent .metric-label { color: #111111; }
+.container[data-theme="bauhaus"] .head_box::after { content: ""; position: absolute; left: -1px; right: -1px; bottom: -9px; height: 6px; background: linear-gradient(90deg, #e0221b 0 34%, #ffcc00 34% 67%, #0033cc 67%); } .container[data-theme="bauhaus"] .head_box { margin-bottom: 26px; position: relative; border-radius: 0; } .container[data-theme="bauhaus"] .metric-chip, .container[data-theme="bauhaus"] .metric-chip-accent { border-width: 2px; border-radius: 0; } .container[data-theme="bauhaus"] .kicker-bar { width: 16px; height: 16px; border-radius: 0; }
+.container[data-theme="bauhaus"] .item { border: 2px solid var(--git-border); box-shadow: none; }
+.container[data-theme="bauhaus"] .provider-icon { border: 2px solid #111; border-radius: 50%; background: #ffcc00; }
+.container[data-theme="bauhaus"] .provider-icon .icon { filter: brightness(0); }
+.container[data-theme="bauhaus"] .release, .container[data-theme="bauhaus"] .commit-kind, .container[data-theme="bauhaus"] .activity-kind, .container[data-theme="bauhaus"] .commit-prefix { border-radius: 0; }
+.container[data-theme="bauhaus"] .sha-ref, .container[data-theme="bauhaus"] .branch-ref { border-radius: 0; border-color: #111; }
+
+.container[data-theme="bauhaus"] .item { border-radius: var(--git-radius, 16px); }
+
+/* 38 / 50 · 装饰艺术风格 (art-deco) — 深海军蓝与几何金线双框 */
+.container[data-theme="art-deco"] {
+  --git-bg: #1a1a2e;
+  --git-surface: #23233c;
+  --git-text: #f5f5dc;
+  --git-muted: #b8ab7e;
+  --git-accent: #d4af37;
+  --git-accent-2: #f5d67a;
+  --git-border: #8a722e;
+  --git-success: #5ab87a;
+  --git-danger: #e06c75;
+  --git-warning: #d4af37;
+  --git-info: #7fb3d5;
+  --git-purple: #b69fd8;
+  --git-teal: #5ab8a8;
+  --git-shadow: 0 8px 24px rgba(0,0,0,0.38);
+  --git-card-highlight: inset 0 0 0 1px rgba(212,175,55,0.14);
+  --git-icon-filter: brightness(0) invert(0.85) sepia(0.55);
+}
+
+.container[data-theme="art-deco"] {
+  background-image:
+    repeating-linear-gradient(45deg, rgba(212,175,55,0.03) 0 2px, transparent 2px 18px),
+    repeating-linear-gradient(-45deg, rgba(212,175,55,0.03) 0 2px, transparent 2px 18px);
+}
+
+.container[data-theme="art-deco"] .head_box {
+  padding: 20px 22px;
+  margin-bottom: 18px;
+  border: 1px solid #d4af37;
+  border-radius: var(--git-radius, 16px);
+  background: #141426;
+  box-shadow: inset 0 0 0 4px #141426, inset 0 0 0 5px rgba(212,175,55,0.55), 0 12px 28px rgba(0,0,0,0.45);
+
+}
+.container[data-theme="art-deco"] .id_text { color: #d4af37;  }
+.container[data-theme="art-deco"] .eyebrow { color: #f5d67a; }
+.container[data-theme="art-deco"] .kicker-bar { background: #d4af37;  }
+.container[data-theme="art-deco"] .kicker-sep { color: #c9b577; }
+.container[data-theme="art-deco"] .theme-label { color: #c9b577; }
+.container[data-theme="art-deco"] .metric-chip { background: rgba(212,175,55,0.08); border-color: rgba(212,175,55,0.5); box-shadow: none;  }
+.container[data-theme="art-deco"] .metric-chip-accent { background: rgba(212,175,55,0.2); border-color: #d4af37; }
+.container[data-theme="art-deco"] .metric-value { color: #f5d67a; }
+.container[data-theme="art-deco"] .metric-chip-accent .metric-value { color: #f5d67a; }
+.container[data-theme="art-deco"] .metric-chip .metric-label { color: #c9b577; }
+.container[data-theme="art-deco"] .metric-chip-accent .metric-label { color: #c9b577; }
+.container[data-theme="art-deco"] .id_text { font-family: Georgia, "Times New Roman", "DF Sans", serif; letter-spacing: 4px; font-weight: 600; } .container[data-theme="art-deco"] .metric-chip { border-radius: 0; }
+.container[data-theme="art-deco"] .item { border-color: var(--git-border); box-shadow: inset 0 0 0 3px #23233c, inset 0 0 0 4px rgba(212,175,55,0.25), 0 8px 24px rgba(0,0,0,0.35); }
+.container[data-theme="art-deco"] .release, .container[data-theme="art-deco"] .commit-kind, .container[data-theme="art-deco"] .activity-kind, .container[data-theme="art-deco"] .sha-ref, .container[data-theme="art-deco"] .branch-ref, .container[data-theme="art-deco"] .commit-prefix { border-radius: 0; }
+.container[data-theme="art-deco"] .commit-kind { color: #f5d67a; border-color: rgba(212,175,55,0.55); background: rgba(212,175,55,0.12); }
+
+.container[data-theme="art-deco"] .item { border-radius: var(--git-radius, 16px); }
+
+/* 39 / 50 · 中世纪现代 (mid-century-modern) — 柚木青绿与原子橙复古撞色 */
+.container[data-theme="mid-century-modern"] {
+  --git-bg: #f5f0e1;
+  --git-surface: #fbf8ef;
+  --git-text: #3d3d3d;
+  --git-muted: #6e675d;
+  --git-accent: #c8461d;
+  --git-accent-2: #2a6e5e;
+  --git-border: #d8cfb8;
+  --git-success: #2a6e5e;
+  --git-danger: #d14b24;
+  --git-warning: #9c7322;
+  --git-info: #2a6e5e;
+  --git-purple: #7c5a7c;
+  --git-teal: #2a6e5e;
+  --git-shadow: 4px 4px 0 #3d3d3d;
+  --git-card-highlight: inset 0 0 0 transparent;
+  --git-icon-filter: brightness(0) opacity(0.82);
+}
+
+.container[data-theme="mid-century-modern"] .head_box {
+  padding: 20px 22px;
+  margin-bottom: 18px;
+  border: 2px solid #3d3d3d;
+  border-radius: var(--git-radius, 16px);
+  background: #2a6e5e;
+  box-shadow: 4px 4px 0 #3d3d3d;
+
+}
+.container[data-theme="mid-century-modern"] .id_text { color: #ffffff;  }
+.container[data-theme="mid-century-modern"] .eyebrow { color: #d9ead9; }
+.container[data-theme="mid-century-modern"] .kicker-bar { background: #e8b86d;  }
+.container[data-theme="mid-century-modern"] .kicker-sep { color: rgba(255,255,255,0.65); }
+.container[data-theme="mid-century-modern"] .theme-label { color: rgba(255,255,255,0.9); }
+.container[data-theme="mid-century-modern"] .metric-chip { background: #f5f0e1; border-color: #3d3d3d; box-shadow: none;  }
+.container[data-theme="mid-century-modern"] .metric-chip-accent { background: #e8572a; border-color: #3d3d3d; }
+.container[data-theme="mid-century-modern"] .metric-value { color: #3d3d3d; }
+.container[data-theme="mid-century-modern"] .metric-chip-accent .metric-value { color: #1d1d1d; }
+.container[data-theme="mid-century-modern"] .metric-chip .metric-label { color: #3d3d3d; }
+.container[data-theme="mid-century-modern"] .metric-chip-accent .metric-label { color: #2d1a12; }
+.container[data-theme="mid-century-modern"] .metric-chip, .container[data-theme="mid-century-modern"] .metric-chip-accent { border-width: 2px; }
+.container[data-theme="mid-century-modern"] .item { border: 2px solid var(--git-border); box-shadow: 4px 4px 0 #3d3d3d; }
+.container[data-theme="mid-century-modern"] .commit-kind { background: #f9e3b5; color: #7a4c12; border-color: #e8b86d; border-radius: 999px 6px 999px 6px; }
+.container[data-theme="mid-century-modern"] .release { background: #fbd9cb; color: #b53c18; border-color: #f09a7d; border-radius: 6px 999px 6px 999px; }
+.container[data-theme="mid-century-modern"] .provider-icon { background: #f4d35e; border-color: #3d3d3d; border-radius: 50%; }
+.container[data-theme="mid-century-modern"] .provider-icon .icon { filter: brightness(0); }
+
+.container[data-theme="mid-century-modern"] .item { border-radius: var(--git-radius, 16px); }
+
+/* 40 / 50 · 复古怀旧风 (retro-vintage) — 做旧牛皮纸与双线棕色印章框 */
+.container[data-theme="retro-vintage"] {
+  --git-bg: #f5e6d3;
+  --git-surface: #fbf2e4;
+  --git-text: #5c3418;
+  --git-muted: #7d5b3e;
+  --git-accent: #b23838;
+  --git-accent-2: #2e4a3f;
+  --git-border: #b98d5f;
+  --git-success: #2e6e4e;
+  --git-danger: #b23838;
+  --git-warning: #9c6a1e;
+  --git-info: #3c5f7d;
+  --git-purple: #7a526e;
+  --git-teal: #2e4a3f;
+  --git-shadow: 0 4px 8px rgba(139, 69, 19, 0.14);
+  --git-card-highlight: inset 0 0 0 3px rgba(251, 242, 228, 0.9);
+  --git-icon-filter: brightness(0) sepia(0.8);
+}
+
+.container[data-theme="retro-vintage"] {
+  background-image: radial-gradient(rgba(139,69,19,0.055) 1px, transparent 1px);
+  background-size: 6px 6px;
+}
+.container[data-theme="retro-vintage"] .head_box {
+  padding: 18px 20px; margin-bottom: 18px; border: 3px double #8b4513; border-radius: 4px;
+  background: #eedbc2; box-shadow: 0 4px 8px rgba(139,69,19,0.12);
+}
+.container[data-theme="retro-vintage"] .id_text { font-family: Georgia, "Times New Roman", "DF Sans", serif; color: #6b3410; letter-spacing: 2px; }
+.container[data-theme="retro-vintage"] .kicker-bar { background: #b23838; width: 22px; height: 4px; border-radius: 0; }
+.container[data-theme="retro-vintage"] .eyebrow { color: #b23838; }
+.container[data-theme="retro-vintage"] .metric-chip { background: #fbf2e4; border: 1px solid #8b4513; border-radius: 2px; }
+.container[data-theme="retro-vintage"] .metric-chip-accent { background: #b23838; border-color: #8b2c2c; }
+.container[data-theme="retro-vintage"] .metric-chip-accent .metric-value, .container[data-theme="retro-vintage"] .metric-chip-accent .metric-label { color: #fbf2e4; }
+.container[data-theme="retro-vintage"] .item { border: 2px solid var(--git-border); }
+.container[data-theme="retro-vintage"] .repo-name, .container[data-theme="retro-vintage"] .desc .head { font-family: Georgia, "Times New Roman", "DF Sans", serif; color: var(--git-text); }
+.container[data-theme="retro-vintage"] .release, .container[data-theme="retro-vintage"] .commit-kind, .container[data-theme="retro-vintage"] .activity-kind, .container[data-theme="retro-vintage"] .sha-ref, .container[data-theme="retro-vintage"] .branch-ref, .container[data-theme="retro-vintage"] .commit-prefix { border-radius: 2px; }
+
+.container[data-theme="retro-vintage"] .item { border-radius: var(--git-radius, 16px); }
+
+/* 41 / 50 · 浮世绘数字风 (ukiyo-e-digital) — 靛蓝版画框线、朱红印章与青海波 */
+.container[data-theme="ukiyo-e-digital"] {
+  --git-bg: #f5f0e1;
+  --git-surface: #fbf7ec;
+  --git-text: #1a3055;
+  --git-muted: #566b8c;
+  --git-accent: #c9452c;
+  --git-accent-2: #2a5a8c;
+  --git-border: #1a3055;
+  --git-success: #2f6b52;
+  --git-danger: #c9452c;
+  --git-warning: #96721a;
+  --git-info: #1a3055;
+  --git-purple: #5e4b8b;
+  --git-teal: #2a5a8c;
+  --git-shadow: 4px 4px 0 #1a3055;
+  --git-card-highlight: inset 0 0 0 transparent;
+  --git-icon-filter: brightness(0) opacity(0.85);
+}
+
+.container[data-theme="ukiyo-e-digital"] .head_box {
+  padding: 20px 22px;
+  margin-bottom: 18px;
+  border: 2px solid #1a3055;
+  border-radius: var(--git-radius, 16px);
+  background: #1a3055;
+  box-shadow: 4px 4px 0 rgba(26, 48, 85, 0.3);
+  background-image: radial-gradient(circle at 50% 100%, transparent 32%, rgba(245,240,225,0.09) 33% 36%, transparent 37% 47%, rgba(245,240,225,0.09) 48% 51%, transparent 52%); background-size: 36px 18px;
+}
+.container[data-theme="ukiyo-e-digital"] .id_text { color: #f5f0e1;  }
+.container[data-theme="ukiyo-e-digital"] .eyebrow { color: #e8c85a; }
+.container[data-theme="ukiyo-e-digital"] .kicker-bar { background: #d4553a;  }
+.container[data-theme="ukiyo-e-digital"] .kicker-sep { color: #d6e2f2; }
+.container[data-theme="ukiyo-e-digital"] .theme-label { color: #d6e2f2; }
+.container[data-theme="ukiyo-e-digital"] .metric-chip { background: #f5f0e1; border-color: #f5f0e1; box-shadow: none;  }
+.container[data-theme="ukiyo-e-digital"] .metric-chip-accent { background: #d4553a; border-color: #d4553a; }
+.container[data-theme="ukiyo-e-digital"] .metric-value { color: #1a3055; }
+.container[data-theme="ukiyo-e-digital"] .metric-chip-accent .metric-value { color: #f5f0e1; }
+.container[data-theme="ukiyo-e-digital"] .metric-chip .metric-label { color: #1a3055; }
+.container[data-theme="ukiyo-e-digital"] .metric-chip-accent .metric-label { color: #f5f0e1; }
+.container[data-theme="ukiyo-e-digital"] .metric-chip, .container[data-theme="ukiyo-e-digital"] .metric-chip-accent { border-width: 2px; border-radius: 2px; }
+.container[data-theme="ukiyo-e-digital"] .item { border: 2px solid var(--git-border); box-shadow: 4px 4px 0 #1a3055; }
+.container[data-theme="ukiyo-e-digital"] .release { background: #d4553a; color: #f5f0e1; border-color: #1a3055; border-radius: 2px; font-weight: 800; }
+.container[data-theme="ukiyo-e-digital"] .commit-kind, .container[data-theme="ukiyo-e-digital"] .activity-kind, .container[data-theme="ukiyo-e-digital"] .sha-ref, .container[data-theme="ukiyo-e-digital"] .branch-ref, .container[data-theme="ukiyo-e-digital"] .commit-prefix { border-radius: 2px; }
+
+.container[data-theme="ukiyo-e-digital"] .item { border-radius: var(--git-radius, 16px); }
+
+/* 42 / 50 · Risograph 印刷风 (risograph) — 孔版荧光粉与蓝版套印错位 */
+.container[data-theme="risograph"] {
+  --git-bg: #fffbf0;
+  --git-surface: #fffdf7;
+  --git-text: #1a1a1a;
+  --git-muted: #52525b;
+  --git-accent: #2563eb;
+  --git-accent-2: #e0457b;
+  --git-border: #1a1a1a;
+  --git-success: #16803c;
+  --git-danger: #d92662;
+  --git-warning: #b45309;
+  --git-info: #2563eb;
+  --git-purple: #7c3aed;
+  --git-teal: #0f766e;
+  --git-shadow: 4px 4px 0 #ff6b9d;
+  --git-card-highlight: inset 0 0 0 transparent;
+  --git-icon-filter: brightness(0);
+}
+
+.container[data-theme="risograph"] {
+  background-image: radial-gradient(rgba(37, 99, 235, 0.08) 1.2px, transparent 1.2px);
+  background-size: 9px 9px;
+}
+
+.container[data-theme="risograph"] .head_box {
+  padding: 20px 22px;
+  margin-bottom: 18px;
+  border: 2px solid #1a1a1a;
+  border-radius: var(--git-radius, 16px);
+  background: #ff6b9d;
+  box-shadow: 4px 4px 0 #2563eb;
+
+}
+.container[data-theme="risograph"] .id_text { color: #1a1a1a;  }
+.container[data-theme="risograph"] .eyebrow { color: #1a1a1a; }
+.container[data-theme="risograph"] .kicker-bar { background: #2563eb;  }
+.container[data-theme="risograph"] .kicker-sep { color: #1a1a1a; }
+.container[data-theme="risograph"] .theme-label { color: #1a1a1a; }
+.container[data-theme="risograph"] .metric-chip { background: #fffbf0; border-color: #1a1a1a; box-shadow: none;  }
+.container[data-theme="risograph"] .metric-chip-accent { background: #2563eb; border-color: #1a1a1a; }
+.container[data-theme="risograph"] .metric-value { color: #1a1a1a; }
+.container[data-theme="risograph"] .metric-chip-accent .metric-value { color: #fffbf0; }
+.container[data-theme="risograph"] .metric-chip .metric-label { color: #1a1a1a; }
+.container[data-theme="risograph"] .metric-chip-accent .metric-label { color: #fffbf0; }
+.container[data-theme="risograph"] .metric-chip, .container[data-theme="risograph"] .metric-chip-accent { border-width: 2px; border-radius: 3px; box-shadow: 2px 2px 0 #1a1a1a; }
+.container[data-theme="risograph"] .item { border: 2px solid var(--git-border); box-shadow: 4px 4px 0 #ff6b9d; }
+.container[data-theme="risograph"] .release, .container[data-theme="risograph"] .commit-kind, .container[data-theme="risograph"] .activity-kind, .container[data-theme="risograph"] .commit-prefix { border-radius: 2px; }
+.container[data-theme="risograph"] .sha-ref { box-shadow: 2px 2px 0 #2563eb; }
+
+.container[data-theme="risograph"] .item { border-radius: var(--git-radius, 16px); }
+
+/* 43 / 50 · 纸艺手作 (paper-craft) — 奶油纸面与虚线缝线拼贴 */
+.container[data-theme="paper-craft"] {
+  --git-bg: #fdf6ee;
+  --git-surface: #ffffff;
+  --git-text: #2d2d2d;
+  --git-muted: #776f64;
+  --git-accent: #d6405c;
+  --git-accent-2: #3b9b88;
+  --git-border: #e0d8cc;
+  --git-success: #3b9b88;
+  --git-danger: #d6405c;
+  --git-warning: #b0801e;
+  --git-info: #5b74b8;
+  --git-purple: #8565b8;
+  --git-teal: #3b9b88;
+  --git-shadow: 4px 4px 0 rgba(0,0,0,0.08);
+  --git-card-highlight: inset 0 0 0 transparent;
+  --git-icon-filter: brightness(0) opacity(0.78);
+}
+
+.container[data-theme="paper-craft"] .head_box {
+  padding: 18px 20px; margin-bottom: 18px; border: 2px dashed #d6405c; border-radius: var(--git-radius, 16px);
+  background: #fff2f4; box-shadow: 3px 3px 0 rgba(232, 93, 117, 0.15);
+}
+.container[data-theme="paper-craft"] .kicker-bar { background: #5cb8a5; border-radius: 2px; }
+.container[data-theme="paper-craft"] .metric-chip { background: #ffffff; border-color: #e0d8cc; border-radius: 10px; transform: rotate(-1deg); }
+.container[data-theme="paper-craft"] .metric-chip-accent { background: #e85d75; border-color: #e85d75; transform: rotate(2deg); }
+.container[data-theme="paper-craft"] .metric-chip-accent .metric-value, .container[data-theme="paper-craft"] .metric-chip-accent .metric-label { color: #ffffff; }
+.container[data-theme="paper-craft"] .item { box-shadow: 4px 4px 0 rgba(0,0,0,0.08), -3px -3px 0 rgba(92, 184, 165, 0.12); }
+.container[data-theme="paper-craft"] .provider-icon { background: #fef3c7; border-color: #f5c040; border-radius: 8px; }
+.container[data-theme="paper-craft"] .release { background: #e0f5f0; color: #2d7c6c; border-color: #5cb8a5; }
+
+.container[data-theme="paper-craft"] .item { border-radius: var(--git-radius, 16px); }
+
+/* 44 / 50 · 学术科普风 (distill-style) — Distill 论文式细线蓝橙标注 */
+.container[data-theme="distill-style"] {
+  --git-bg: #ffffff;
+  --git-surface: #ffffff;
+  --git-text: #1f2933;
+  --git-muted: #5b6472;
+  --git-accent: #2a7ae2;
+  --git-accent-2: #e4572e;
+  --git-border: #e5e7eb;
+  --git-success: #1f8a4c;
+  --git-danger: #d64527;
+  --git-warning: #b7791f;
+  --git-info: #2a7ae2;
+  --git-purple: #6b46c1;
+  --git-teal: #0d9488;
+  --git-shadow: 0 0 0 transparent;
+  --git-card-highlight: inset 0 0 0 transparent;
+  --git-icon-filter: brightness(0) opacity(0.75);
+}
+
+.container[data-theme="distill-style"] .head_box { border-bottom: 1px solid #1f2933; padding-bottom: 14px; }
+.container[data-theme="distill-style"] .kicker-bar { width: 18px; height: 4px; border-radius: 0; background: #2a7ae2; }
+.container[data-theme="distill-style"] .metric-chip { border-radius: 6px; background: #f9fafb; box-shadow: none; }
+.container[data-theme="distill-style"] .metric-chip-accent { background: #eff6ff; border-color: #bfdbfe; }
+.container[data-theme="distill-style"] .item {  box-shadow: 0 1px 2px rgba(31, 41, 51, 0.04); }
+.container[data-theme="distill-style"] .desc .head { font-weight: 600; color: var(--git-text); }
+.container[data-theme="distill-style"] .release { background: #fff7ed; color: #e4572e; border-color: #fed7aa; }
+.container[data-theme="distill-style"] .sha-ref { font-weight: 400; }
+
+.container[data-theme="distill-style"] .item { border-radius: var(--git-radius, 16px); }
+
+/* 45 / 50 · 赛博朋克霓虹 (cyberpunk-neon) — 暗黑夜城青蓝霓虹与洋红光晕 */
+.container[data-theme="cyberpunk-neon"] {
+  --git-bg: #0a0a0f;
+  --git-surface: #10131d;
+  --git-text: #e8feff;
+  --git-muted: #8fa3b8;
+  --git-accent: #00e5e5;
+  --git-accent-2: #ff2a9d;
+  --git-border: #1f5e6b;
+  --git-success: #00f5a0;
+  --git-danger: #ff2a6d;
+  --git-warning: #fcee0a;
+  --git-info: #00f0ff;
+  --git-purple: #d946ef;
+  --git-teal: #2de2e6;
+  --git-shadow: 0 0 18px rgba(0, 255, 255, 0.14);
+  --git-card-highlight: inset 0 1px 0 rgba(0,255,255,0.2);
+  --git-icon-filter: brightness(0) invert(1);
+}
+
+.container[data-theme="cyberpunk-neon"] {
+  background-image:
+    linear-gradient(rgba(0,255,255,0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0,255,255,0.045) 1px, transparent 1px),
+    radial-gradient(ellipse 420px 240px at 100% 0%, rgba(255,0,157,0.2), transparent 72%);
+  background-size: 28px 28px, 28px 28px, auto;
+}
+
+.container[data-theme="cyberpunk-neon"] .head_box {
+  padding: 20px 22px;
+  margin-bottom: 18px;
+  border: 1px solid rgba(0,229,229,0.5);
+  border-radius: var(--git-radius, 16px);
+  background: linear-gradient(120deg, #071f2a 0%, #0a0a0f 58%, #2b0826 100%);
+  box-shadow: 0 0 22px rgba(0,255,255,0.18);
+
+}
+.container[data-theme="cyberpunk-neon"] .id_text { color: #ffffff;  }
+.container[data-theme="cyberpunk-neon"] .eyebrow { color: #00f0ff; }
+.container[data-theme="cyberpunk-neon"] .kicker-bar { background: #ff2a9d;  }
+.container[data-theme="cyberpunk-neon"] .kicker-sep { color: #a5f3fc; }
+.container[data-theme="cyberpunk-neon"] .theme-label { color: #a5f3fc; }
+.container[data-theme="cyberpunk-neon"] .metric-chip { background: rgba(0,240,255,0.08); border-color: rgba(0,240,255,0.4); box-shadow: none;  }
+.container[data-theme="cyberpunk-neon"] .metric-chip-accent { background: rgba(255,42,157,0.16); border-color: #ff2a9d; }
+.container[data-theme="cyberpunk-neon"] .metric-value { color: #00f0ff; }
+.container[data-theme="cyberpunk-neon"] .metric-chip-accent .metric-value { color: #ff6ec7; }
+.container[data-theme="cyberpunk-neon"] .metric-chip .metric-label { color: #a5f3fc; }
+.container[data-theme="cyberpunk-neon"] .metric-chip-accent .metric-label { color: #a5f3fc; }
+.container[data-theme="cyberpunk-neon"] .id_text { letter-spacing: 3px; font-weight: 700; }
+.container[data-theme="cyberpunk-neon"] .item {
+  background-image:
+    linear-gradient(#00e5e5, #00e5e5), linear-gradient(#00e5e5, #00e5e5),
+    linear-gradient(#ff2a9d, #ff2a9d), linear-gradient(#ff2a9d, #ff2a9d);
+  background-size: 14px 2px, 2px 14px, 14px 2px, 2px 14px;
+  background-position: 0 0, 0 0, 100% 100%, 100% 100%;
+  background-repeat: no-repeat;
+}
+.container[data-theme="cyberpunk-neon"] .release, .container[data-theme="cyberpunk-neon"] .commit-kind, .container[data-theme="cyberpunk-neon"] .activity-kind { border-radius: 0; text-transform: uppercase; }
+.container[data-theme="cyberpunk-neon"] .sha-ref, .container[data-theme="cyberpunk-neon"] .branch-ref { border-radius: 0; }
+.container[data-theme="cyberpunk-neon"] .commit-prefix { font-family: "Orbitron-Bold", "DF Mono", monospace; }
+
+.container[data-theme="cyberpunk-neon"] .item { border-radius: var(--git-radius, 16px); }
+
+/* 46 / 50 · 合成波 (synthwave) — 深紫落日网格与品红霓虹 */
+.container[data-theme="synthwave"] {
+  --git-bg: #1a0533;
+  --git-surface: #24103f;
+  --git-text: #ffe3fc;
+  --git-muted: #b99ad6;
+  --git-accent: #00f0ff;
+  --git-accent-2: #ff5cf4;
+  --git-border: rgba(255, 0, 255, 0.38);
+  --git-success: #05ffa1;
+  --git-danger: #ff3e9d;
+  --git-warning: #ffd166;
+  --git-info: #00f0ff;
+  --git-purple: #e05cff;
+  --git-teal: #05ffa1;
+  --git-shadow: 0 0 22px rgba(255, 0, 255, 0.2);
+  --git-card-highlight: inset 0 1px 0 rgba(0,255,255,0.22);
+  --git-icon-filter: brightness(0) invert(1);
+}
+
+.container[data-theme="synthwave"] {
+  background-image:
+    repeating-linear-gradient(0deg, rgba(255,0,255,0.05) 0 1px, transparent 1px 32px),
+    repeating-linear-gradient(90deg, rgba(0,255,255,0.05) 0 1px, transparent 1px 32px),
+    radial-gradient(ellipse 480px 200px at 50% 0%, rgba(255,110,199,0.22), transparent 72%);
+}
+
+.container[data-theme="synthwave"] .head_box {
+  padding: 20px 22px;
+  margin-bottom: 18px;
+  border: 1px solid rgba(255,92,244,0.7);
+  border-radius: var(--git-radius, 16px);
+  background: linear-gradient(135deg, #3b0764 0%, #b814a8 58%, #ff5e9c 100%);
+  box-shadow: 0 0 28px rgba(255,0,255,0.35);
+
+}
+.container[data-theme="synthwave"] .id_text { color: #ffffff;  }
+.container[data-theme="synthwave"] .eyebrow { color: #00f0ff; }
+.container[data-theme="synthwave"] .kicker-bar { background: #00f0ff;  }
+.container[data-theme="synthwave"] .kicker-sep { color: #ffe3fc; }
+.container[data-theme="synthwave"] .theme-label { color: #ffe3fc; }
+.container[data-theme="synthwave"] .metric-chip { background: rgba(26,5,51,0.45); border-color: rgba(0,240,255,0.5); box-shadow: none;  }
+.container[data-theme="synthwave"] .metric-chip-accent { background: rgba(255,0,255,0.28); border-color: #00f0ff; }
+.container[data-theme="synthwave"] .metric-value { color: #ffffff; }
+.container[data-theme="synthwave"] .metric-chip-accent .metric-value { color: #00f0ff; }
+.container[data-theme="synthwave"] .metric-chip .metric-label { color: #ffe3fc; }
+.container[data-theme="synthwave"] .metric-chip-accent .metric-label { color: #ffe3fc; }
+.container[data-theme="synthwave"] .eyebrow, .container[data-theme="synthwave"] .metric-value, .container[data-theme="synthwave"] .sha-ref { text-shadow: 0 0 8px rgba(0,240,255,0.5); }
+.container[data-theme="synthwave"] .item { border-color: var(--git-border); box-shadow: 0 0 18px rgba(255,0,255,0.18), inset 0 1px 0 rgba(0,240,255,0.2); }
+.container[data-theme="synthwave"] .commit-kind { color: #00f0ff; border-color: rgba(0,240,255,0.5); background: rgba(0,240,255,0.1); }
+
+.container[data-theme="synthwave"] .item { border-radius: var(--git-radius, 16px); }
+
+/* 47 / 50 · 科幻HUD (sci-fi-hud) — 深空蓝界面与青色全息角标 */
+.container[data-theme="sci-fi-hud"] {
+  --git-bg: #020617;
+  --git-surface: #071426;
+  --git-text: #e5f2ff;
+  --git-muted: #86a3c2;
+  --git-accent: #22d3ee;
+  --git-accent-2: #0ea5e9;
+  --git-border: rgba(6,182,212,0.32);
+  --git-success: #22c55e;
+  --git-danger: #fb7185;
+  --git-warning: #facc15;
+  --git-info: #0ea5e9;
+  --git-purple: #a78bfa;
+  --git-teal: #2dd4bf;
+  --git-shadow: 0 0 16px rgba(6, 182, 212, 0.12);
+  --git-card-highlight: inset 0 1px 0 rgba(34,211,238,0.18);
+  --git-icon-filter: brightness(0) invert(1);
+}
+
+.container[data-theme="sci-fi-hud"] {
+  background-image:
+    linear-gradient(rgba(6,182,212,0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(6,182,212,0.05) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+.container[data-theme="sci-fi-hud"] .head_box {
+  padding: 20px 22px;
+  margin-bottom: 18px;
+  border: 1px solid rgba(34,211,238,0.4);
+  border-radius: var(--git-radius, 16px);
+  background: rgba(7, 20, 38, 0.94);
+  box-shadow: inset 0 0 20px rgba(6,182,212,0.08);
+
+}
+.container[data-theme="sci-fi-hud"] .id_text { color: #ffffff;  }
+.container[data-theme="sci-fi-hud"] .eyebrow { color: #22d3ee; }
+.container[data-theme="sci-fi-hud"] .kicker-bar { background: #22d3ee;  }
+.container[data-theme="sci-fi-hud"] .kicker-sep { color: #7dd3fc; }
+.container[data-theme="sci-fi-hud"] .theme-label { color: #7dd3fc; }
+.container[data-theme="sci-fi-hud"] .metric-chip { background: rgba(6,182,212,0.08); border-color: rgba(34,211,238,0.35); box-shadow: none;  }
+.container[data-theme="sci-fi-hud"] .metric-chip-accent { background: rgba(34,211,238,0.16); border-color: #22d3ee; }
+.container[data-theme="sci-fi-hud"] .metric-value { color: #22d3ee; }
+.container[data-theme="sci-fi-hud"] .metric-chip-accent .metric-value { color: #a5f3fc; }
+.container[data-theme="sci-fi-hud"] .metric-chip .metric-label { color: #7dd3fc; }
+.container[data-theme="sci-fi-hud"] .metric-chip-accent .metric-label { color: #7dd3fc; }
+.container[data-theme="sci-fi-hud"] .eyebrow, .container[data-theme="sci-fi-hud"] .metric-value, .container[data-theme="sci-fi-hud"] .theme-label { font-family: "Orbitron-Bold", "DF Mono", monospace; letter-spacing: 2px; }
+.container[data-theme="sci-fi-hud"] .item {
+  border-color: var(--git-border);
+  background-image:
+    linear-gradient(#22d3ee, #22d3ee), linear-gradient(#22d3ee, #22d3ee),
+    linear-gradient(#22d3ee, #22d3ee), linear-gradient(#22d3ee, #22d3ee),
+    linear-gradient(#22d3ee, #22d3ee), linear-gradient(#22d3ee, #22d3ee),
+    linear-gradient(#22d3ee, #22d3ee), linear-gradient(#22d3ee, #22d3ee);
+  background-size: 14px 2px, 2px 14px, 14px 2px, 2px 14px, 14px 2px, 2px 14px, 14px 2px, 2px 14px;
+  background-position: 0 0, 0 0, 100% 0, 100% 0, 0 100%, 0 100%, 100% 100%, 100% 100%;
+  background-repeat: no-repeat;
+}
+.container[data-theme="sci-fi-hud"] .sha-ref, .container[data-theme="sci-fi-hud"] .branch-ref, .container[data-theme="sci-fi-hud"] .release, .container[data-theme="sci-fi-hud"] .commit-kind, .container[data-theme="sci-fi-hud"] .activity-kind { font-family: "Orbitron-Bold", "DF Mono", "DF Sans", monospace; letter-spacing: 1px; }
+
+.container[data-theme="sci-fi-hud"] .item { border-radius: var(--git-radius, 16px); }
+
+/* 48 / 50 · 霓虹渐变 (neon-gradient) — 紫粉青霓虹灯管与暗夜紫面板 */
+.container[data-theme="neon-gradient"] {
+  --git-bg: #0f0a1e;
+  --git-surface: #1c1333;
+  --git-text: #f8f5ff;
+  --git-muted: #ab9cd0;
+  --git-accent: #c084fc;
+  --git-accent-2: #22d3ee;
+  --git-border: rgba(168,85,247,0.36);
+  --git-success: #a3e635;
+  --git-danger: #fb7185;
+  --git-warning: #fbbf24;
+  --git-info: #22d3ee;
+  --git-purple: #d8b4fe;
+  --git-teal: #2dd4bf;
+  --git-shadow: 0 0 28px rgba(168, 85, 247, 0.26);
+  --git-card-highlight: inset 0 1px 0 rgba(255,255,255,0.12);
+  --git-icon-filter: brightness(0) invert(1);
+}
+
+.container[data-theme="neon-gradient"] {
+  background-image:
+    radial-gradient(ellipse 360px 260px at 10% 8%, rgba(168,85,247,0.28), transparent 70%),
+    radial-gradient(ellipse 340px 260px at 92% 52%, rgba(236,72,153,0.24), transparent 70%),
+    radial-gradient(ellipse 320px 240px at 20% 96%, rgba(34,211,238,0.18), transparent 70%);
+}
+.container[data-theme="neon-gradient"] .item {
+  background-image: linear-gradient(90deg, #a855f7, #ec4899 55%, #22d3ee);
+  background-size: 100% 3px;
+  background-position: 0 0;
+  background-repeat: no-repeat;
+  border-color: var(--git-border);
+}
+
+.container[data-theme="neon-gradient"] .head_box {
+  padding: 20px 22px;
+  margin-bottom: 18px;
+  border: 1px solid rgba(216,180,254,0.5);
+  border-radius: var(--git-radius, 16px);
+  background: linear-gradient(135deg, #6d28d9 0%, #be185d 55%, #0891b2 100%);
+  box-shadow: 0 0 32px rgba(168,85,247,0.42);
+
+}
+.container[data-theme="neon-gradient"] .id_text { color: #ffffff; text-shadow: 0 2px 8px rgba(15,10,30,0.35); }
+.container[data-theme="neon-gradient"] .eyebrow { color: #67e8f9; }
+.container[data-theme="neon-gradient"] .kicker-bar { background: #22d3ee;  }
+.container[data-theme="neon-gradient"] .kicker-sep { color: rgba(255,255,255,0.65); }
+.container[data-theme="neon-gradient"] .theme-label { color: rgba(255,255,255,0.9); }
+.container[data-theme="neon-gradient"] .metric-chip { background: rgba(255,255,255,0.14); border-color: rgba(255,255,255,0.28); box-shadow: none;  }
+.container[data-theme="neon-gradient"] .metric-chip-accent { background: rgba(34,211,238,0.2); border-color: #67e8f9; }
+.container[data-theme="neon-gradient"] .metric-value { color: #ffffff; }
+.container[data-theme="neon-gradient"] .metric-chip-accent .metric-value { color: #cffafe; }
+.container[data-theme="neon-gradient"] .metric-chip .metric-label { color: rgba(255,255,255,0.82); }
+.container[data-theme="neon-gradient"] .metric-chip-accent .metric-label { color: rgba(255,255,255,0.82); }
+
+.container[data-theme="neon-gradient"] .item { border-radius: var(--git-radius, 16px); }
+
+/* 49 / 50 · Frutiger Aero (frutiger-aero) — 晴空水蓝与高光凝胶玻璃 */
+.container[data-theme="frutiger-aero"] {
+  --git-bg: #87ceeb;
+  --git-surface: rgba(255, 255, 255, 0.8);
+  --git-text: #0b3d5c;
+  --git-muted: #245370;
+  --git-accent: #006bb8;
+  --git-accent-2: #1d9d74;
+  --git-border: rgba(255,255,255,0.9);
+  --git-success: #1d9d5e;
+  --git-danger: #d94b4b;
+  --git-warning: #b0740c;
+  --git-info: #0078d4;
+  --git-purple: #6a67ce;
+  --git-teal: #1d9d74;
+  --git-shadow: 0 10px 26px rgba(14, 90, 128, 0.2);
+  --git-card-highlight: inset 0 2px 0 rgba(255,255,255,0.98);
+  --git-icon-filter: brightness(0) opacity(0.78);
+}
+
+.container[data-theme="frutiger-aero"] {
+  background-image:
+    radial-gradient(circle 90px at 8% 6%, rgba(255,255,255,0.55), rgba(255,255,255,0.12) 65%, transparent 70%),
+    radial-gradient(circle 130px at 94% 28%, rgba(255,255,255,0.38), rgba(255,255,255,0.06) 68%, transparent 72%),
+    radial-gradient(circle 110px at 12% 72%, rgba(255,255,255,0.32), transparent 70%),
+    radial-gradient(circle 180px at 80% 96%, rgba(52,211,153,0.28), transparent 70%),
+    linear-gradient(180deg, color-mix(in srgb, var(--git-bg) 60%, #ffffff) 0%, var(--git-bg) 45%, color-mix(in srgb, var(--git-bg) 60%, #3d95b5) 100%);
+}
+.container[data-theme="frutiger-aero"] .item {
+  background-color: var(--git-surface);
+  border-color: var(--git-border);
+  backdrop-filter: blur(14px) saturate(150%);
+  -webkit-backdrop-filter: blur(14px) saturate(150%);
+  box-shadow: 0 10px 24px rgba(14,90,128,0.18), inset 0 2px 0 rgba(255,255,255,0.98), inset 0 -3px 8px rgba(135,206,235,0.22);
+}
+
+.container[data-theme="frutiger-aero"] .head_box {
+  padding: 20px 22px;
+  margin-bottom: 18px;
+  border: 1px solid rgba(255,255,255,0.95);
+  border-radius: var(--git-radius, 16px);
+  background: linear-gradient(180deg, rgba(255,255,255,0.88) 0%, rgba(233,248,255,0.8) 48%, rgba(120,204,240,0.78) 50%, rgba(162,226,250,0.86) 100%);
+  box-shadow: 0 12px 26px rgba(14,90,128,0.24), inset 0 2px 0 rgba(255,255,255,1);
+
+}
+.container[data-theme="frutiger-aero"] .id_text { color: #083b5c;  }
+.container[data-theme="frutiger-aero"] .eyebrow { color: #006bb8; }
+.container[data-theme="frutiger-aero"] .kicker-bar { background: #1d9d74;  }
+.container[data-theme="frutiger-aero"] .kicker-sep { color: #4b8fb0; }
+.container[data-theme="frutiger-aero"] .theme-label { color: #1d5678; }
+.container[data-theme="frutiger-aero"] .metric-chip { background: rgba(255,255,255,0.78); border-color: #ffffff; box-shadow: none;  }
+.container[data-theme="frutiger-aero"] .metric-chip-accent { background: rgba(52,211,153,0.24); border-color: #ffffff; }
+.container[data-theme="frutiger-aero"] .metric-value { color: #0b3d5c; }
+.container[data-theme="frutiger-aero"] .metric-chip-accent .metric-value { color: #0c6b4f; }
+.container[data-theme="frutiger-aero"] .metric-chip .metric-label { color: #1d5678; }
+.container[data-theme="frutiger-aero"] .metric-chip-accent .metric-label { color: #1d5678; }
+.container[data-theme="frutiger-aero"] .metric-chip { box-shadow: inset 0 2px 0 rgba(255,255,255,0.95); }
+.container[data-theme="frutiger-aero"] .sha-ref, .container[data-theme="frutiger-aero"] .branch-ref { border-radius: 999px; background: rgba(224,242,254,0.85); }
+
+.container[data-theme="frutiger-aero"] .item { border-radius: var(--git-radius, 16px); }
+
+/* 50 / 50 · 霓虹复古 (vaporwave) — 蒸汽波粉青紫渐变与复古网格 */
+.container[data-theme="vaporwave"] {
+  --git-bg: #16082a;
+  --git-surface: #241245;
+  --git-text: #ffe8f8;
+  --git-muted: #c09be0;
+  --git-accent: #01cdfe;
+  --git-accent-2: #ff71ce;
+  --git-border: #5b2d8e;
+  --git-success: #05ffa1;
+  --git-danger: #ff71ce;
+  --git-warning: #fffb96;
+  --git-info: #01cdfe;
+  --git-purple: #d896ff;
+  --git-teal: #05ffa1;
+  --git-shadow: 0 0 20px rgba(255, 113, 206, 0.22);
+  --git-card-highlight: inset 0 1px 0 rgba(1,205,254,0.2);
+  --git-icon-filter: brightness(0) invert(1);
+}
+
+.container[data-theme="vaporwave"] {
+  background-image:
+    repeating-linear-gradient(0deg, rgba(1,205,254,0.045) 0 1px, transparent 1px 30px),
+    repeating-linear-gradient(90deg, rgba(255,113,206,0.045) 0 1px, transparent 1px 30px);
+}
+.container[data-theme="vaporwave"] .item {
+  background-image: linear-gradient(90deg, #ff71ce, #b967ff 50%, #01cdfe);
+  background-size: 100% 3px;
+  background-position: 0 0;
+  background-repeat: no-repeat;
+}
+
+.container[data-theme="vaporwave"] .head_box {
+  padding: 20px 22px;
+  margin-bottom: 18px;
+  border: 1px solid rgba(255,255,255,0.4);
+  border-radius: var(--git-radius, 16px);
+  background: linear-gradient(135deg, #ff71ce 0%, #b967ff 52%, #01cdfe 100%);
+  box-shadow: 0 0 28px rgba(185,103,255,0.38);
+
+}
+.container[data-theme="vaporwave"] .id_text { color: #ffffff; text-shadow: 0 2px 6px rgba(43,0,87,0.4); }
+.container[data-theme="vaporwave"] .eyebrow { color: #fffb96; }
+.container[data-theme="vaporwave"] .kicker-bar { background: #fffb96;  }
+.container[data-theme="vaporwave"] .kicker-sep { color: #ffffff; }
+.container[data-theme="vaporwave"] .theme-label { color: #ffffff; }
+.container[data-theme="vaporwave"] .metric-chip { background: rgba(43,0,87,0.38); border-color: rgba(255,255,255,0.45); box-shadow: none;  }
+.container[data-theme="vaporwave"] .metric-chip-accent { background: rgba(255,251,150,0.26); border-color: #fffb96; }
+.container[data-theme="vaporwave"] .metric-value { color: #ffffff; }
+.container[data-theme="vaporwave"] .metric-chip-accent .metric-value { color: #fffb96; }
+.container[data-theme="vaporwave"] .metric-chip .metric-label { color: #ffffff; }
+.container[data-theme="vaporwave"] .metric-chip-accent .metric-label { color: #ffffff; }
+.container[data-theme="vaporwave"] .metric-label { color: #f5e8ff; }
+.container[data-theme="vaporwave"] .commit-kind { color: #01cdfe; border-color: rgba(1,205,254,0.5); background: rgba(1,205,254,0.12); }
+
+.container[data-theme="vaporwave"] .item { border-radius: var(--git-radius, 16px); }
