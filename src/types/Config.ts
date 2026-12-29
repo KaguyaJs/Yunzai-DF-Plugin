@@ -53,10 +53,17 @@ export interface Config {
        * sunset: 暖砂橙（原有暖砂色）
        * lavender: 薰衣草（原有柔和紫）
        * pink: 樱花粉（原有柔和粉）
+       * 另支持 50 套 StyleKit 视觉风格主题，Name 直接使用 StyleKit 官方 slug（如 github-style、linear-style、ink-wash）
        *
        * @default "porcelain"
        */
-      Name: 'classic' | 'porcelain' | 'midnight' | 'warmpaper' | 'aurora' | 'sakura' | 'twilight' | 'blueprint' | 'dark' | 'light' | 'ocean' | 'forest' | 'sunset' | 'lavender' | 'pink'
+      Name:
+        | 'classic' | 'porcelain' | 'midnight' | 'warmpaper' | 'aurora' | 'sakura' | 'twilight' | 'blueprint' | 'dark' | 'light' | 'ocean' | 'forest' | 'sunset' | 'lavender' | 'pink'
+        | 'github-style' | 'linear-style' | 'notion-style' | 'stripe-style' | 'apple-style' | 'developer-terminal' | 'macos-vibrancy' | 'data-dense' | 'corporate-clean' | 'minimalist-flat'
+        | 'dark-mode' | 'fluent-design' | 'material-design' | 'shopify-clean' | 'soft-ui' | 'neumorphism' | 'claymorphism' | 'glassmorphism' | 'liquid-glass' | 'modern-gradient'
+        | 'neo-brutalist' | 'neo-brutalist-soft' | 'neo-brutalist-playful' | 'swiss-style' | 'editorial' | 'natural-organic' | 'scandinavian' | 'japanese-fresh' | 'korean-minimal' | 'wabi-sabi'
+        | 'zen-garden' | 'ink-wash' | 'warm-dashboard' | 'terracotta' | 'e-ink' | 'soft-utility' | 'bauhaus' | 'art-deco' | 'mid-century-modern' | 'retro-vintage'
+        | 'ukiyo-e-digital' | 'risograph' | 'paper-craft' | 'distill-style' | 'cyberpunk-neon' | 'synthwave' | 'sci-fi-hud' | 'neon-gradient' | 'frutiger-aero' | 'vaporwave'
       /**
        * 自定义强调色，用于标题点缀、链接等，留空跟随主题
        * 仅对新主题生效，经典原版保持原始配色

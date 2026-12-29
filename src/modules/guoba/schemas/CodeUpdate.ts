@@ -269,7 +269,7 @@ export const CodeUpdate: GuobaSchemas = [
     componentProps: {
       options: CODE_UPDATE_THEMES.map(theme => ({ value: theme.name, label: `${theme.label} · ${theme.description}` }))
     },
-    bottomHelpMessage: '默认青瓷笺，可自行选择经典原版或其他主题。经典原版使用精修暗黑磨砂布局；保存后下次截图生效，下方自定义项仅对新主题生效。'
+    bottomHelpMessage: '默认青瓷笺，可自由切换经典原版、原有主题及 50 套精选视觉风格主题。经典原版使用独立暗黑磨砂布局；保存后下次截图生效，下方自定义项对非经典原版主题生效。'
   },
   ...([
     ['Accent', '主题强调色', '标题点缀、链接等的颜色'],
