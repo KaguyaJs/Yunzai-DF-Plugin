@@ -1,5 +1,12 @@
 # Changelog
 
+## [2.16.1](https://github.com/KaguyaJs/Yunzai-DF-Plugin/compare/yunzai-df-plugin-v2.16.0...yunzai-df-plugin-v2.16.1) (2027-01-01)
+
+
+### 📝 文档
+
+* **CodeUpdate:** 同步 v2.16.0 的推送图片主题说明 ([#83](https://github.com/KaguyaJs/Yunzai-DF-Plugin/issues/83)) ([a3fef78](https://github.com/KaguyaJs/Yunzai-DF-Plugin/commit/a3fef78992f2bad8649b1b206575a1da50cdafe9))
+
 ## [2.16.0](https://github.com/KaguyaJs/Yunzai-DF-Plugin/compare/yunzai-df-plugin-v2.15.0...yunzai-df-plugin-v2.16.0) (2026-12-29)
 
 
