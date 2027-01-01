@@ -89,7 +89,7 @@ pnpm install
 - `#推送仓库更新`: 汇总所有推送组中仓库的当前数据，去重并按配置分片后，在当前会话一次回复全部图片，不会推送所有群组
 - 可在配置中开启 `CodeUpdate.Translate`，并通过 `TranslateApi` / `TranslateName` 自定义翻译接口和图片提示名称
 
-图片默认使用“青瓷笺”，同时保留精修后的“经典原版”、7 套全新设计主题以及原有 7 套柔和配色主题，可在锅巴的“Git仓库监听配置 → 推送图片主题”中自由选择，即时用于后续截图。
+图片默认使用“青瓷笺”。v2.16.0 保留原有 15 套主题（含“经典原版”），新增 50 套 StyleKit 主题，共 65 套，可在锅巴的“Git仓库监听配置 → 推送图片主题”中自由选择，即时用于后续截图。下表列出原有 15 套主题，新增主题的效果可查看 [50 套新增主题总览](https://github.com/user-attachments/assets/f75764ad-c9d2-4cff-b15e-cedeaf67f69c)。
 
 | 配置值 | 主题 | 风格与配色 |
 | --- | --- | --- |
@@ -239,7 +239,7 @@ PR/Issue 接口适配 GitHub、Gitee、Gitcode 和 Gitea 兼容接口，CNB 当�
 
 生命周期检测采用轮询快照比较，不能还原两次检查之间发生又撤回的中间状态；普通新评论有独立编号去重。发送成功但 Redis 确认失败时可能重发。若需要每一次状态操作的精确通知，应再接入事件时间线或 Webhook。
 
-开发验证：`pnpm run test:code-update`。本地主题预览：`pnpm run preview:git-themes -- <输出目录>`，使用示例数据生成经典原版与七套新主题图片，不连接Redis或发送消息。
+开发验证：`pnpm run test:code-update`。在源码分支进行本地主题预览：`pnpm run preview:git-themes -- <输出目录>`，使用示例数据生成全部 65 套内置主题的预览图片，不连接 Redis，也不发送消息。
 
 </details>
 
